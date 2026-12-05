@@ -9,11 +9,8 @@
 
 html, body {
   height: 100%;
-  margin: 0;
-  padding: 0;
   overflow-x: hidden; /* rimuove scroll orizzontale */
 
-  font-family: 'Roboto', sans-serif;
   color: #fff;
   background-color: #000;
   line-height: 1.6;
@@ -22,17 +19,12 @@ html, body {
 body {
   font-family: Arial, sans-serif;
 
-  /* Sfondo di fallback nero prima che l'immagine sia caricata */
-  background-color: #000;
-
   /* Sfondo principale */
   background-image: url('img/sfondo-sito-auditorium-piovene-rocchette.webp');
   background-position: center top;
   background-size: cover;
-  background-attachment: fixed;
   background-repeat: no-repeat;
 
-  color: #fff;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -107,78 +99,6 @@ nav ul li a {
 }
 
 /* ---------------------------
-   HAMBURGER
---------------------------- */
-
-/* Base */
-.hamburger {
-  position: absolute;
-  top: 50%;
-  right: 10px;
-  transform: translateY(-50%);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 20px;
-
-  cursor: pointer;
-  z-index: 1001;
-
-  /* reset button */
-  background: transparent;
-  border: none;
-  padding: 0;
-  outline: none;
-  appearance: none;
-  box-shadow: none;
-}
-
-/* LINEE H */
-.hamburger span {
-  display: block;
-  width: 25px;
-  height: 3px;
-  background: #fff;
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* ANIMAZIONE HAMBURGER */
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg);
-  transform-origin: 5% 5%;
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg);
-  transform-origin: 5% 95%;
-}
-
-/* Focus accessibile */
-.hamburger:focus-visible {
-  outline: 2px solid rgba(255,255,255,0.8);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .hamburger {
-    height: 16px;
-  }
-
-  .hamburger span {
-    width: 20px;
-    height: 2px;
-  }
-}
-
-/* ---------------------------
    MENU (hamburger + desktop)
 --------------------------- */
 #nav-menu {
@@ -197,35 +117,6 @@ nav ul li a {
 #nav-menu.active {
   height: 100vh;
 }
-
-#nav-menu ul {
-  list-style: none;
-  text-align: center;
-  padding: 50px 0;
-  margin: 0;
-}
-
-#nav-menu ul li {
-  margin: 20px 0;
-}
-
-#nav-menu ul li a {
-  text-decoration: none;
-  font-size: 2rem;
-  padding: 10px 20px;
-  border-radius: 6px;
-  display: inline-block;
-  transition: all 0.3s ease;
-  color: #fff;
-}
-
-/* HEROOO */
-.hero {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.hero h1 { font-size: 3rem; }
 
 /* ---------------------------
    EVENTS CAROUSEL
@@ -255,7 +146,6 @@ nav ul li a {
 
 .carousel-item {
   min-width: 100%;
-  box-sizing: border-box;
   position: relative;
 }
 
@@ -306,17 +196,12 @@ nav ul li a {
     justify-content: center;
   }
 
-  /* Hero e footer adattati */
-  .hero h1 { font-size: 2rem; }
-  footer p { font-size: 1rem; padding: 0 10px; }
+  /* Footer adattato */
+  footer p { padding: 0 10px; }
 
   .events-carousel {
     padding: 10px 0;
     margin-bottom: 0px;
-  }
-
-  footer {
-    min-height: 150px; /* mobile più compatto */
   }
 }
 
@@ -338,7 +223,6 @@ nav ul li a {
   .carousel {
     width: 70%;
     max-width: 800px;
-    margin: 0 auto;
   }
 }
 
@@ -358,6 +242,15 @@ nav ul li a {
   border-radius: 8px;
   min-width: 80px;
   z-index: 1000;
+
+  /* Effetto NEON sul perimetro del cartello */
+  box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8); /* Effetto glow iniziale */
+  transition: box-shadow 0.3s ease; /* Transizione per l'effetto glow */
+}
+
+/* Intensifica l'effetto neon al passaggio del mouse */
+.exit-sign:hover {
+  box-shadow: 0 0 30px 10px rgba(255, 255, 255, 1); /* Glow più forte al passaggio del mouse */
 }
 
 .exit-left, .exit-right {
@@ -387,11 +280,6 @@ nav ul li a {
   .exit-left .exit-icon {
     height: 18px;              /* icona omino più piccola */
     margin-right: 6px;
-  }
-
-  /* WhatsApp più piccolo su mobile */
-  .whatsapp-link img {
-    height: 30px;
   }
 }
 
@@ -564,28 +452,6 @@ nav ul li a:hover .fas.fa-phone-alt {
 }
 
 /* --- Griglia descrizione Auditorium --- */
-.auditorium-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
-  margin-bottom: 60px;
-  padding: 0 20px;
-}
-
-.grid-text {
-  font-family: 'Roboto', sans-serif;
-  line-height: 1.6;
-  font-size: 1rem;
-}
-
-/* Contenitore immagini a destra */
-.grid-images {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;   /* ✅ permette alle immagini di andare a capo se necessario */
-}
 
 /* Ogni immagine circolare */
 .grid-images .circle-img {
@@ -606,13 +472,7 @@ nav ul li a:hover .fas.fa-phone-alt {
 /* --- Mobile --- */
 @media (max-width: 768px) {
   .auditorium-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
     text-align: center;
-  }
-
-  .grid-images {
-    justify-content: center;
   }
 
   .grid-images .circle-img {
@@ -678,54 +538,12 @@ nav ul li a:hover .fas.fa-phone-alt {
   color: #f1c40f; /* un giallo leggibile e non troppo acceso */
 }
 
-/* Effetto NEON sul perimetro del cartello */
-.exit-sign {
-  box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8); /* Effetto glow iniziale */
-  transition: box-shadow 0.3s ease; /* Transizione per l'effetto glow */
-}
-
-/* Intensifica l'effetto neon al passaggio del mouse */
-.exit-sign:hover {
-  box-shadow: 0 0 30px 10px rgba(255, 255, 255, 1); /* Glow più forte al passaggio del mouse */
-}
-
-.auditorium-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 60px;
-  align-items: start;
-}
-
-/* Contenitore testo */
-.grid-text {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px 60px;
-}
-
-/* Blocco singolo */
-.info-block {
-  background: rgba(255,255,255,0.03);
-  padding: 25px;
-  border-radius: 12px;
-}
-
-.info-block h2 {
-  color: #FFC107;
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-  font-family: 'Playfair Display', serif;
-}
-
-.info-block p {
-  line-height: 1.6;
-  font-family: 'Roboto', sans-serif;
-}
-
 /* Colonna immagini */
 .grid-images {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 30px;
 }
 
@@ -753,34 +571,22 @@ main {
   color: #fff;
 }
 
-/* Hero */
-.hero {
-  text-align: center;
-  margin-bottom: 50px;
-}
-.hero img {
-  width: 100%;
-  max-height: 500px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem;
-  margin-top: 20px;
-  color: #fdd835;
-}
-
 /* Griglia testo e immagini desktop */
 .auditorium-grid {
   display: flex;
   flex-direction: column; /* Testo sopra, immagini sotto */
+  align-items: start;
   gap: 60px;
   margin-bottom: 60px;
+  padding: 0 20px;
 }
 
 /* Testo diviso in blocchi */
 .grid-text {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  font-size: 1rem;
+
   display: grid;
   grid-template-columns: repeat(2, 1fr); /* 2 colonne per i paragrafi */
   gap: 40px 60px;
@@ -819,7 +625,6 @@ footer {
   position: relative;
   background: rgba(0, 0, 0, 0.6); /* overlay elegante e trasparente */
   color: #fff;
-  box-sizing: border-box;
 }
 
 /* Testo e link */
@@ -849,10 +654,6 @@ footer a:hover {
 
 .social-links a svg {
   transition: transform 0.3s ease;
-}
-
-.social-links a:hover svg {
-  transform: scale(1.2);
 }
 
 .social-icon {
@@ -941,6 +742,8 @@ footer a:hover {
 
 /* STILE MENU PRO */
 #nav-menu ul {
+  list-style: none;
+  text-align: center;
   max-width: 90%;
   margin: 80px auto;
   padding: 20px;
@@ -963,10 +766,13 @@ footer a:hover {
   display: flex;
   align-items: center;
   gap: 15px;
+  text-decoration: none;
   font-size: 1.4rem;
   padding: 15px;
   border-radius: 8px;
   background: transparent;
+  transition: all 0.3s ease;
+  color: #fff;
 }
 
 /* ICONE */
@@ -1215,7 +1021,7 @@ footer a:hover {
   border-radius: 50%; 
   object-fit: cover;  
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-  border: none
+  border: none;
 }
 
 /* Versione mobile */
@@ -1318,76 +1124,19 @@ body {
 --------------------------- */
 .hamburger {
   position: absolute;
-  right: 10px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 20px;
-  z-index: 1001;
-}
-
-.hamburger span {
-  display: block;
-  width: 25px;
-  height: 3px;
-  background: #fff;
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg);
-  transform-origin: 5% 5%;
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg);
-  transform-origin: 5% 95%;
-}
-
-/* Mantieni l’hamburger assoluto originale */
-.hamburger {
-  position: absolute;
-  right: 10px; /* Distanza icona hamburger dal bordo */
   top: 50%;
+  right: 10px; /* Distanza icona hamburger dal bordo */
   transform: translateY(-50%);
-  cursor: pointer;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 20px;
+  height: 16px;              /* hamburger più piccolo */
+
+  cursor: pointer;
   z-index: 1001;
-}
 
-/* Righe dell’hamburger */
-.hamburger span {
-  display: block;
-  width: 25px;
-  height: 3px;
-  background: #fff;
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg);
-  transform-origin: 5% 5%;
-}
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg);
-  transform-origin: 5% 95%;
-}
-
-/* Reset button hamburger (remove white box / default styles) */
-.hamburger {
+  /* reset button (remove white box / default styles) */
   background: transparent;
   border: none;
   padding: 0;
@@ -1397,15 +1146,32 @@ body {
   box-shadow: none;
 }
 
-/* evita il quadrato bianco su focus/click */
-.hamburger:focus,
-.hamburger:focus-visible {
-  outline: none;
-  box-shadow: none;
-  background: transparent;
+/* Righe dell'hamburger */
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* opzionale: focus accessibile ma pulito */
+/* ANIMAZIONE HAMBURGER */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg);
+  transform-origin: 5% 5%;
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg);
+  transform-origin: 5% 95%;
+}
+
+/* Focus accessibile, ma pulito (niente quadrato bianco su focus/click) */
 .hamburger:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.8);
   outline-offset: 4px;
@@ -1416,24 +1182,13 @@ button.hamburger {
   -webkit-tap-highlight-color: transparent;
 }
 
-  .hamburger {
-    height: 16px;              /* hamburger più piccolo */
-  }
-
-  .hamburger span {
-    width: 20px;
-    height: 2px;
-  }
-
 /* =========================
    FAQ SECTION PRO (DETAILS VERSION - CLEAN)
 ========================= */
 
 .faq {
-  max-width: 900px;
   margin: 80px auto;
   padding: 40px 20px;
-  box-sizing: border-box;
 }
 
 .faq h2 {
@@ -1447,6 +1202,13 @@ button.hamburger {
   text-shadow: 0 2px 10px rgba(0,0,0,0.6);
 }
 
+/* FIX LARGHEZZA FAQ (evita resize quando si apre) */
+.faq,
+.faq-item {
+  width: 100%;
+  max-width: 900px;
+}
+
 /* CARD */
 .faq-item {
   display: block;
@@ -1458,8 +1220,8 @@ button.hamburger {
 
   transition: all 0.3s ease;
   backdrop-filter: blur(6px);
-  box-sizing: border-box;
   outline: none;
+  contain: layout paint; /* stabilizza il layout */
 }
 
 /* HOVER */
@@ -1482,8 +1244,9 @@ button.hamburger {
   justify-content: space-between;
   align-items: center;
 
-  box-sizing: border-box;
   outline: none;
+  width: 100%;
+  min-width: 0; /* fondamentale per evitare espansioni in flex */
 }
 
 /* rimozione marker browser */
@@ -1553,24 +1316,6 @@ button.hamburger {
   outline: none;
 }
 
-/* FIX LARGHEZZA FAQ (evita resize quando si apre) */
-.faq,
-.faq-item {
-  width: 100%;
-  max-width: 900px;
-  box-sizing: border-box;
-}
-
-.faq-item summary {
-  width: 100%;
-  min-width: 0; /* fondamentale per evitare espansioni in flex */
-}
-
-/* opzionale ma utile per stabilizzare il layout */
-.faq-item {
-  contain: layout paint;
-}
-
 /* MOBILE */
 @media (max-width: 768px) {
   .faq h2 {
@@ -1581,4 +1326,3 @@ button.hamburger {
     font-size: 1rem;
   }
 }
-
