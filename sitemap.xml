@@ -1,63 +1,59 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- HOMEPAGE -->
   <url>
     <loc>https://pioveneauditorium.it/</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <!-- PAGINE PRINCIPALI -->
   <url>
+    <loc>https://pioveneauditorium.it/auditorium-piovene-rocchette.html</loc>
+  </url>
+
+  <url>
     <loc>https://pioveneauditorium.it/calendario.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <url>
     <loc>https://pioveneauditorium.it/archivio-eventi-auditorium-piovene-rocchette.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <!-- CATEGORIE EVENTI -->
   <url>
     <loc>https://pioveneauditorium.it/cinema-piovene-rocchette.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <url>
     <loc>https://pioveneauditorium.it/cinema-ragazzi-piovene-rocchette.html</loc>
-    <lastmod>2025-10-13</lastmod>
   </url>
 
   <url>
     <loc>https://pioveneauditorium.it/musica-piovene-rocchette.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <url>
     <loc>https://pioveneauditorium.it/teatro-piovene-rocchette.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <!-- EVENTI E INIZIATIVE SPECIALI -->
   <url>
-    <loc>https://pioveneauditorium.it/piovene-rocks</loc>
+    <loc>https://pioveneauditorium.it/piovene-rocks.html</loc>
   </url>
 
   <!-- BIGLIETTERIA -->
   <url>
     <loc>https://pioveneauditorium.it/liveticket.html</loc>
-    <lastmod>2026-05-13</lastmod>
   </url>
 
   <!-- CONTATTI E COMUNICAZIONE -->
   <url>
     <loc>https://pioveneauditorium.it/contatti.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <url>
-    <loc>https://pioveneauditorium.it/canale-whatsapp</loc>
+    <loc>https://pioveneauditorium.it/canale-whatsapp.html</loc>
   </url>
 
   <!-- ACCESSIBILITÀ -->
@@ -68,12 +64,10 @@
   <!-- PRIVACY E CONDIZIONI -->
   <url>
     <loc>https://pioveneauditorium.it/privacy.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
   <url>
     <loc>https://pioveneauditorium.it/termini.html</loc>
-    <lastmod>2025-10-07</lastmod>
   </url>
 
 </urlset>

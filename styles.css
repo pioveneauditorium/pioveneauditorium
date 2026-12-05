@@ -7,10 +7,12 @@
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
+html {
   overflow-x: hidden; /* rimuove scroll orizzontale */
+  scroll-padding-top: 96px; /* le ancore non finiscono sotto l'header fisso */
+}
 
+html, body {
   color: #fff;
   background-color: #000;
   line-height: 1.6;
@@ -28,27 +30,100 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+
+  /* "clip" al posto di "hidden": non crea uno scroll container e quindi
+     non rompe l'header sticky */
+  overflow-x: clip;
 }
 
-/* --------------------------- HEADER --------------------------- */
+/* =========================================
+   TITOLI H1
+   Serif editoriale (Playfair Display), avorio caldo,
+   con filetto oro sotto. Vale per tutte le pagine.
+========================================= */
+h1 {
+  width: 100%;
+  max-width: 100%;
+  margin: 36px auto 30px;
+  padding: 0 16px;
+
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+
+  font-family: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  font-size: clamp(1.9rem, 1.15rem + 2.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+
+  color: #f7efd9;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Filetto oro sotto il titolo */
+h1::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 1px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, #d4af37 30%, #d4af37 70%, transparent);
+}
+
+/* --------------------------- HEADER ---------------------------
+   Header sempre visibile (sticky).
+   Mobile/tablet: [Assistenza WhatsApp] [Logo] [Cartello MENU]
+   Desktop (>= 1280px): [Logo] [Menu a vista] [Assistenza WhatsApp]
+--------------------------------------------------------------- */
 header {
-  background: rgba(0, 0, 0, 0.25); /* nero semi-trasparente elegante */
-  display: flex;
-  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  padding: 10px 20px;
-  height: 100px;
-  position: relative;
+  column-gap: 12px;
+  min-height: 64px;
+  padding: 8px 14px;
+}
+
+/* Sfondo scuro sfocato: sta in un pseudo-elemento perché un backdrop-filter
+   sull'header stesso farebbe da contenitore al menu a tutto schermo (position: fixed) */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 8, 8, 0.84);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
 }
 
 header .logo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
   display: flex;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+header .logo a {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
 }
 
 header .logo img {
-  height: 80px;       /* ALTEZZA LOGO */
-  width: auto;         /* mantiene proporzioni */
+  display: block;
+  height: 44px;       /* ALTEZZA LOGO (mobile) */
+  width: auto;        /* mantiene proporzioni */
+  max-width: 100%;
+  object-fit: contain;
   transition: transform 0.2s ease;
 }
 
@@ -84,17 +159,120 @@ nav ul li a {
   color: #fff;
 }
 
-/* LOGO SVG Tablet / schermi medi */
-@media (max-width: 1280px) {
+/* Tablet */
+@media (min-width: 601px) {
+  header {
+    min-height: 72px;
+    padding: 8px 22px;
+    column-gap: 20px;
+  }
+
   header .logo img {
-    height: 60px;  /* più piccolo su tablet/laptop */
+    height: 52px;
   }
 }
 
-/* Smartphone */
-@media (max-width: 600px) {
-  header .logo img {
-    height: 50px;  /* compatto su mobile */
+/* ---------------------------
+   ASSISTENZA WHATSAPP (header)
+--------------------------- */
+.whatsapp-link {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 1001;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(37, 211, 102, 0.55);
+  background: rgba(37, 211, 102, 0.12);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.whatsapp-link:hover {
+  background: rgba(37, 211, 102, 0.24);
+  border-color: #25d366;
+}
+
+.whatsapp-link:focus-visible {
+  outline: 2px solid #fdd835;
+  outline-offset: 3px;
+}
+
+.wa-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #25d366;
+  transition: transform 0.3s ease;
+}
+
+.wa-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+}
+
+.whatsapp-link:hover .wa-icon {
+  transform: scale(1.1);
+}
+
+.wa-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.wa-text strong {
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: normal;   /* su smartphone va a capo: "Assistenza" / "7/7" */
+  max-width: 5.4em;
+}
+
+.wa-text small {
+  display: none;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+@media (min-width: 601px) {
+  .whatsapp-link {
+    gap: 10px;
+    padding: 4px 16px 4px 4px;
+  }
+
+  .wa-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .wa-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .wa-text strong {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    max-width: none;
+  }
+
+  .wa-text small {
+    display: block;
   }
 }
 
@@ -187,15 +365,6 @@ nav ul li a {
    RESPONSIVE 2
 --------------------------- */
 @media (max-width: 1280px) {
-  header {
-    height: 70px;
-  }
-
-  header .logo {
-    width: 100%;
-    justify-content: center;
-  }
-
   /* Footer adattato */
   footer p { padding: 0 10px; }
 
@@ -227,25 +396,29 @@ nav ul li a {
 }
 
 /* ---------------------------
-   CARTELLO VERDE DIETRO HAMBURGER
+   CARTELLO "MENU" (omino uscita + scritta + barre)
+   Su mobile/tablet è il pulsante che apre il menu: tutto il cartello è cliccabile.
 --------------------------- */
 .exit-sign {
-  position: absolute;
-  top: 50%;
-  right: 20px;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: green;
-  padding: 5px 8px;
-  border-radius: 8px;
-  min-width: 80px;
+  grid-column: 3;
+  grid-row: 1;
+  position: relative;
   z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: green;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
 
   /* Effetto NEON sul perimetro del cartello */
   box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8); /* Effetto glow iniziale */
   transition: box-shadow 0.3s ease; /* Transizione per l'effetto glow */
+
+  /* Tre "respiri" di luce all'apertura della pagina, per far notare il cartello */
+  animation: exit-sign-glow 2.4s ease-in-out 1s 3;
 }
 
 /* Intensifica l'effetto neon al passaggio del mouse */
@@ -253,9 +426,24 @@ nav ul li a {
   box-shadow: 0 0 30px 10px rgba(255, 255, 255, 1); /* Glow più forte al passaggio del mouse */
 }
 
+@keyframes exit-sign-glow {
+  0%, 100% { box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8); }
+  50%      { box-shadow: 0 0 30px 10px rgba(255, 255, 255, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exit-sign {
+    animation: none;
+  }
+}
+
 .exit-left, .exit-right {
   display: flex;
   align-items: center;
+}
+
+.exit-right {
+  gap: 8px;
 }
 
 /* Omino */
@@ -263,23 +451,48 @@ nav ul li a {
   height: 24px;
   width: auto;
   display: block;
-  margin-right: 10px;
+}
+
+/* Scritta MENU, come la scritta USCITA dei cartelli veri */
+.exit-label {
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #fff;
+}
+
+.exit-label::before {
+  content: "MENU";
 }
 
 /* ---------------------------
-   Smartphone: riduzione exit-sign
+   Smartphone: riduzione cartello
 --------------------------- */
-@media (max-width: 600px) { /* puoi cambiare la soglia se vuoi */
+@media (max-width: 600px) {
   .exit-sign {
-    padding: 3px 6px;          /* riduce il rettangolo verde */
-    min-width: 60px;           /* più piccolo */
-    top: 60%;                  /* sposta leggermente più in basso */
-    right: 10px;               /* sposta un po' a destra */
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .exit-right {
+    gap: 6px;
   }
 
   .exit-left .exit-icon {
-    height: 18px;              /* icona omino più piccola */
-    margin-right: 6px;
+    height: 20px;
+  }
+
+  .exit-label {
+    font-size: 0.64rem;
+  }
+}
+
+/* Schermi molto stretti: via l'omino, restano scritta e barre */
+@media (max-width: 340px) {
+  .exit-left {
+    display: none;
   }
 }
 
@@ -670,6 +883,111 @@ footer a:hover {
   margin: 0.5rem 0;
 }
 
+/* ---------------------------
+   CTA CANALE WHATSAPP (footer)
+--------------------------- */
+footer .footer-cta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto 34px;
+  padding: 18px 22px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background-color: rgba(10, 10, 10, 0.78);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+footer .footer-cta:hover {
+  background-color: rgba(10, 10, 10, 0.88);
+  border-color: #d4af37;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+footer .footer-cta:focus-visible {
+  outline: 2px solid #fdd835;
+  outline-offset: 4px;
+}
+
+.footer-cta-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25d366;
+}
+
+.footer-cta-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+.footer-cta-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-cta-text strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f7efd9;
+}
+
+.footer-cta-text small {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-cta-btn {
+  flex: 0 0 auto;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #04210f;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+footer .footer-cta:hover .footer-cta-btn {
+  background: #3ee07d;
+}
+
+@media (max-width: 640px) {
+  footer .footer-cta {
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+
+  .footer-cta-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 /* RESPONSIVE MOBILE 4*/
 @media (max-width: 480px) {
   footer {
@@ -707,29 +1025,6 @@ footer a:hover {
     padding: 0;
     line-height: 1.2;
   }
-}
-
-/* ---------------------------
-   WHATSAPP HEADER
---------------------------- */
-.whatsapp-link {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1001;
-  display: flex;
-  align-items: center;
-}
-
-.whatsapp-link img {
-  height: 42px;
-  width: auto;
-  transition: transform 0.3s ease;
-}
-
-.whatsapp-link:hover img {
-  transform: scale(1.15);
 }
 
 /* VIDEO CAROSELLO */
@@ -791,17 +1086,6 @@ footer a:hover {
 /* HOVER */
 #nav-menu ul li a:hover {
   background: rgba(255,255,255,0.05);
-}
-
-/* H1 solo nella home, versione smartphone, font fluido */
-@media (max-width: 768px) {
-  body.home h1 {
-    font-size: clamp(1rem, 5vw, 1.8rem); /* minimo 1rem, massimo 1.8rem, scala con lo schermo */
-    line-height: 1.2;
-    white-space: normal;  /* permette il wrapping se necessario */
-    overflow: visible;    /* niente scroll */
-    text-overflow: clip;
-  }
 }
 
 /* PRESO DA HOME */    
@@ -950,12 +1234,6 @@ footer a:hover {
   object-fit: cover;
   border-radius: 10px;
 }
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem;
-  margin-top: 20px;
-  color: #fdd835;
-}
 
 /* Contenuto: 2 colonne desktop, 1 colonna mobile */
 .auditorium-content {
@@ -998,9 +1276,6 @@ footer a:hover {
 
 /* MOBILE: UNA colonna */
 @media(max-width: 768px) {
-  .hero h1 {
-    font-size: 2rem;
-  }
   .auditorium-content {
     grid-template-columns: 1fr; /* una colonna singola */
   }
@@ -1120,21 +1395,15 @@ body {
 }
 
 /* ---------------------------
-   HAMBURGER
+   HAMBURGER (dentro il cartello MENU)
 --------------------------- */
 .hamburger {
-  position: absolute;
-  top: 50%;
-  right: 10px; /* Distanza icona hamburger dal bordo */
-  transform: translateY(-50%);
-
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 16px;              /* hamburger più piccolo */
+  height: 16px;
 
   cursor: pointer;
-  z-index: 1001;
 
   /* reset button (remove white box / default styles) */
   background: transparent;
@@ -1144,6 +1413,17 @@ body {
   -webkit-appearance: none;
   appearance: none;
   box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Estende l'area di clic a tutto il cartello (omino + scritta + barre),
+   non solo alle 3 linee. Il pulsante resta position: static, quindi
+   il riferimento è .exit-sign. */
+.hamburger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
 }
 
 /* Righe dell'hamburger */
@@ -1171,15 +1451,10 @@ body {
   transform-origin: 5% 95%;
 }
 
-/* Focus accessibile, ma pulito (niente quadrato bianco su focus/click) */
-.hamburger:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-button.hamburger {
-  -webkit-tap-highlight-color: transparent;
+/* Focus accessibile: anello attorno a tutto il cartello */
+.hamburger:focus-visible::after {
+  outline: 2px solid #fdd835;
+  outline-offset: 3px;
 }
 
 /* =========================
@@ -1324,5 +1599,135 @@ button.hamburger {
 
   .faq-item summary {
     font-size: 1rem;
+  }
+}
+
+/* ---------------------------
+   DESKTOP (>= 1280px): menu a vista, niente hamburger
+--------------------------- */
+@media (min-width: 1280px) {
+  header {
+    min-height: 80px;
+    padding: 8px clamp(24px, 2.4vw, 48px);
+    column-gap: clamp(20px, 2vw, 40px);
+  }
+
+  header .logo {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  header .logo img {
+    height: 56px;
+    max-width: 220px;
+  }
+
+  /* Il menu torna una normale barra di navigazione, al centro */
+  #nav-menu,
+  #nav-menu.active {
+    grid-column: 2;
+    grid-row: 1;
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    transition: none;
+    z-index: auto;
+  }
+
+  #nav-menu ul {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(0px, 0.3vw, 6px);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    background: none;
+    border-radius: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  #nav-menu ul li {
+    margin: 0;
+    border-bottom: none;
+  }
+
+  #nav-menu ul li a {
+    position: relative;
+    display: block;
+    padding: 12px clamp(7px, 0.7vw, 12px);
+    border-radius: 0;
+    background: transparent;
+
+    font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: clamp(12.5px, 0.98vw, 14.5px);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.88);
+    transition: color 0.25s ease;
+  }
+
+  /* Nel menu desktop si leggono solo i nomi delle pagine */
+  #nav-menu ul li a svg {
+    display: none;
+  }
+
+  /* Filetto oro che si apre al passaggio del mouse e sulla pagina corrente */
+  #nav-menu ul li a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #d4af37, #fdd835);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+  }
+
+  #nav-menu ul li a:hover,
+  #nav-menu ul li a:focus-visible,
+  #nav-menu ul li a[aria-current="page"] {
+    background: transparent;
+    color: #fff;
+  }
+
+  #nav-menu ul li a:hover::after,
+  #nav-menu ul li a:focus-visible::after,
+  #nav-menu ul li a[aria-current="page"]::after {
+    width: 62%;
+  }
+
+  #nav-menu ul li a[aria-current="page"] {
+    color: #fdd835;
+  }
+
+  #nav-menu ul li a:focus-visible {
+    outline: 2px solid #fdd835;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .whatsapp-link {
+    grid-column: 3;
+  }
+
+  /* Il cartello MENU serve solo dove non c'è il menu a vista */
+  .exit-sign {
+    display: none;
+  }
+}
+
+/* Schermi larghi: nel pulsante Assistenza c'è spazio anche per la seconda riga */
+@media (max-width: 1439px) {
+  .wa-text small {
+    display: none;
   }
 }
