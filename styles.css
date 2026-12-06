@@ -71,6 +71,19 @@ h1::after {
   background: linear-gradient(90deg, transparent, #d4af37 30%, #d4af37 70%, transparent);
 }
 
+/* Testo solo per screen reader (nascosto alla vista, letto dagli ausili) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* --------------------------- HEADER ---------------------------
    Header sempre visibile (sticky).
    Mobile/tablet: [Assistenza WhatsApp] [Logo] [Cartello MENU]
@@ -84,9 +97,9 @@ header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 12px;
-  min-height: 64px;
-  padding: 8px 14px;
+  column-gap: 10px;
+  min-height: 66px;
+  padding: 8px 12px;
 }
 
 /* Sfondo scuro sfocato: sta in un pseudo-elemento perché un backdrop-filter
@@ -120,7 +133,7 @@ header .logo a {
 
 header .logo img {
   display: block;
-  height: 44px;       /* ALTEZZA LOGO (mobile) */
+  height: 48px;       /* ALTEZZA LOGO (mobile) */
   width: auto;        /* mantiene proporzioni */
   max-width: 100%;
   object-fit: contain;
@@ -183,8 +196,8 @@ nav ul li a {
 
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 12px 4px 4px;
+  gap: 7px;
+  padding: 3px 10px 3px 3px;
 
   border-radius: 999px;
   border: 1px solid rgba(37, 211, 102, 0.55);
@@ -208,16 +221,16 @@ nav ul li a {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: #25d366;
   transition: transform 0.3s ease;
 }
 
 .wa-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   fill: #fff;
 }
 
@@ -233,7 +246,7 @@ nav ul li a {
 
 .wa-text strong {
   font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: normal;   /* su smartphone va a capo: "Assistenza" / "7/7" */
@@ -396,7 +409,7 @@ nav ul li a {
 }
 
 /* ---------------------------
-   CARTELLO "MENU" (omino uscita + scritta + barre)
+   CARTELLO "MENU" (omino uscita + scritta)
    Su mobile/tablet è il pulsante che apre il menu: tutto il cartello è cliccabile.
 --------------------------- */
 .exit-sign {
@@ -431,6 +444,11 @@ nav ul li a {
   50%      { box-shadow: 0 0 30px 10px rgba(255, 255, 255, 1); }
 }
 
+@keyframes exit-sign-glow-sm {
+  0%, 100% { box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.6); }
+  50%      { box-shadow: 0 0 18px 5px rgba(255, 255, 255, 0.9); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .exit-sign {
     animation: none;
@@ -442,10 +460,6 @@ nav ul li a {
   align-items: center;
 }
 
-.exit-right {
-  gap: 8px;
-}
-
 /* Omino */
 .exit-left .exit-icon {
   height: 24px;
@@ -453,8 +467,12 @@ nav ul li a {
   display: block;
 }
 
-/* Scritta MENU, come la scritta USCITA dei cartelli veri */
+/* Scritta MENU, come la scritta USCITA dei cartelli veri.
+   Quando il menu è aperto diventa CHIUDI: le due parole stanno nella stessa
+   cella, così il cartello non cambia larghezza e il logo non si sposta. */
 .exit-label {
+  display: inline-grid;
+  justify-items: center;
   font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
@@ -463,21 +481,42 @@ nav ul li a {
   color: #fff;
 }
 
+.exit-label::before,
+.exit-label::after {
+  grid-area: 1 / 1;
+}
+
 .exit-label::before {
   content: "MENU";
 }
 
+.exit-label::after {
+  content: "CHIUDI";
+  visibility: hidden;
+}
+
+.hamburger.active .exit-label::before {
+  visibility: hidden;
+}
+
+.hamburger.active .exit-label::after {
+  visibility: visible;
+}
+
 /* ---------------------------
-   Smartphone: riduzione cartello
+   Smartphone: cartello più piccolo e luce più morbida,
+   per dare più spazio e peso al logo
 --------------------------- */
 @media (max-width: 600px) {
   .exit-sign {
     padding: 4px 8px;
     gap: 6px;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.6);
+    animation-name: exit-sign-glow-sm;
   }
 
-  .exit-right {
-    gap: 6px;
+  .exit-sign:hover {
+    box-shadow: 0 0 18px 5px rgba(255, 255, 255, 0.9);
   }
 
   .exit-left .exit-icon {
@@ -485,11 +524,12 @@ nav ul li a {
   }
 
   .exit-label {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
   }
 }
 
-/* Schermi molto stretti: via l'omino, restano scritta e barre */
+/* Schermi molto stretti: via l'omino, resta la scritta */
 @media (max-width: 340px) {
   .exit-left {
     display: none;
@@ -1395,30 +1435,29 @@ body {
 }
 
 /* ---------------------------
-   HAMBURGER (dentro il cartello MENU)
+   HAMBURGER (pulsante invisibile dentro il cartello MENU)
+   Contiene solo la scritta MENU/CHIUDI; l'area di clic è tutto il cartello.
 --------------------------- */
 .hamburger {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 16px;
-
+  display: block;
   cursor: pointer;
 
   /* reset button (remove white box / default styles) */
   background: transparent;
   border: none;
   padding: 0;
+  margin: 0;
   outline: none;
   -webkit-appearance: none;
   appearance: none;
   box-shadow: none;
+  font: inherit;
+  color: inherit;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Estende l'area di clic a tutto il cartello (omino + scritta + barre),
-   non solo alle 3 linee. Il pulsante resta position: static, quindi
-   il riferimento è .exit-sign. */
+/* Estende l'area di clic a tutto il cartello (omino + scritta).
+   Il pulsante resta position: static, quindi il riferimento è .exit-sign. */
 .hamburger::after {
   content: "";
   position: absolute;
@@ -1426,29 +1465,9 @@ body {
   border-radius: 8px;
 }
 
-/* Righe dell'hamburger */
-.hamburger span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: #fff;
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* ANIMAZIONE HAMBURGER */
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg);
-  transform-origin: 5% 5%;
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg);
-  transform-origin: 5% 95%;
+/* Le vecchie 3 lineette (se ancora presenti nell'HTML di altre pagine) non si vedono più */
+.hamburger > span:not(.exit-label) {
+  display: none;
 }
 
 /* Focus accessibile: anello attorno a tutto il cartello */
