@@ -97,9 +97,9 @@ header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 10px;
-  min-height: 66px;
-  padding: 8px 12px;
+  column-gap: 8px;
+  min-height: 70px;
+  padding: 8px 10px;
 }
 
 /* Sfondo scuro sfocato: sta in un pseudo-elemento perché un backdrop-filter
@@ -133,7 +133,7 @@ header .logo a {
 
 header .logo img {
   display: block;
-  height: 48px;       /* ALTEZZA LOGO (mobile) */
+  height: 54px;       /* ALTEZZA LOGO (mobile) */
   width: auto;        /* mantiene proporzioni */
   max-width: 100%;
   object-fit: contain;
@@ -196,8 +196,8 @@ nav ul li a {
 
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 10px 3px 3px;
+  gap: 6px;
+  padding: 3px 9px 3px 3px;
 
   border-radius: 999px;
   border: 1px solid rgba(37, 211, 102, 0.55);
@@ -221,16 +221,16 @@ nav ul li a {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 29px;
+  height: 29px;
   border-radius: 50%;
   background: #25d366;
   transition: transform 0.3s ease;
 }
 
 .wa-icon svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   fill: #fff;
 }
 
@@ -246,7 +246,7 @@ nav ul li a {
 
 .wa-text strong {
   font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: normal;   /* su smartphone va a capo: "Assistenza" / "7/7" */
@@ -468,7 +468,7 @@ nav ul li a {
 }
 
 /* Scritta MENU, come la scritta USCITA dei cartelli veri.
-   Quando il menu è aperto diventa CHIUDI: le due parole stanno nella stessa
+   Quando il menu è aperto diventa × (chiudi): MENU e × stanno nella stessa
    cella, così il cartello non cambia larghezza e il logo non si sposta. */
 .exit-label {
   display: inline-grid;
@@ -491,7 +491,13 @@ nav ul li a {
 }
 
 .exit-label::after {
-  content: "CHIUDI";
+  content: "×";
+  font-size: 3.2em;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 0.3;
+  align-self: center;
+  transform: translateY(-0.04em);
   visibility: hidden;
 }
 
@@ -509,8 +515,9 @@ nav ul li a {
 --------------------------- */
 @media (max-width: 600px) {
   .exit-sign {
-    padding: 4px 8px;
-    gap: 6px;
+    min-height: 36px;
+    padding: 3px 7px 3px 6px;
+    gap: 3px;
     box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.6);
     animation-name: exit-sign-glow-sm;
   }
@@ -520,12 +527,12 @@ nav ul li a {
   }
 
   .exit-left .exit-icon {
-    height: 20px;
+    height: 22px;
   }
 
   .exit-label {
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
   }
 }
 
