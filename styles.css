@@ -371,60 +371,6 @@ nav ul li a {
   margin-bottom: 20px;
 }
 
-.carousel {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  min-height: 300px;
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-.carousel-track {
-  display: flex;
-  transition: transform 0.5s ease-in-out;
-}
-
-.carousel-item {
-  min-width: 100%;
-  position: relative;
-}
-
-.carousel-item img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-}
-
-.carousel-caption {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
-  background-color: rgba(0,0,0,0.6);
-  padding: 10px;
-  border-radius: 5px;
-}
-
-.carousel button {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: rgba(0,0,0,0.5);
-  border: none;
-  color: #fff;
-  font-size: 2rem;
-  padding: 5px 10px;
-  cursor: pointer;
-  border-radius: 5px;
-  z-index: 10;
-}
-
-.carousel button.prev { left: 10px; }
-.carousel button.next { right: 10px; }
-
 /* ---------------------------
    RESPONSIVE 2
 --------------------------- */
@@ -450,58 +396,353 @@ nav ul li a {
 }
 
 /* ---------------------------
-   Desktop Carousel Width GRANDEZZA CAROSELLO
+   VETRINA EVENTI (carosello con slide statiche)
+   Ogni .slide ha: locandina, categoria, titolo, data, anteprima e pulsanti.
+   Il testo completo sta in .slide-full (nascosto) e si apre nel popup.
 --------------------------- */
-@media (min-width: 1025px) {
-  .carousel {
-    width: 70%;
-    max-width: 800px;
+.carousel-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  background: rgba(8, 8, 8, 0.88);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  touch-action: pan-y; /* lo swipe orizzontale lo gestisce lo script */
+
+  /* Le 7 slide affiancate non devono "allargare" la pagina: la larghezza
+     del carosello la decide solo il contenitore */
+  contain: inline-size;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Locandina: sfondo sfocato + immagine intera (funziona con qualsiasi proporzione) */
+.slide-media {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: var(--poster-ratio, 1 / 1); /* proporzione della locandina su smartphone */
+}
+
+.slide-bg {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(22px) brightness(0.5) saturate(1.1);
+}
+
+.slide-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slide-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #f7efd9;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.slide-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 22px;
+}
+
+.slide-title {
+  font-family: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #f7efd9;
+  text-wrap: balance;
+}
+
+.slide-sub {
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #e6bd55;
+}
+
+.slide-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.slide-when span:last-child {
+  color: #fdd835;
+}
+
+.slide-teaser {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.slide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.slide-more,
+.slide-cta,
+.ev-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.slide-more {
+  background: transparent;
+  color: #fdd835;
+  border: 1px solid rgba(253, 216, 53, 0.65);
+}
+
+.slide-more:hover {
+  background: rgba(253, 216, 53, 0.12);
+  border-color: #fdd835;
+}
+
+.slide-cta,
+.ev-btn-primary {
+  background: #fdd835;
+  color: #111;
+  border: 1px solid #fdd835;
+}
+
+.slide-cta:hover,
+.ev-btn-primary:hover {
+  background: #ffeb3b;
+  border-color: #ffeb3b;
+  transform: translateY(-1px);
+}
+
+.ev-btn-secondary {
+  background: transparent;
+  color: #fdd835;
+  border: 1px solid rgba(253, 216, 53, 0.65);
+}
+
+.slide-more:focus-visible,
+.slide-cta:focus-visible,
+.ev-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Frecce e puntini */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.carousel-controls .prev,
+.carousel-controls .next {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(8, 8, 8, 0.72);
+  color: #f7efd9;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.carousel-controls .prev:hover,
+.carousel-controls .next:hover {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #111;
+}
+
+.carousel-controls .prev:focus-visible,
+.carousel-controls .next:focus-visible,
+.carousel-dot:focus-visible {
+  outline: 2px solid #fdd835;
+  outline-offset: 3px;
+}
+
+.carousel-controls svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.carousel-dot {
+  position: relative;
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.carousel-dot::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: background-color 0.3s ease;
+}
+
+.carousel-dot[aria-current="true"]::before {
+  background: #fdd835;
+}
+
+/* Tablet e desktop: locandina a sinistra, testo a destra */
+@media (min-width: 640px) {
+  .slide {
+    flex-direction: row;
+  }
+
+  .slide-media {
+    flex: 0 0 42%;
+    aspect-ratio: auto;
+    min-height: 400px;
+  }
+
+  .slide-body {
+    padding: 26px 26px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition: none;
   }
 }
 
 /* ---------------------------
    SMARTPHONE (<= 600px): header essenziale
-   [Logo grande a sinistra]            [WhatsApp] [MENU]
-   Il messaggio "Assistenza 7/7" sta nella barretta sopra l'header (.assist-bar).
+   [WhatsApp + 7/7]      [Logo al centro]      [Omino + MENU]
 --------------------------- */
 @media (max-width: 600px) {
   header {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(76px, 1fr) auto minmax(76px, 1fr);
     column-gap: 8px;
-    min-height: 60px;
-    padding: 8px 10px;
+    min-height: 64px;
+    padding: 6px 10px;
   }
 
   header .logo {
-    grid-column: 1;
-    justify-self: start;
+    grid-column: 2;
+    justify-self: center;
   }
 
   header .logo img {
-    height: 44px;
+    height: 48px;
+    filter: drop-shadow(0 0 10px rgba(253, 216, 53, 0.28));
   }
 
-  /* WhatsApp: solo icona, tonda, della stessa altezza del cartello MENU */
+  /* WhatsApp: icona tonda con sotto scritto 7/7 */
   .whatsapp-link {
-    grid-column: 2;
-    width: 38px;
-    height: 38px;
+    grid-column: 1;
+    justify-self: start;
+    flex-direction: column;
+    gap: 3px;
+    width: auto;
+    height: auto;
     padding: 0;
-    gap: 0;
-    justify-content: center;
-    background: #25d366;
-    border-color: #25d366;
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
 
   .whatsapp-link:hover {
-    background: #3ee07d;
-    border-color: #3ee07d;
+    background: none;
   }
 
   .wa-icon {
-    width: auto;
-    height: auto;
-    background: transparent;
+    position: relative;
+    width: 38px;
+    height: 38px;
   }
 
   .wa-icon svg {
@@ -509,8 +750,33 @@ nav ul li a {
     height: 22px;
   }
 
-  /* Il testo resta per gli screen reader, ma non si vede */
+  /* Anello di luce che si espande piano: dà un senso di presenza */
+  .wa-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.7);
+    pointer-events: none;
+    animation: wa-ring 3.2s ease-out infinite;
+  }
+
   .wa-text {
+    display: block;
+  }
+
+  .wa-text strong {
+    display: block;
+    max-width: none;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* La parola "Assistenza" resta per gli screen reader, ma non si vede */
+  .wa-word {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -519,45 +785,21 @@ nav ul li a {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
   }
+
+  .wa-text small {
+    display: none;
+  }
 }
 
-/* Barretta "Assistenza 7/7" sopra l'header: solo smartphone, non resta fissa */
-.assist-bar {
-  display: none;
+@keyframes wa-ring {
+  0%        { transform: scale(1);    opacity: 0.8; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
 }
 
-@media (max-width: 600px) {
-  .assist-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 30px;
-    padding: 4px 12px;
-    background: rgba(37, 211, 102, 0.16);
-    border-bottom: 1px solid rgba(37, 211, 102, 0.35);
-    color: #fff;
-    text-decoration: none;
-    font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
-    font-size: 0.72rem;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-
-  .assist-bar svg {
-    flex: 0 0 auto;
-    width: 14px;
-    height: 14px;
-    fill: #25d366;
-  }
-
-  .assist-bar strong {
-    font-weight: 700;
-  }
-
-  .assist-bar:focus-visible {
-    outline: 2px solid #fdd835;
-    outline-offset: -2px;
+@media (prefers-reduced-motion: reduce) {
+  .wa-icon::after {
+    animation: none;
+    display: none;
   }
 }
 
@@ -568,6 +810,7 @@ nav ul li a {
 .exit-sign {
   grid-column: 3;
   grid-row: 1;
+  justify-self: end;
   position: relative;
   z-index: 1000;
 
@@ -669,8 +912,8 @@ nav ul li a {
 @media (max-width: 600px) {
   .exit-sign {
     min-height: 38px;
-    padding: 3px 9px 3px 7px;
-    gap: 4px;
+    padding: 3px 8px 3px 6px;
+    gap: 2px;
     box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.45);
     animation-name: exit-sign-glow-sm;
   }
@@ -726,142 +969,327 @@ nav ul li a:hover .fas.fa-phone-alt {
 --------------------------- */
 .event-modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.8); /* sfondo semi-trasparente */
+  inset: 0;
+  z-index: 9999;
   display: none;
   justify-content: center;
   align-items: center;
-  z-index: 9999;
-  padding: 20px;
-  overflow-y: auto; /* scroll verticale se contenuto lungo */
+  padding: 18px;
+  background-color: rgba(0, 0, 0, 0.82);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 .event-modal.active {
   display: flex;
 }
 
+/* Con il popup aperto la pagina sotto non scorre */
+html.modal-open {
+  overflow: hidden;
+}
+
 .event-modal-content {
-  background: linear-gradient(145deg, #1a1a1a, #222); /* sfumatura elegante */
-  padding: 25px;
-  border-radius: 12px;
-  max-width: 800px;
-  width: 100%;
-  max-height: 90vh; /* altezza massima per permettere scroll */
-  overflow-y: auto; /* scroll solo sul contenuto */
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
   position: relative;
-  font-family: 'Playfair Display', serif;
-}
-
-.event-modal-content img {
   width: 100%;
-  height: auto;
-  border-radius: 10px;
-  margin-bottom: 15px;
+  max-width: 880px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: #0d0d0d;
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-weight: 500;
 }
 
-.event-modal-content h3 {
-  font-size: 2rem;
-  color: #fdd835;
-  margin-bottom: 10px;
-}
-
-.event-modal-content p {
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 15px;
-  color: #e0e0e0;
-}
-
-/* CTA button nella scheda evento */
-.event-modal-content .cta-button {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 8px 16px;
-  background-color: #fdd835;
-  color: #000;
-  font-weight: 600;
-  border-radius: 12px;
-  text-decoration: none;
-  font-size: 1rem;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
-  transition: all 0.3s ease;
-}
-
-.event-modal-content .cta-button:hover {
-  background-color: #ffeb3b;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 10px rgba(0,0,0,0.4);
-}
-
-/* Bottone X chiudi — con contorno nero */
 .event-modal-close {
   position: absolute;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 2rem;
-  color: #fdd835;                /* X gialla */
-  cursor: pointer;
-  transition: color 0.3s ease;
+  top: 12px;
+  right: 12px;
   z-index: 10;
-  text-shadow: 
-    -1px -1px 0 #000,
-     1px -1px 0 #000,
-    -1px  1px 0 #000,
-     1px  1px 0 #000;            /* contorno nero */
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  background: rgba(8, 8, 8, 0.78);
+  color: #fdd835;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .event-modal-close:hover {
-  color: #ffffff;                /* diventa bianca al passaggio */
+  background: #fdd835;
+  color: #111;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .event-modal-content {
-    padding: 15px;
-  }
-
-  .event-modal-content h3 {
-    font-size: 1.5rem;
-  }
-
-  .event-modal-content p {
-    font-size: 0.9rem;
-  }
-
-  .event-modal-content .cta-button {
-    font-size: 0.9rem;
-    padding: 6px 12px;
-  }
+.event-modal-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
-/* ---------------------------
-   Pulsante "Scopri di più" stile CTA
---------------------------- */
-.more-text {
+.ev-modal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ev-modal-media {
+  position: relative;
+  height: 34vh;
+  min-height: 200px;
+  overflow: hidden;
+  background: #000;
+}
+
+.ev-modal-stick {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ev-modal-bg {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(22px) brightness(0.5) saturate(1.1);
+}
+
+.ev-modal-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ev-modal-text {
+  min-width: 0;
+  padding: 22px 20px 26px;
+}
+
+.ev-chip {
   display: inline-block;
-  background-color: #fdd835;   /* giallo brillante */
-  color: #000;                /* testo nero per contrasto */
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 8px;            /* leggero distacco dal testo */
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #f7efd9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.more-text:hover {
-  background-color: #ffeb3b;  /* giallo un po' più chiaro al passaggio */
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0,0,0,0.25);
+.ev-modal-text h3 {
+  font-family: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #f7efd9;
+  margin: 0 40px 6px 0;
+  text-wrap: balance;
+}
+
+.ev-sub {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e6bd55;
+  margin-bottom: 14px;
+}
+
+.ev-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ev-when span:last-child {
+  color: #fdd835;
+}
+
+.ev-full > * + * {
+  margin-top: 14px;
+}
+
+.ev-full p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ev-full .ev-lead {
+  font-weight: 700;
+  color: #fdd835;
+}
+
+.ev-full h4 {
+  margin-top: 26px;
+  font-family: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f7efd9;
+}
+
+.ev-full a {
+  color: #e6bd55;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ev-full a:hover {
+  color: #ffe49a;
+}
+
+/* I pulsanti dentro il popup non seguono lo stile dei link del testo */
+.ev-full a.ev-btn {
+  text-decoration: none;
+}
+
+.ev-full a.ev-btn-primary,
+.ev-full a.ev-btn-primary:hover {
+  color: #111;
+}
+
+.ev-full a.ev-btn-secondary {
+  color: #fdd835;
+}
+
+.ev-schedule {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.ev-schedule li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ev-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fdd835;
+}
+
+.ev-date small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ev-what {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.ev-place {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ev-what em {
+  display: block;
+  margin-top: 2px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.02rem;
+  font-style: italic;
+  color: #f7efd9;
+}
+
+.ev-full .ev-callout {
+  padding: 12px 14px;
+  border-left: 3px solid #fdd835;
+  border-radius: 0 12px 12px 0;
+  background: rgba(253, 216, 53, 0.08);
+}
+
+.ev-prices {
+  padding: 0;
+  list-style: none;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ev-prices li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 14px;
+  font-size: 0.92rem;
+}
+
+.ev-prices li + li {
+  border-top: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.ev-prices strong {
+  flex: 0 0 auto;
+  color: #fdd835;
+}
+
+.ev-full .ev-note {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.ev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@media (min-width: 720px) {
+  .ev-modal-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .ev-modal-media {
+    height: auto;
+    min-height: 100%;
+    background: #0b0b0b;
+  }
+
+  /* la locandina resta ferma in alto mentre si scorre il testo */
+  .ev-modal-stick {
+    position: sticky;
+    top: 0;
+    height: min(90vh, 640px);
+  }
+
+  .ev-modal-text {
+    padding: 28px 30px 30px;
+  }
+
+  .ev-schedule li {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
 }
 
 /* --- Griglia descrizione Auditorium --- */
@@ -1227,14 +1655,6 @@ footer .footer-cta:hover .footer-cta-btn {
   }
 }
 
-/* VIDEO CAROSELLO */
-.carousel-item video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 /* STILE MENU PRO */
 #nav-menu ul {
   list-style: none;
@@ -1310,7 +1730,7 @@ footer .footer-cta:hover .footer-cta-btn {
 
       .carousel-container {
         flex: 1 1 auto;
-        max-width: 700px;
+        max-width: 760px;
         display: flex;
         flex-direction: column;
         justify-content: center;

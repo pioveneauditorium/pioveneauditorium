@@ -17,48 +17,42 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------------------------
-  // HEADER + HAMBURGER (ACCESSIBILE)
+  // HEADER + MENU (ACCESSIBILE)
+  // Funziona sia con l'header scritto nella pagina (home)
+  // sia con l'header caricato da header.html (altre pagine).
   // ---------------------------
-  loadHTML('header-container', 'header.html', () => {
-
+  function initHeader() {
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.getElementById('nav-menu');
 
-    if (!hamburger || !navMenu) return;
+    if (!hamburger || !navMenu || hamburger.dataset.ready) return;
+    hamburger.dataset.ready = 'true';
 
     const focusableSelector = 'a, button';
 
-    const closeMenu = () => {
-      navMenu.classList.remove('active');
-      hamburger.classList.remove('active');
-      hamburger.setAttribute('aria-expanded', 'false');
+    const setMenu = (open) => {
+      navMenu.classList.toggle('active', open);
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
     };
 
-    const openMenu = () => {
-      navMenu.classList.add('active');
-      hamburger.classList.add('active');
-      hamburger.setAttribute('aria-expanded', 'true');
-    };
+    // click sul cartello MENU
+    hamburger.addEventListener('click', () => {
+      setMenu(!navMenu.classList.contains('active'));
+    });
 
-    const toggleMenu = () => {
-      const isOpen = navMenu.classList.contains('active');
-      isOpen ? closeMenu() : openMenu();
-    };
-
-    // click hamburger
-    hamburger.addEventListener('click', toggleMenu);
-
-    // click su link -> chiudi menu
+    // click su un link -> chiude il menu
     navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', () => setMenu(false));
     });
 
-    // ESC chiude menu
+    // ESC chiude il menu
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
+      if (e.key === 'Escape') setMenu(false);
     });
 
-    // FOCUS TRAP (TAB dentro menu)
+    // FOCUS TRAP (TAB dentro il menu aperto)
     document.addEventListener('keydown', (e) => {
       if (!navMenu.classList.contains('active')) return;
       if (e.key !== 'Tab') return;
@@ -78,7 +72,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-  });
+    // Evidenzia nel menu la pagina in cui ci si trova (aria-current="page")
+    const here = location.pathname.split('/').pop() || 'index.html';
+    navMenu.querySelectorAll('a').forEach(link => {
+      const href = (link.getAttribute('href') || '').split('#')[0];
+      if (href && href === here) link.setAttribute('aria-current', 'page');
+    });
+  }
+
+  if (document.getElementById('header-container')) {
+    loadHTML('header-container', 'header.html', initHeader);
+  } else {
+    initHeader();
+  }
 
   // ---------------------------
   // FOOTER
@@ -86,136 +92,211 @@ document.addEventListener("DOMContentLoaded", () => {
   loadHTML('footer-container', 'footer.html');
 
   // ---------------------------
-  // CAROSELLO
+  // CAROSELLO (slide statiche scritte nell'HTML)
   // ---------------------------
+  const carousel = document.querySelector('.carousel');
   const track = document.querySelector('.carousel-track');
-  const prevButton = document.querySelector('.prev');
-  const nextButton = document.querySelector('.next');
-  let currentIndex = 0;
 
-  function updateCarousel() {
-    if (!track) return;
+  if (carousel && track) {
+    const slides = Array.from(track.children);
+    const prevButton = document.querySelector('.carousel-controls .prev');
+    const nextButton = document.querySelector('.carousel-controls .next');
+    const dotsBox = document.querySelector('.carousel-dots');
+    let currentIndex = 0;
 
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    // puntini di navigazione
+    const dots = dotsBox
+      ? slides.map((slide, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot';
+          dot.setAttribute('aria-label', `Vai all’evento ${i + 1} di ${slides.length}`);
+          dot.addEventListener('click', () => goTo(i));
+          dotsBox.appendChild(dot);
+          return dot;
+        })
+      : [];
 
-    const video = document.getElementById('slide-video');
-    if (video && currentIndex === 0 && video.paused) video.play();
-  }
+    function goTo(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-  function truncateText(text, wordLimit = 15) {
-    if (!text) return "";
-    const words = text.split(/\s+/);
-    return words.length <= wordLimit
-      ? text
-      : words.slice(0, wordLimit).join(' ') + '…';
-  }
+      slides.forEach((slide, i) => {
+        const active = i === currentIndex;
+        // le slide non visibili non si raggiungono con Tab e non vengono lette
+        slide.toggleAttribute('inert', !active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
 
-  if (prevButton && nextButton && track) {
+      dots.forEach((dot, i) => {
+        dot.setAttribute('aria-current', String(i === currentIndex));
+      });
+    }
 
-    prevButton.addEventListener('click', () => {
-      currentIndex =
-        currentIndex === 0
-          ? track.children.length - 1
-          : currentIndex - 1;
+    if (prevButton) prevButton.addEventListener('click', () => goTo(currentIndex - 1));
+    if (nextButton) nextButton.addEventListener('click', () => goTo(currentIndex + 1));
 
-      updateCarousel();
+    // frecce della tastiera quando il focus è nel carosello
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(currentIndex - 1);
+      if (e.key === 'ArrowRight') goTo(currentIndex + 1);
     });
 
-    nextButton.addEventListener('click', () => {
-      currentIndex =
-        currentIndex === track.children.length - 1
-          ? 0
-          : currentIndex + 1;
+    // swipe con il dito (solo movimenti orizzontali)
+    let startX = 0;
+    let startY = 0;
 
-      updateCarousel();
-    });
+    carousel.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
 
-    // CSV EVENTS
-    Papa.parse('https://docs.google.com/spreadsheets/d/e/2PACX-1vTsHetVu62LIgBfbWqJ9AX5vRjWJBiN01Wspsj51i8nr9z5pWKqVb2jG3Zy_aAwJKjN0OiYxZ4mx9-1/pub?output=csv', {
-      download: true,
-      header: true,
-      complete: (results) => {
-
-        results.data.forEach((row) => {
-          if (!row.Immagine || !row.Titolo) return;
-
-          const item = document.createElement('div');
-          item.className = 'carousel-item';
-
-          const img = document.createElement('img');
-          img.src = row.Immagine.trim();
-          img.alt = row.Titolo.trim();
-          img.loading = "lazy";
-
-          const caption = document.createElement('div');
-          caption.className = 'carousel-caption';
-
-          const desc = row.Descrizione?.trim() || "";
-
-          caption.innerHTML = `
-            <h3>${row.Titolo.trim()}</h3>
-            <p>${row.Data || ""} ${row.Orario || ""}</p>
-            <p>${truncateText(desc)} <span class="more-text">Scopri di più</span></p>
-          `;
-
-          caption.querySelector('.more-text')
-            .addEventListener('click', () => {
-              openEventModal({
-                titolo: row.Titolo,
-                dataEvento: row.Data,
-                orario: row.Orario,
-                descrizione: desc,
-                immagine: row.Immagine,
-                linkBiglietti: row.linkBiglietti
-              });
-            });
-
-          item.appendChild(img);
-          item.appendChild(caption);
-          track.appendChild(item);
-        });
-
-        updateCarousel();
+    carousel.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
       }
+    }, { passive: true });
+
+    goTo(0);
+
+    // "Scopri di più" apre il popup della slide
+    track.querySelectorAll('.slide-more').forEach(button => {
+      button.addEventListener('click', () => openEventModal(button.closest('.slide')));
     });
   }
 
   // ---------------------------
-  // MODAL EVENTO
+  // POPUP EVENTO
+  // Il contenuto viene copiato dalla slide (testo completo in .slide-full).
   // ---------------------------
   const modal = document.getElementById('event-modal');
   const modalBody = document.getElementById('event-modal-body');
-  const modalClose = document.querySelector('.event-modal-close');
+  const modalClose = modal ? modal.querySelector('.event-modal-close') : null;
+  let lastFocused = null;
 
-  function openEventModal(data) {
-    if (!modal || !modalBody) return;
+  function makeEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
 
-    modalBody.innerHTML = `
-      ${data.immagine ? `<img src="${data.immagine}" alt="${data.titolo}">` : ''}
-      <h3>${data.titolo}</h3>
-      <p><strong>${data.dataEvento} ${data.orario}</strong></p>
-      <p>${(data.descrizione || "").replace(/\n/g, "<br>")}</p>
-      ${data.linkBiglietti ? `<a href="${data.linkBiglietti}" target="_blank" class="cta-button">Prenota</a>` : ''}
-    `;
+  function openEventModal(slide) {
+    if (!modal || !modalBody || !slide) return;
+
+    lastFocused = document.activeElement;
+    modalBody.replaceChildren();
+
+    const layout = makeEl('div', 'ev-modal-layout');
+
+    // locandina
+    const media = makeEl('div', 'ev-modal-media');
+    const stick = makeEl('div', 'ev-modal-stick');
+    media.appendChild(stick);
+    const bg = slide.querySelector('.slide-bg');
+    const poster = slide.querySelector('.slide-poster');
+    if (bg) {
+      const bgClone = bg.cloneNode(true);
+      bgClone.className = 'ev-modal-bg';
+      bgClone.loading = 'eager';
+      stick.appendChild(bgClone);
+    }
+    if (poster) {
+      const posterClone = poster.cloneNode(true);
+      posterClone.className = 'ev-modal-poster';
+      posterClone.loading = 'eager';
+      stick.appendChild(posterClone);
+    }
+
+    // testi
+    const text = makeEl('div', 'ev-modal-text');
+
+    if (slide.dataset.category) {
+      text.appendChild(makeEl('span', 'ev-chip', slide.dataset.category));
+    }
+
+    const title = slide.querySelector('.slide-title');
+    const heading = makeEl('h3', '', title ? title.textContent : '');
+    heading.id = 'event-modal-title';
+    text.appendChild(heading);
+
+    const sub = slide.querySelector('.slide-sub');
+    if (sub) text.appendChild(makeEl('p', 'ev-sub', sub.textContent));
+
+    const when = slide.querySelector('.slide-when');
+    if (when) {
+      const whenClone = when.cloneNode(true);
+      whenClone.className = 'ev-when';
+      text.appendChild(whenClone);
+    }
+
+    const full = slide.querySelector('.slide-full');
+    if (full) {
+      const fullClone = full.cloneNode(true);
+      fullClone.removeAttribute('hidden');
+      fullClone.className = 'ev-full';
+      text.appendChild(fullClone);
+    }
+
+    layout.appendChild(media);
+    layout.appendChild(text);
+    modalBody.appendChild(layout);
 
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('modal-open');
+
+    const content = modal.querySelector('.event-modal-content');
+    if (content) content.scrollTop = 0;
+    if (modalClose) modalClose.focus();
   }
 
   function closeModal() {
-    if (modal) modal.classList.remove('active');
+    if (!modal || !modal.classList.contains('active')) return;
+
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('modal-open');
+
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
   if (modalClose) modalClose.addEventListener('click', closeModal);
 
   if (modal) {
+    // clic fuori dalla finestra = chiude
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
     });
   }
 
-  // ESC chiude modal
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (!modal || !modal.classList.contains('active')) return;
+
+    // ESC chiude il popup
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+
+    // il focus resta dentro il popup
+    if (e.key === 'Tab') {
+      const focusable = modal.querySelectorAll('a[href], button:not([disabled])');
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   // ---------------------------
@@ -225,23 +306,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const acceptBtn = document.getElementById('accept-cookies');
   const rejectBtn = document.getElementById('reject-cookies');
 
-  const cookieChoice = localStorage.getItem('cookieConsent');
+  let cookieChoice = null;
+  try {
+    cookieChoice = localStorage.getItem('cookieConsent');
+  } catch (err) {
+    // localStorage non disponibile (es. navigazione privata): il banner si mostra comunque
+  }
+
+  const saveChoice = (value) => {
+    try {
+      localStorage.setItem('cookieConsent', value);
+    } catch (err) {
+      // niente da fare: la scelta vale solo per questa visita
+    }
+    if (banner) banner.style.display = 'none';
+  };
 
   if (!cookieChoice && banner) banner.style.display = 'flex';
-
-  if (acceptBtn) {
-    acceptBtn.addEventListener('click', () => {
-      localStorage.setItem('cookieConsent', 'accepted');
-      banner.style.display = 'none';
-    });
-  }
-
-  if (rejectBtn) {
-    rejectBtn.addEventListener('click', () => {
-      localStorage.setItem('cookieConsent', 'rejected');
-      banner.style.display = 'none';
-    });
-  }
+  if (acceptBtn) acceptBtn.addEventListener('click', () => saveChoice('accepted'));
+  if (rejectBtn) rejectBtn.addEventListener('click', () => saveChoice('rejected'));
 
   // ---------------------------
   // VIDEO CLICK PLAY/PAUSE
@@ -259,17 +342,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------------------------
   const images = document.querySelectorAll(".paragraph-image");
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
+  if (images.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
 
-  images.forEach(img => observer.observe(img));
-
-  // INIT CAROSELLO
-  updateCarousel();
+    images.forEach(img => observer.observe(img));
+  } else {
+    images.forEach(img => img.classList.add("in-view"));
+  }
 });
