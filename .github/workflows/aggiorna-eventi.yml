@@ -1,0 +1,51 @@
+# Aggiorna calendario/eventi.csv copiando il foglio Google (lo scarica GitHub, non i visitatori).
+# Funziona ogni ora e anche a mano: scheda "Actions" > "Aggiorna eventi dal foglio" > "Run workflow".
+name: Aggiorna eventi dal foglio
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Scarica il CSV dal foglio Google
+        run: |
+          curl -fsSL "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSqROrdJEDeejhnLMrFq9tTIvX4XUTRz8719e9xflNmyNAYaQB3h_JfM8E9Mes5AVKgaXGKMIDo-pN/pub?output=csv" -o /tmp/eventi.csv
+          # controlli: file non vuoto e con le colonne attese, per non sovrascrivere il calendario con una pagina di errore
+          test -s /tmp/eventi.csv
+          head -n 1 /tmp/eventi.csv | grep -q "Titolo"
+          head -n 1 /tmp/eventi.csv | grep -q "Data"
+          cp /tmp/eventi.csv calendario/eventi.csv
+
+      - name: Salva se il file è cambiato
+        id: salva
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calendario/eventi.csv
+          if git diff --cached --quiet; then
+            echo "cambiato=no" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Aggiorna gli eventi dal foglio Google"
+            git push
+            echo "cambiato=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      # I salvataggi fatti da un workflow non fanno partire da soli la pubblicazione del sito:
+      # qui la richiediamo noi.
+      - name: Pubblica il sito
+        if: steps.salva.outputs.cambiato == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "/repos/${{ github.repository }}/pages/builds"
