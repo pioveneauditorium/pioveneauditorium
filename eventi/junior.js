@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const whatsappText = `🎟️ ${eventData.titolo}%0A📅 ${formatDate(eventData.dataEvento)} - ${eventData.orario}%0A👉 ${shareURL}`;
     const whatsappLink = `https://api.whatsapp.com/send?text=${whatsappText}`;
 
-    // --- Trailer YouTube incorporato ---
+    // --- Trailer: solo link a YouTube (si apre solo con un clic) ---
     let trailerEmbed = '';
     if (eventData.trailer) {
       let videoId = '';
@@ -53,23 +53,19 @@ document.addEventListener("DOMContentLoaded", () => {
       if (ytMatch && ytMatch[1]) videoId = ytMatch[1];
       if (videoId) {
         trailerEmbed = `
-          <div style="margin:15px 0; position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
-            <iframe src="https://www.youtube.com/embed/${videoId}" 
-                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen style="position:absolute; top:0; left:0; width:100%; height:100%; border-radius:12px;">
-            </iframe>
-          </div>`;
+          <p style="margin:15px 0;"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}" target="_blank" rel="noopener" class="cta-button">▶ Guarda il trailer su YouTube</a></p>
+        `;
       }
     }
 
     modalBody.innerHTML = `
-      ${eventData.immagine ? `<img src="${eventData.immagine}" alt="${eventData.titolo}">` : ''}
-      <h3>${eventData.titolo}</h3>
-      <p><strong>Data:</strong> ${formatDate(eventData.dataEvento)} <strong>Orario:</strong> ${eventData.orario}</p>
-      <p>${(eventData.descrizione || '').replace(/\n/g, '<br>')}</p>
+      ${eventData.immagine ? `<img src="${esc(safeUrl(eventData.immagine))}" alt="${esc(eventData.titolo)}">` : ''}
+      <h3>${esc(eventData.titolo)}</h3>
+      <p><strong>Data:</strong> ${esc(formatDate(eventData.dataEvento))} <strong>Orario:</strong> ${esc(eventData.orario)}</p>
+      <p>${esc(eventData.descrizione || '').replace(/\n/g, '<br>')}</p>
       ${trailerEmbed}
-      ${eventData.linkBiglietti ? `<a href="${eventData.linkBiglietti}" target="_blank" class="cta-button">Prenota</a>` : ''}
-      <a href="${whatsappLink}" target="_blank" class="whatsapp-share"><i class="fab fa-whatsapp"></i> Condividi evento</a>`;
+      ${safeUrl(eventData.linkBiglietti) ? `<a href="${esc(safeUrl(eventData.linkBiglietti))}" target="_blank" rel="noopener" class="cta-button">Prenota</a>` : ''}
+      <a href="${esc(whatsappLink)}" target="_blank" rel="noopener" class="whatsapp-share"><i class="fab fa-whatsapp"></i> Condividi evento</a>`;
     modal.classList.add("active");
   }
 
@@ -78,10 +74,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.eventiJuniorJSONLD = [];
 
-  fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRSqROrdJEDeejhnLMrFq9tTIvX4XUTRz8719e9xflNmyNAYaQB3h_JfM8E9Mes5AVKgaXGKMIDo-pN/pub?output=csv')
+  fetch('calendario/eventi.csv')
     .then(res => res.text())
     .then(csvText => {
-      Papa.parse(csvText, {
+      leggiCSV(csvText, {
         header: true,
         skipEmptyLines: true,
         complete: function(results) {
@@ -113,7 +109,7 @@ if (dataEvento) {
 
             if (immagine) {
               const img = document.createElement("img");
-              img.src = immagine;
+              img.src = safeUrl(immagine);
               img.alt = titolo;
               img.className = "event-img";
               div.appendChild(img);
@@ -124,12 +120,12 @@ if (dataEvento) {
             div.appendChild(h3);
 
             const p1 = document.createElement("p");
-            p1.innerHTML = `<strong>Data:</strong> ${formatDate(dataEvento)} <strong>Orario:</strong> ${orario}`;
+            p1.innerHTML = `<strong>Data:</strong> ${esc(formatDate(dataEvento))} <strong>Orario:</strong> ${esc(orario)}`;
             div.appendChild(p1);
 
             const p2 = document.createElement("p");
             const truncated = truncateText(descrizione);
-            p2.innerHTML = `${truncated} <span class="more-text">Scopri di più</span>`;
+            p2.innerHTML = `${esc(truncated)} <span class="more-text">Scopri di più</span>`;
             div.appendChild(p2);
 
             p2.querySelector(".more-text").addEventListener("click", () => {

@@ -1,46 +1,23 @@
 /* ---------------------------
    FONT OSPITATI SUL SITO
-   I file stanno nella cartella /fonts (sottoinsieme "latin": include le lettere
-   accentate italiane). Nessuna richiesta a Google, quindi nessun invio di IP.
+   I file stanno nella cartella /fonts. Nessuna richiesta a Google, quindi nessun invio di IP.
+   Montserrat: un solo file con tutti i pesi (sottoinsieme "latin", lettere accentate comprese).
+   Playfair Display: un solo file con tutti i pesi (fonts/playfair-display.ttf).
 --------------------------- */
 @font-face {
   font-family: "Montserrat";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("fonts/montserrat-500.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/montserrat-700.woff2") format("woff2");
+  src: url("fonts/montserrat-latin.woff") format("woff");
 }
 
 @font-face {
   font-family: "Playfair Display";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("fonts/playfair-display-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Playfair Display";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fonts/playfair-display-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Playfair Display";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/playfair-display-700.woff2") format("woff2");
+  src: url("fonts/playfair-display.ttf") format("truetype");
 }
 
 /* ---------------------------

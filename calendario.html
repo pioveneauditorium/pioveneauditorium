@@ -30,7 +30,6 @@
   <meta name="twitter:image" content="https://pioveneauditorium.it/img/logo2.png">
 
   <!-- Font e CSS -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="calendario/calendario.css">
 
@@ -155,15 +154,16 @@
 
 <div id="footer-container"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
+<script src="js/eventi-utils.js" defer></script>
 <script src="calendario/calendario.js" defer></script>
 <script src="script.js" defer></script>
 
 <script>
+document.addEventListener('DOMContentLoaded', () => {
 fetch('calendario/eventi.csv') // percorso corretto del tuo CSV
   .then(response => response.text())
   .then(csv => {
-    const data = Papa.parse(csv, { header: true }).data;
+    const data = parseCSV(csv);
 
     const events = data
       .filter(e => e.Titolo && e.Data) // filtra solo righe valide
@@ -222,6 +222,7 @@ fetch('calendario/eventi.csv') // percorso corretto del tuo CSV
     document.head.appendChild(script);
   })
   .catch(err => console.error("Errore caricamento CSV:", err));
+});
 </script>
 </body>
 </html>

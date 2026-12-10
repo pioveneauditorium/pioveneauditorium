@@ -46,12 +46,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const whatsappLink = `https://api.whatsapp.com/send?text=${whatsappText}`;
 
     modalBody.innerHTML = `
-      ${eventData.immagine ? `<img src="${eventData.immagine}" alt="${eventData.titolo}">` : ''}
-      <h3>${eventData.titolo}</h3>
-      <p><strong>Data:</strong> ${formatDate(eventData.dataEvento)} <strong>Orario:</strong> ${eventData.orario}</p>
-      <p>${(eventData.descrizione || '').replace(/\n/g, '<br>')}</p>
-      ${eventData.linkBiglietti ? `<a href="${eventData.linkBiglietti}" target="_blank" class="cta-button">Prenota il tuo posto</a>` : ''}
-      <a href="${whatsappLink}" target="_blank" class="whatsapp-share">
+      ${eventData.immagine ? `<img src="${esc(safeUrl(eventData.immagine))}" alt="${esc(eventData.titolo)}">` : ''}
+      <h3>${esc(eventData.titolo)}</h3>
+      <p><strong>Data:</strong> ${esc(formatDate(eventData.dataEvento))} <strong>Orario:</strong> ${esc(eventData.orario)}</p>
+      <p>${esc(eventData.descrizione || '').replace(/\n/g, '<br>')}</p>
+      ${safeUrl(eventData.linkBiglietti) ? `<a href="${esc(safeUrl(eventData.linkBiglietti))}" target="_blank" rel="noopener" class="cta-button">Prenota il tuo posto</a>` : ''}
+      <a href="${esc(whatsappLink)}" target="_blank" rel="noopener" class="whatsapp-share">
         <i class="fab fa-whatsapp"></i> Condividi evento
       </a>`;
     modal.classList.add("active");
@@ -65,10 +65,10 @@ document.addEventListener("DOMContentLoaded", () => {
   window.eventiMusicaJSONLD = [];
 
   // Carica CSV
-  fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRSqROrdJEDeejhnLMrFq9tTIvX4XUTRz8719e9xflNmyNAYaQB3h_JfM8E9Mes5AVKgaXGKMIDo-pN/pub?output=csv')
+  fetch('calendario/eventi.csv')
     .then(res => res.text())
     .then(csvText => {
-      Papa.parse(csvText, {
+      leggiCSV(csvText, {
         header: true,
         skipEmptyLines: true,
         complete: function(results) {
@@ -101,7 +101,7 @@ if (dataEvento) {
 
             if(immagine){
               const imgEl = document.createElement("img");
-              imgEl.src = immagine;
+              imgEl.src = safeUrl(immagine);
               imgEl.alt = titolo;
               imgEl.classList.add("event-img");
               div.appendChild(imgEl);
@@ -112,11 +112,11 @@ if (dataEvento) {
             div.appendChild(h3);
 
             const p1 = document.createElement("p");
-            p1.innerHTML = `<strong>Data:</strong> ${formatDate(dataEvento)} <strong>Orario:</strong> ${orario}`;
+            p1.innerHTML = `<strong>Data:</strong> ${esc(formatDate(dataEvento))} <strong>Orario:</strong> ${esc(orario)}`;
             div.appendChild(p1);
 
             const p2 = document.createElement("p");
-            p2.innerHTML = `${truncateText(descrizione)} <span class="more-text">Scopri di più</span>`;
+            p2.innerHTML = `${esc(truncateText(descrizione))} <span class="more-text">Scopri di più</span>`;
             div.appendChild(p2);
 
             const moreText = p2.querySelector(".more-text");

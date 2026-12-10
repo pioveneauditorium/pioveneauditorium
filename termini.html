@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    Questa pagina rinvia a privacy.html: pubblicare insieme alla nuova privacy.html.
+    Da confermare: foro competente (Tribunale di Vicenza, sezione 13) e orari del Bar nella pagina Contatti.
+  -->
   <title>Termini e Condizioni – Auditorium Piovene Rocchette</title>
-  <meta name="description" content="Leggi i Termini e Condizioni del sito gestito da Dedalofurioso Soc. Coop. per conoscere regole e responsabilità sui servizi offerti." />
+  <meta name="description" content="Termini e condizioni d'uso del sito dell'Auditorium di Piovene Rocchette: contenuti, biglietti, assistenza, proprietà intellettuale e responsabilità.">
   <link rel="canonical" href="https://pioveneauditorium.it/termini.html">
 
   <!-- Favicon -->
@@ -17,172 +20,219 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pioveneauditorium.it/termini.html">
-  <meta property="og:title" content="Termini e Condizioni – Dedalofurioso Soc. Coop.">
-  <meta property="og:description" content="Leggi i Termini e Condizioni del sito gestito da Dedalofurioso Soc. Coop. per conoscere regole e responsabilità sui servizi offerti.">
+  <meta property="og:title" content="Termini e Condizioni – Auditorium Piovene Rocchette">
+  <meta property="og:description" content="Termini e condizioni d'uso del sito dell'Auditorium di Piovene Rocchette: contenuti, biglietti, assistenza, proprietà intellettuale e responsabilità.">
   <meta property="og:image" content="https://pioveneauditorium.it/img/logo2.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Termini e Condizioni – Dedalofurioso Soc. Coop.">
-  <meta name="twitter:description" content="Leggi i Termini e Condizioni del sito gestito da Dedalofurioso Soc. Coop. per conoscere regole e responsabilità sui servizi offerti.">
+  <meta name="twitter:title" content="Termini e Condizioni – Auditorium Piovene Rocchette">
+  <meta name="twitter:description" content="Termini e condizioni d'uso del sito dell'Auditorium di Piovene Rocchette: contenuti, biglietti, assistenza, proprietà intellettuale e responsabilità.">
   <meta name="twitter:image" content="https://pioveneauditorium.it/img/logo2.png">
 
-  <!-- Font e stili -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Stili: i font sono ospitati sul sito (cartella /fonts), nessuna richiesta a server esterni -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="legale.css">
 
-  <!-- Dati strutturati JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Termini e Condizioni",
     "url": "https://pioveneauditorium.it/termini.html",
-    "about": {
-      "@type": "CreativeWork",
-      "name": "Termini e Condizioni Dedalofurioso Soc. Coop."
-    },
+    "inLanguage": ["it", "en"],
+    "dateModified": "2026-12-09",
     "publisher": {
       "@type": "Organization",
       "name": "Dedalofurioso Soc. Coop.",
-      "url": "https://pioveneauditorium.it",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://pioveneauditorium.it/img/logo2.png"
-      }
+      "url": "https://pioveneauditorium.it"
     }
   }
   </script>
-
-  <style>
-    .content-grid { display: grid; grid-template-columns: 1fr minmax(auto,700px) 1fr; gap:2rem; padding:2rem 1rem; }
-    .grid-item { grid-column: 2; }
-
-    main, main * { color:white !important; }
-    h1,h3,h4 { font-family:'Playfair Display',serif; color:inherit; margin-top:1.5rem; }
-    h1 { font-size:2rem; margin-bottom:1rem; }
-    p { font-family:'Roboto',sans-serif; line-height:1.6; color:inherit; margin-bottom:1rem; }
-    a { color:#00bbff; text-decoration:none; }
-    main a:hover { text-decoration:underline; }
-
-    #lang-switch { margin-bottom:1.5rem; font-family:'Roboto',sans-serif; text-align:center; }
-    #lang-switch button {
-      background:none; border:1px solid #0077cc; color:#0077cc;
-      padding:0.4rem 1rem; margin:0 0.5rem; cursor:pointer; font-weight:700;
-      border-radius:4px; transition:0.3s;
-    }
-    #lang-switch button.active,#lang-switch button:hover { background-color:#0077cc; color:white; }
-    .hidden { display:none; }
-
-    @media(max-width:768px){.content-grid{grid-template-columns:1fr;padding:1rem;}.grid-item{grid-column:1;}}
-  </style>
 </head>
 
 <body>
+  <!-- Header caricato da header.html -->
+  <div id="header-container"></div>
 
-<div id="header-container"></div>
-
-<main>
-  <section class="content-grid">
-    <div class="grid-item">
-      <h1>Termini e Condizioni</h1>
-
-      <div id="lang-switch">
-        <button id="btn-it" aria-label="Mostra Termini in Italiano">IT</button>
-        <button id="btn-en" aria-label="Show Terms in English">EN</button>
-      </div>
-
-      <!-- Termini IT -->
-      <div id="terms-it">
-        <p>Benvenuti sul sito dell'Auditorium Comunale di Piovene Rocchette. Il sito è gestito da <strong>Dedalofurioso Soc. Coop.</strong>. L’accesso e l’utilizzo di questo sito implicano l’accettazione dei presenti Termini e Condizioni di servizio.</p>
-
-        <p><strong>Oggetto e ambito</strong></p>
-        <p>Questa pagina disciplina l’uso del sito web <a href="https://pioveneauditorium.it">pioveneauditorium.it</a> e dei servizi offerti, esclusivamente a fini informativi.</p>
-
-        <p><strong>Condizioni di utilizzo</strong></p>
-        <p>Gli utenti si impegnano a utilizzare il sito correttamente, senza violare diritti di terzi, copiare contenuti, diffondere materiale illecito o usare strumenti automatici non autorizzati.</p>
-
-        <p><strong>Proprietà dei contenuti</strong></p>
-        <p>Tutti i contenuti del sito, inclusi testi, immagini, loghi e materiali multimediali, sono di proprietà di Dedalofurioso Soc. Coop. e protetti dalla normativa sul diritto d’autore.</p>
-
-        <p><strong>Limitazioni di responsabilità</strong></p>
-        <p>Dedalofurioso Soc. Coop. non è responsabile per errori, inesattezze, link esterni o contenuti di siti terzi. L’accesso ai servizi avviene secondo le regole del sito.</p>
-
-        <p><strong>Privacy e Cookie</strong></p>
-        <p>Per informazioni sul trattamento dei dati personali e sull’uso dei cookie, consultare la <a href="privacy.html">Privacy e Cookie Policy</a>. Il sito utilizza solo cookie tecnici necessari al funzionamento.</p>
-
-        <p><strong>Legge applicabile e foro competente</strong></p>
-        <p>I presenti Termini e Condizioni sono regolati dalla legge italiana.</p>
-
-        <p><strong>Titolare del trattamento</strong></p>
-        <p>Dedalofurioso Soc. Coop., via San Francesco 24, 36031 Dueville (VI), P.IVA 03072080249, email: <a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a></p>
-
-        <p><strong>Ultimo aggiornamento:</strong> 23 marzo 2026</p>
-      </div>
-
-      <!-- Termini EN -->
-      <div id="terms-en" class="hidden">
-        <p>Welcome to the website of the Municipal Auditorium of Piovene Rocchette. The website is managed by <strong>Dedalofurioso Soc. Coop.</strong>. Accessing and using this website implies acceptance of these Terms and Conditions of Service.</p>
-
-        <p><strong>Purpose and Scope</strong></p>
-        <p>This page governs the use of <a href="https://pioveneauditorium.it">pioveneauditorium.it</a> and the services offered, solely for informational purposes.</p>
-
-        <p><strong>Conditions of Use</strong></p>
-        <p>Users agree to use the website properly, without infringing third-party rights, copying content, spreading illegal material, or using unauthorized automated tools.</p>
-
-        <p><strong>Content Ownership</strong></p>
-        <p>All content, including text, images, logos, and multimedia, is owned by Dedalofurioso Soc. Coop. and protected by copyright law.</p>
-
-        <p><strong>Limitation of Liability</strong></p>
-        <p>Dedalofurioso Soc. Coop. is not responsible for errors, inaccuracies, external links, or third-party content. Access occurs according to site rules.</p>
-
-        <p><strong>Privacy and Cookies</strong></p>
-        <p>For information on personal data processing and cookies, consult the <a href="privacy.html">Privacy and Cookie Policy</a>. The site uses only essential technical cookies.</p>
-
-        <p><strong>Applicable Law and Jurisdiction</strong></p>
-        <p>These Terms and Conditions are governed by Italian law.</p>
-
-        <p><strong>Data Controller</strong></p>
-        <p>Dedalofurioso Soc. Coop., via San Francesco 24, 36031 Dueville (VI), VAT 03072080249, email: <a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a></p>
-
-        <p><strong>Last update:</strong> March 23, 2026</p>
-      </div>
-
+  <main class="legal">
+    <div class="legal-tools" role="group" aria-label="Lingua / Language">
+      <button type="button" id="btn-it" aria-pressed="true">Italiano</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+      <button type="button" id="btn-print">Stampa / PDF</button>
     </div>
-  </section>
-</main>
 
-<div id="footer-container"></div>
+    <div class="legal-doc" id="doc-it" lang="it">
+      <div class="legal-head">
+        <h1>Termini e Condizioni</h1>
+        <p class="legal-lead">Le regole per usare il sito pioveneauditorium.it dell’Auditorium Comunale di Piovene Rocchette: cosa trovi, cosa puoi fare, quali sono le responsabilità di ciascuno.</p>
+        <p class="legal-meta">Ultimo aggiornamento: 9 dicembre 2026</p>
+      </div>
 
-<script src="script.js" defer></script>
+      <div class="legal-body">
+        <aside class="legal-summary" aria-labelledby="it-summary">
+          <h2 id="it-summary">In breve</h2>
+          <ul><li><strong>Il sito informa, non vende:</strong> i biglietti si acquistano su Liveticket o al Bar dell’Auditorium.</li><li><strong>Programmi, orari e prezzi possono cambiare:</strong> fanno fede le comunicazioni ufficiali dell’Auditorium e la pagina dell’evento su Liveticket.</li><li><strong>Contenuti protetti:</strong> i testi e la grafica del sito sono nostri; locandine, immagini e marchi di film e spettacoli appartengono ai rispettivi titolari.</li><li><strong>Assistenza WhatsApp 7/7</strong> per informazioni su programma, biglietti e accessibilità; non è un canale per le emergenze.</li><li><strong>Legge italiana</strong>; per i consumatori restano validi i diritti inderogabili.</li></ul>
+        </aside>
 
-<script>
-  // Multilingua
-  document.addEventListener('DOMContentLoaded', () => {
-    const btnIt = document.getElementById('btn-it');
-    const btnEn = document.getElementById('btn-en');
-    const termsIt = document.getElementById('terms-it');
-    const termsEn = document.getElementById('terms-en');
+        <div class="legal-toc" role="navigation" aria-labelledby="it-toc">
+          <h2 id="it-toc">Indice</h2>
+          <ol><li><a href="#it-s1">Chi gestisce il sito</a></li><li><a href="#it-s2">Oggetto e accettazione</a></li><li><a href="#it-s3">Contenuti informativi: programma, date, orari e prezzi</a></li><li><a href="#it-s4">Biglietti, abbonamenti e prenotazioni</a></li><li><a href="#it-s5">Assistenza e contatti</a></li><li><a href="#it-s6">Uso consentito del sito</a></li><li><a href="#it-s7">Proprietà intellettuale</a></li><li><a href="#it-s8">Crediti e licenze di terzi</a></li><li><a href="#it-s9">Collegamenti e servizi di terzi</a></li><li><a href="#it-s10">Limitazione di responsabilità</a></li><li><a href="#it-s11">Disponibilità del sito e modifiche</a></li><li><a href="#it-s12">Privacy e cookie</a></li><li><a href="#it-s13">Legge applicabile e foro competente</a></li><li><a href="#it-s14">Contatti</a></li></ol>
+        </div>
+        <section class="legal-sec" id="it-s1"><h2><span class="n">1.</span><span>Chi gestisce il sito</span></h2>
+<p>Il sito pioveneauditorium.it presenta il programma e le informazioni dell’Auditorium Comunale di Piovene Rocchette (cinema, teatro, musica e attività per bambini e famiglie). È gestito da:</p>
+<dl class="legal-id"><div><dt>Denominazione</dt><dd>Dedalofurioso Soc. Coop.</dd></div><div><dt>Sede</dt><dd>Via San Francesco 24, 36031 Dueville (VI), Italia</dd></div><div><dt>P. IVA / Codice fiscale</dt><dd>03072080249</dd></div><div><dt>Email</dt><dd><a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a></dd></div><div><dt>PEC</dt><dd><a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a></dd></div></dl>
+</section><section class="legal-sec" id="it-s2"><h2><span class="n">2.</span><span>Oggetto e accettazione</span></h2>
+<p>Questi Termini e Condizioni regolano l’uso del sito. Navigando e usando il sito dichiari di averli letti e di accettarli. Se non sei d’accordo, ti chiediamo di non usare il sito.</p>
+<p>Il trattamento dei dati personali è descritto nella <a href="privacy.html">Privacy e Cookie Policy</a>, che fa parte di queste informazioni.</p>
+</section><section class="legal-sec" id="it-s3"><h2><span class="n">3.</span><span>Contenuti informativi: programma, date, orari e prezzi</span></h2>
+<p>Le pagine del sito (programma, calendario, schede degli eventi, prezzi, riduzioni, orari, cast e durata) hanno scopo informativo. Ci impegniamo a mantenerle aggiornate, ma date, orari, titoli, programmi e prezzi possono cambiare per ragioni organizzative, artistiche o tecniche, anche dopo la pubblicazione.</p>
+<p>In caso di differenze, fanno fede le comunicazioni ufficiali dell’Auditorium (biglietteria, canale WhatsApp e pagina dell’evento sul portale Liveticket). Se noti un errore, scrivici a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>: lo correggeremo appena possibile.</p>
+</section><section class="legal-sec" id="it-s4"><h2><span class="n">4.</span><span>Biglietti, abbonamenti e prenotazioni</span></h2>
+<p><strong>Il sito non vende biglietti.</strong> I biglietti e gli abbonamenti si acquistano sul portale <a href="https://liveticket.it/pioveneauditorium" target="_blank" rel="noopener">Liveticket</a> o al Bar dell’Auditorium, negli orari indicati nella pagina Contatti.</p>
+<p>Quando acquisti su Liveticket, il contratto di acquisto si conclude attraverso la piattaforma di Liveticket e valgono le condizioni di vendita che trovi sul loro portale, comprese le regole su pagamenti, rimborsi, cambi di data e annullamento degli eventi. Le stesse informazioni ti vengono mostrate prima di completare l’acquisto.</p>
+<p>Prezzi, riduzioni e gratuità indicati nelle schede degli eventi sono quelli comunicati al momento della pubblicazione. I pulsanti “Prenota” e “Acquista” presenti nel sito ti portano alla pagina di vendita: non concludono alcun acquisto sul nostro sito.</p>
+</section><section class="legal-sec" id="it-s5"><h2><span class="n">5.</span><span>Assistenza e contatti</span></h2>
+<p>Puoi contattare l’Auditorium via email (<a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>), telefono o <a href="https://wa.me/393519694361" target="_blank" rel="noopener">WhatsApp</a>. L’assistenza via WhatsApp (“Assistenza 7/7”) offre informazioni su programma, biglietti e accessibilità: facciamo il possibile per rispondere nel più breve tempo, ma non garantiamo una risposta entro un tempo determinato.</p>
+<p>Questi canali non sono adatti alle emergenze: in caso di pericolo contatta i servizi di emergenza (112). Per come trattiamo i dati che ci invii, vedi la <a href="privacy.html">Privacy e Cookie Policy</a>.</p>
+</section><section class="legal-sec" id="it-s6"><h2><span class="n">6.</span><span>Uso consentito del sito</span></h2>
+<p>Puoi usare il sito per informarti e per metterti in contatto con noi. Non puoi:</p>
+<ul>
+  <li>usare il sito in modo illecito o per violare diritti di altre persone;</li>
+  <li>tentare accessi non autorizzati, compromettere la sicurezza o il funzionamento del sito, o diffondere virus o codice dannoso;</li>
+  <li>usare strumenti automatici per copiare o sovraccaricare il sito, salvo i motori di ricerca che rispettano le regole del file robots.txt;</li>
+  <li>riprodurre, vendere o sfruttare commercialmente i contenuti del sito senza la nostra autorizzazione scritta.</li>
+</ul>
+</section><section class="legal-sec" id="it-s7"><h2><span class="n">7.</span><span>Proprietà intellettuale</span></h2>
+<p>Testi, grafica, logo, layout e fotografie realizzati per il sito appartengono a Dedalofurioso Soc. Coop. o sono usati con licenza, e sono protetti dalle norme sul diritto d’autore. Puoi consultarli e stamparli per uso personale; ogni altro uso richiede la nostra autorizzazione scritta, salvo i casi consentiti dalla legge (per esempio la citazione).</p>
+<p>Locandine, immagini, trailer, titoli, nomi e marchi di film, spettacoli, artisti, compagnie e distributori appartengono ai rispettivi titolari e sono mostrati per informare sugli eventi in programma. Se sei titolare di un diritto e ritieni che un contenuto sia usato in modo non corretto, scrivici a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>: lo verificheremo e, se necessario, lo rimuoveremo.</p>
+</section><section class="legal-sec" id="it-s8"><h2><span class="n">8.</span><span>Crediti e licenze di terzi</span></h2>
+<ul>
+  <li>Font <strong>Montserrat</strong> e <strong>Playfair Display</strong>: licenza SIL Open Font License 1.1, ospitati sul sito.</li>
+  <li>Icone <strong>Font Awesome Free</strong> (© Fonticons, Inc.): icone con licenza CC BY 4.0, font con licenza SIL OFL 1.1, codice con licenza MIT, ospitati sul sito.</li>
+  <li>Mappe: dati © contributori di OpenStreetMap, disponibili con licenza ODbL (apri la mappa con il collegamento nella pagina Contatti).</li>
+</ul>
+</section><section class="legal-sec" id="it-s9"><h2><span class="n">9.</span><span>Collegamenti e servizi di terzi</span></h2>
+<p>Il sito contiene collegamenti verso siti e servizi di terzi (per esempio WhatsApp, Facebook, Instagram, Liveticket, YouTube, OpenStreetMap). Non controlliamo questi servizi e non siamo responsabili dei loro contenuti, delle loro condizioni e del modo in cui trattano i dati: quando fai clic, valgono le loro regole.</p>
+</section><section class="legal-sec" id="it-s10"><h2><span class="n">10.</span><span>Limitazione di responsabilità</span></h2>
+<p>Facciamo il possibile per garantire che il sito sia corretto, aggiornato e sempre raggiungibile, ma lo mettiamo a disposizione “così com’è”: non garantiamo l’assenza di errori o interruzioni. Nei limiti consentiti dalla legge, Dedalofurioso Soc. Coop. non risponde dei danni derivanti dall’uso o dall’impossibilità di usare il sito, da interruzioni o malfunzionamenti, o dall’affidamento su informazioni non aggiornate.</p>
+<p>Nulla in questi Termini esclude o limita la responsabilità che non può essere esclusa per legge (per esempio in caso di dolo o colpa grave) né i diritti inderogabili dei consumatori.</p>
+</section><section class="legal-sec" id="it-s11"><h2><span class="n">11.</span><span>Disponibilità del sito e modifiche</span></h2>
+<p>Possiamo modificare, sospendere o interrompere il sito o parti di esso, anche senza preavviso, per manutenzione o ragioni organizzative. Possiamo anche aggiornare questi Termini: la versione in vigore è sempre quella pubblicata in questa pagina, con la data dell’ultimo aggiornamento. Continuando a usare il sito dopo la pubblicazione delle modifiche, accetti la nuova versione.</p>
+</section><section class="legal-sec" id="it-s12"><h2><span class="n">12.</span><span>Privacy e cookie</span></h2>
+<p>Il sito non usa cookie di profilazione né strumenti di analisi del traffico. Tutti i dettagli sono nella <a href="privacy.html">Privacy e Cookie Policy</a>.</p>
+</section><section class="legal-sec" id="it-s13"><h2><span class="n">13.</span><span>Legge applicabile e foro competente</span></h2>
+<p>Questi Termini sono regolati dalla legge italiana. Per ogni controversia è competente il Tribunale di Vicenza, salvo che tu sia un consumatore: in quel caso restano ferme le norme inderogabili a tua tutela, compreso il foro del tuo luogo di residenza o domicilio.</p>
+</section><section class="legal-sec" id="it-s14"><h2><span class="n">14.</span><span>Contatti</span></h2>
+<p>Per domande su questi Termini scrivi a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a> o alla PEC <a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a>.</p>
+</section>
+        <p class="legal-foot">Dedalofurioso Soc. Coop. · Via San Francesco 24, 36031 Dueville (VI), Italia · P. IVA 03072080249</p>
+      </div>
+    </div>
+    <div class="legal-doc" id="doc-en" lang="en" hidden>
+      <div class="legal-head">
+        <h1>Terms and Conditions</h1>
+        <p class="legal-lead">The rules for using the website pioveneauditorium.it of the Auditorium Comunale di Piovene Rocchette: what you will find, what you may do, and each party’s responsibilities.</p>
+        <p class="legal-meta">Last updated: December 9, 2026</p>
+      </div>
 
-    function showItalian() {
-      termsIt.classList.remove('hidden');
-      termsEn.classList.add('hidden');
-      btnIt.classList.add('active');
-      btnEn.classList.remove('active');
-    }
+      <div class="legal-body">
+        <aside class="legal-summary" aria-labelledby="en-summary">
+          <h2 id="en-summary">In short</h2>
+          <ul><li><strong>The site informs, it does not sell:</strong> tickets are bought on Liveticket or at the Auditorium Bar.</li><li><strong>Programmes, times and prices may change:</strong> the Auditorium’s official communications and the event page on Liveticket prevail.</li><li><strong>Protected content:</strong> the site’s texts and graphics are ours; posters, images and trademarks of films and shows belong to their owners.</li><li><strong>WhatsApp support, seven days a week,</strong> for information about the programme, tickets and accessibility; it is not an emergency channel.</li><li><strong>Italian law</strong> applies; consumers keep their mandatory rights.</li></ul>
+        </aside>
 
-    function showEnglish() {
-      termsIt.classList.add('hidden');
-      termsEn.classList.remove('hidden');
-      btnEn.classList.add('active');
-      btnIt.classList.remove('active');
-    }
+        <div class="legal-toc" role="navigation" aria-labelledby="en-toc">
+          <h2 id="en-toc">Contents</h2>
+          <ol><li><a href="#en-s1">Who runs the website</a></li><li><a href="#en-s2">Scope and acceptance</a></li><li><a href="#en-s3">Informational content: programme, dates, times and prices</a></li><li><a href="#en-s4">Tickets, subscriptions and bookings</a></li><li><a href="#en-s5">Support and contacts</a></li><li><a href="#en-s6">Permitted use of the website</a></li><li><a href="#en-s7">Intellectual property</a></li><li><a href="#en-s8">Credits and third-party licences</a></li><li><a href="#en-s9">Links and third-party services</a></li><li><a href="#en-s10">Limitation of liability</a></li><li><a href="#en-s11">Availability and changes</a></li><li><a href="#en-s12">Privacy and cookies</a></li><li><a href="#en-s13">Governing law and jurisdiction</a></li><li><a href="#en-s14">Contacts</a></li></ol>
+        </div>
+        <section class="legal-sec" id="en-s1"><h2><span class="n">1.</span><span>Who runs the website</span></h2>
+<p>The website pioveneauditorium.it presents the programme and information of the Auditorium Comunale di Piovene Rocchette (cinema, theatre, music and activities for children and families). It is run by:</p>
+<dl class="legal-id"><div><dt>Company name</dt><dd>Dedalofurioso Soc. Coop.</dd></div><div><dt>Address</dt><dd>Via San Francesco 24, 36031 Dueville (VI), Italia</dd></div><div><dt>VAT no. / Tax code</dt><dd>03072080249</dd></div><div><dt>Email</dt><dd><a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a></dd></div><div><dt>Certified email (PEC)</dt><dd><a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a></dd></div></dl>
+</section><section class="legal-sec" id="en-s2"><h2><span class="n">2.</span><span>Scope and acceptance</span></h2>
+<p>These Terms and Conditions govern the use of the website. By browsing and using the site, you declare that you have read and accepted them. If you do not agree, please do not use the site.</p>
+<p>The processing of personal data is described in the <a href="privacy.html#en">Privacy and Cookie Policy</a>, which forms part of this information.</p>
+</section><section class="legal-sec" id="en-s3"><h2><span class="n">3.</span><span>Informational content: programme, dates, times and prices</span></h2>
+<p>The pages of the website (programme, calendar, event pages, prices, discounts, times, cast and running time) are for information purposes. We aim to keep them up to date, but dates, times, titles, programmes and prices may change for organisational, artistic or technical reasons, even after publication.</p>
+<p>In case of differences, the Auditorium’s official communications prevail (box office, WhatsApp channel and the event page on the Liveticket portal). If you notice a mistake, write to <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a> and we will correct it as soon as possible.</p>
+</section><section class="legal-sec" id="en-s4"><h2><span class="n">4.</span><span>Tickets, subscriptions and bookings</span></h2>
+<p><strong>The website does not sell tickets.</strong> Tickets and subscriptions are bought on the <a href="https://liveticket.it/pioveneauditorium" target="_blank" rel="noopener">Liveticket</a> portal or at the Auditorium Bar, during the hours shown on the Contacts page.</p>
+<p>When you buy on Liveticket, the purchase contract is concluded through Liveticket’s platform and the sales conditions on their portal apply, including rules on payments, refunds, date changes and event cancellations. The same information is shown to you before you complete the purchase.</p>
+<p>Prices, discounts and free admission shown on event pages are those communicated at the time of publication. The “Book” and “Buy” buttons on the site take you to the sales page: they do not conclude any purchase on our site.</p>
+</section><section class="legal-sec" id="en-s5"><h2><span class="n">5.</span><span>Support and contacts</span></h2>
+<p>You can contact the Auditorium by email (<a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>), phone or <a href="https://wa.me/393519694361" target="_blank" rel="noopener">WhatsApp</a>. WhatsApp support (“Assistenza 7/7”, seven days a week) provides information about the programme, tickets and accessibility: we do our best to reply as soon as possible, but we do not guarantee a reply within a set time.</p>
+<p>These channels are not suitable for emergencies: in case of danger, contact the emergency services (112). For how we handle the data you send us, see the <a href="privacy.html#en">Privacy and Cookie Policy</a>.</p>
+</section><section class="legal-sec" id="en-s6"><h2><span class="n">6.</span><span>Permitted use of the website</span></h2>
+<p>You may use the website to get information and to get in touch with us. You may not:</p>
+<ul>
+  <li>use the site unlawfully or to infringe other people’s rights;</li>
+  <li>attempt unauthorised access, compromise the security or operation of the site, or spread viruses or malicious code;</li>
+  <li>use automated tools to copy or overload the site, except for search engines that comply with the robots.txt rules;</li>
+  <li>reproduce, sell or commercially exploit the site’s content without our written permission.</li>
+</ul>
+</section><section class="legal-sec" id="en-s7"><h2><span class="n">7.</span><span>Intellectual property</span></h2>
+<p>Texts, graphics, logo, layout and photographs created for the site belong to Dedalofurioso Soc. Coop. or are used under licence, and are protected by copyright law. You may view and print them for personal use; any other use requires our written permission, except where allowed by law (for example quotation).</p>
+<p>Posters, images, trailers, titles, names and trademarks of films, shows, artists, companies and distributors belong to their respective owners and are shown to inform about upcoming events. If you are a rights holder and believe content is being used improperly, write to <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>: we will review it and, if necessary, remove it.</p>
+</section><section class="legal-sec" id="en-s8"><h2><span class="n">8.</span><span>Credits and third-party licences</span></h2>
+<ul>
+  <li><strong>Montserrat</strong> and <strong>Playfair Display</strong> fonts: SIL Open Font License 1.1, hosted on this site.</li>
+  <li><strong>Font Awesome Free</strong> icons (© Fonticons, Inc.): icons under CC BY 4.0, fonts under SIL OFL 1.1, code under MIT, hosted on this site.</li>
+  <li>Maps: data © OpenStreetMap contributors, available under the ODbL licence (open the map from the link on the Contacts page).</li>
+</ul>
+</section><section class="legal-sec" id="en-s9"><h2><span class="n">9.</span><span>Links and third-party services</span></h2>
+<p>The website contains links to third-party sites and services (for example WhatsApp, Facebook, Instagram, Liveticket, YouTube, OpenStreetMap). We do not control these services and are not responsible for their content, their terms or how they process data: when you click, their rules apply.</p>
+</section><section class="legal-sec" id="en-s10"><h2><span class="n">10.</span><span>Limitation of liability</span></h2>
+<p>We do our best to keep the site accurate, up to date and always reachable, but we provide it “as is”: we do not guarantee that it is free of errors or interruptions. To the extent permitted by law, Dedalofurioso Soc. Coop. is not liable for damage arising from the use of, or inability to use, the site, from interruptions or malfunctions, or from reliance on outdated information.</p>
+<p>Nothing in these Terms excludes or limits liability that cannot be excluded by law (for example in case of wilful misconduct or gross negligence) or consumers’ mandatory rights.</p>
+</section><section class="legal-sec" id="en-s11"><h2><span class="n">11.</span><span>Availability and changes</span></h2>
+<p>We may change, suspend or discontinue the site or parts of it, even without notice, for maintenance or organisational reasons. We may also update these Terms: the version in force is always the one published on this page, with the date of the last update. By continuing to use the site after changes are published, you accept the new version.</p>
+</section><section class="legal-sec" id="en-s12"><h2><span class="n">12.</span><span>Privacy and cookies</span></h2>
+<p>The website does not use profiling cookies or traffic analytics tools. Full details are in the <a href="privacy.html#en">Privacy and Cookie Policy</a>.</p>
+</section><section class="legal-sec" id="en-s13"><h2><span class="n">13.</span><span>Governing law and jurisdiction</span></h2>
+<p>These Terms are governed by Italian law. The Court of Vicenza has jurisdiction over any dispute, unless you are a consumer: in that case, the mandatory rules protecting you remain in force, including the courts of your place of residence or domicile.</p>
+</section><section class="legal-sec" id="en-s14"><h2><span class="n">14.</span><span>Contacts</span></h2>
+<p>For questions about these Terms, write to <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a> or to the certified email <a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a>.</p>
+</section>
+        <p class="legal-foot">Dedalofurioso Soc. Coop. · Via San Francesco 24, 36031 Dueville (VI), Italia · VAT 03072080249</p>
+      </div>
+    </div>
+  </main>
 
-    btnIt.addEventListener('click', showItalian);
-    btnEn.addEventListener('click', showEnglish);
-    showItalian();
-  });
-</script>
+  <!-- Footer caricato da footer.html -->
+  <div id="footer-container"></div>
 
+  <!-- Avviso cookie / privacy -->
+  <div id="cookie-banner" class="cookie-banner">
+    <p>
+      Questo sito utilizza solo strumenti tecnici essenziali per il corretto funzionamento.
+      <a href="privacy.html">Maggiori informazioni</a>.
+    </p>
+    <button id="accept-cookies">Chiudi</button>
+  </div>
+
+  <script src="script.js" defer></script>
+  <script>
+    // Cambio lingua IT / EN (la lingua inglese si apre anche con l'indirizzo ...#en)
+    (function () {
+      var it = document.getElementById('doc-it');
+      var en = document.getElementById('doc-en');
+      var bIt = document.getElementById('btn-it');
+      var bEn = document.getElementById('btn-en');
+
+      function show(lang) {
+        var isEn = lang === 'en';
+        it.hidden = isEn;
+        en.hidden = !isEn;
+        bIt.setAttribute('aria-pressed', String(!isEn));
+        bEn.setAttribute('aria-pressed', String(isEn));
+      }
+
+      bIt.addEventListener('click', function () { show('it'); });
+      bEn.addEventListener('click', function () { show('en'); });
+      document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
+
+      show(location.hash.indexOf('#en') === 0 ? 'en' : 'it');
+    })();
+  </script>
 </body>
 </html>

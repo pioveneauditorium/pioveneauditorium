@@ -2,1540 +2,306 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    PRIMA DI PUBBLICARE QUESTA PAGINA verificare che il sito corrisponda a quanto scritto:
+    1. nessuna pagina carica Google Fonts (usare i font in /fonts);
+    2. nessuna pagina carica Font Awesome, PapaParse o altre librerie da cdnjs/jsDelivr/altri CDN;
+    3. calendario.js e eventi/*.js leggono un file CSV del sito, non Google Sheets;
+    4. i trailer YouTube e la mappa OpenStreetMap non sono incorporati (iframe): solo link;
+    5. le immagini degli eventi stanno sul sito;
+    6. confermare la durata di conservazione di email/WhatsApp (12 mesi, sezione 3).
+  -->
   <title>Privacy e Cookie Policy – Auditorium Piovene Rocchette</title>
-  <meta name="description" content="Informativa sulla privacy e sugli strumenti tecnici utilizzati dal sito Auditorium Comunale di Piovene Rocchette, gestito da Dedalofurioso Soc. Coop.">
-
+  <meta name="description" content="Informativa privacy e cookie del sito dell'Auditorium di Piovene Rocchette: quali dati trattiamo, perché, per quanto tempo e come esercitare i tuoi diritti.">
   <link rel="canonical" href="https://pioveneauditorium.it/privacy.html">
 
-  <link rel="icon" href="https://pioveneauditorium.it/img/favicon_centered_32x32.png" sizes="32x32">
-  <link rel="icon" href="https://pioveneauditorium.it/img/favicon_centered_16x16.png" sizes="16x16">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="https://pioveneauditorium.it/img/favicon_centered_32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://pioveneauditorium.it/img/favicon_centered_16x16.png">
   <link rel="shortcut icon" href="https://pioveneauditorium.it/img/favicon_centered.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" href="https://pioveneauditorium.it/img/favicon_centered_180x180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://pioveneauditorium.it/img/favicon_centered_180x180.png">
 
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pioveneauditorium.it/privacy.html">
   <meta property="og:title" content="Privacy e Cookie Policy – Auditorium Piovene Rocchette">
-  <meta property="og:description" content="Informativa sulla privacy dell'Auditorium Comunale di Piovene Rocchette.">
+  <meta property="og:description" content="Informativa privacy e cookie del sito dell'Auditorium di Piovene Rocchette: quali dati trattiamo, perché, per quanto tempo e come esercitare i tuoi diritti.">
   <meta property="og:image" content="https://pioveneauditorium.it/img/logo2.png">
 
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy e Cookie Policy – Auditorium Piovene Rocchette">
-  <meta name="twitter:description" content="Informativa sulla privacy dell'Auditorium Comunale di Piovene Rocchette.">
+  <meta name="twitter:description" content="Informativa privacy e cookie del sito dell'Auditorium di Piovene Rocchette: quali dati trattiamo, perché, per quanto tempo e come esercitare i tuoi diritti.">
   <meta name="twitter:image" content="https://pioveneauditorium.it/img/logo2.png">
 
+  <!-- Stili: i font sono ospitati sul sito (cartella /fonts), nessuna richiesta a server esterni -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="legale.css">
 
-  <style>
-    .content-grid {
-      display: grid;
-      grid-template-columns: 1fr minmax(0, 700px) 1fr;
-      gap: 2rem;
-      padding: 2rem 1rem;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy e Cookie Policy",
+    "url": "https://pioveneauditorium.it/privacy.html",
+    "inLanguage": ["it", "en"],
+    "dateModified": "2026-12-09",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Dedalofurioso Soc. Coop.",
+      "url": "https://pioveneauditorium.it"
     }
-
-    .grid-item {
-      grid-column: 2;
-      min-width: 0;
-    }
-
-    main, main * {
-      color: white !important;
-      box-sizing: border-box;
-    }
-
-    main h1, main h2, main h3 {
-      font-family: Georgia, serif;
-      margin-top: 1.8rem;
-      line-height: 1.3;
-    }
-
-    main h1 {
-      font-size: 2rem;
-      margin-top: 0;
-      margin-bottom: 1.5rem;
-    }
-
-    main h2 {
-      font-size: 1.5rem;
-    }
-
-    main h3 {
-      font-size: 1.15rem;
-    }
-
-    main p, main li {
-      font-family: Arial, sans-serif;
-      font-size: 0.97rem;
-      line-height: 1.7;
-    }
-
-    main p {
-      margin-bottom: 1rem;
-    }
-
-    main ul {
-      padding-left: 1.5rem;
-      margin-bottom: 1.3rem;
-    }
-
-    main li {
-      margin-bottom: 0.6rem;
-    }
-
-    main a {
-      color: #55caff !important;
-      text-decoration: underline;
-      overflow-wrap: anywhere;
-    }
-
-    main a:hover {
-      color: #ffffff !important;
-    }
-
-    #lang-switch {
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    #lang-switch button {
-      background: transparent;
-      border: 1px solid #0077cc;
-      color: #ffffff;
-      padding: 0.5rem 1.2rem;
-      margin: 0 0.3rem;
-      cursor: pointer;
-      font-weight: bold;
-      border-radius: 4px;
-    }
-
-    #lang-switch button.active,
-    #lang-switch button:hover {
-      background: #0077cc;
-      color: #ffffff;
-    }
-
-    #lang-switch button:focus-visible {
-      outline: 2px solid #55caff;
-      outline-offset: 3px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .privacy-note {
-      border-left: 3px solid #55caff;
-      padding-left: 1rem;
-      margin: 1.5rem 0;
-    }
-
-    @media(max-width: 768px) {
-      .content-grid {
-        grid-template-columns: 1fr;
-        padding: 1rem;
-      }
-
-      .grid-item {
-        grid-column: 1;
-      }
-
-      main h1 {
-        font-size: 1.7rem;
-      }
-    }
-  </style>
+  }
+  </script>
 </head>
 
 <body>
-
-<div id="header-container"></div>
-
-<main>
-  <section class="content-grid">
-    <div class="grid-item">
-
-      <h1>Privacy e Cookie Policy</h1>
-
-      <div id="lang-switch" aria-label="Seleziona la lingua">
-        <button id="btn-it" type="button" class="active"
-                aria-pressed="true" aria-controls="privacy-it">
-          IT
-        </button>
-        <button id="btn-en" type="button"
-                aria-pressed="false" aria-controls="privacy-en">
-          EN
-        </button>
-      </div>
-
-      <!-- ========================= -->
-      <!-- VERSIONE ITALIANA -->
-      <!-- ========================= -->
-
-      <div id="privacy-it">
-
-        <h2>Informativa sulla Privacy</h2>
-
-        <p>
-          La presente informativa descrive le modalità con cui
-          vengono trattati i dati personali degli utenti che
-          visitano il sito web
-          <a href="https://pioveneauditorium.it">pioveneauditorium.it</a>
-          e utilizzano i servizi e i collegamenti in esso presenti.
-        </p>
-
-        <p>
-          L'informativa è resa ai sensi degli articoli 12, 13 e 14
-          del Regolamento (UE) 2016/679, di seguito GDPR, e della
-          normativa italiana applicabile in materia di protezione
-          dei dati personali.
-        </p>
-
-        <h3>1. Titolare del trattamento</h3>
-
-        <p>
-          Il titolare del trattamento è:
-        </p>
-
-        <p>
-          <strong>Dedalofurioso Soc. Coop.</strong><br>
-          Via San Francesco 24<br>
-          36031 Dueville (VI), Italia<br>
-          P. IVA / Codice Fiscale: 03072080249<br>
-          Email:
-          <a href="mailto:info@pioveneauditorium.it">
-            info@pioveneauditorium.it
-          </a><br>
-          PEC:
-          <a href="mailto:dedalofurioso@pec.confcooperative.it">
-            dedalofurioso@pec.confcooperative.it
-          </a>
-        </p>
-
-        <h3>2. Tipologie di dati personali trattati</h3>
-
-        <p>
-          In relazione alla navigazione e all'utilizzo del sito
-          possono essere trattate le seguenti categorie di dati:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Dati tecnici di navigazione:</strong>
-            indirizzo IP, informazioni sul browser e sul dispositivo,
-            data e ora delle richieste, risorse richieste, pagine
-            visitate e altri dati tecnici trasmessi automaticamente
-            durante la comunicazione tra il dispositivo dell'utente
-            e i server che forniscono i contenuti.
-          </li>
-
-          <li>
-            <strong>Dati di contatto:</strong>
-            nome, indirizzo email, numero di telefono e altre
-            informazioni che l'utente comunica volontariamente
-            attraverso email, telefonate o messaggi WhatsApp.
-          </li>
-
-          <li>
-            <strong>Dati contenuti nelle comunicazioni e nelle candidature:</strong>
-            informazioni, richieste e contenuti inseriti dall'utente
-            nei messaggi inviati al titolare; per le candidature a
-            Piovene Rocks! 2027, nome, indirizzo email, breve
-            presentazione personale e del progetto musicale e link
-            a un brano da ascoltare.
-          </li>
-
-          <li>
-            <strong>Dati relativi all'utilizzo di servizi esterni:</strong>
-            informazioni tecniche che possono essere trasmesse ai
-            fornitori terzi quando il browser carica risorse esterne
-            utilizzate dal sito oppure quando l'utente seleziona
-            collegamenti verso piattaforme esterne.
-          </li>
-        </ul>
-
-        <p>
-          Il sito non dispone di moduli online propri per la raccolta
-          delle candidature. Per partecipare a Piovene Rocks! 2027
-          è necessario inviare una email secondo le modalità indicate
-          nella sezione dedicata di questa informativa.
-        </p>
-
-        <h3>3. Finalità e basi giuridiche del trattamento</h3>
-
-        <p>
-          I dati personali sono trattati per le seguenti finalità:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Funzionamento e sicurezza del sito:</strong>
-            consentire la trasmissione delle pagine e dei contenuti,
-            gestire le richieste al server, garantire la disponibilità
-            del servizio e prevenire accessi non autorizzati o
-            attività dannose.
-            La base giuridica è il legittimo interesse del titolare
-            alla gestione e alla sicurezza del sito, ai sensi
-            dell'art. 6, par. 1, lett. f) GDPR.
-          </li>
-
-          <li>
-            <strong>Caricamento e visualizzazione dei contenuti:</strong>
-            rendere disponibili le informazioni sugli eventi e
-            le risorse tecniche necessarie al funzionamento delle
-            pagine. La base giuridica è il legittimo interesse del
-            titolare a fornire i contenuti richiesti dall'utente,
-            ai sensi dell'art. 6, par. 1, lett. f) GDPR.
-          </li>
-
-          <li>
-            <strong>Gestione delle richieste di informazioni:</strong>
-            rispondere a email, telefonate e messaggi ricevuti.
-            La base giuridica è l'esecuzione di misure precontrattuali
-            richieste dall'interessato, ove applicabile
-            (art. 6, par. 1, lett. b) GDPR), oppure il legittimo
-            interesse del titolare a gestire le comunicazioni
-            ricevute (art. 6, par. 1, lett. f) GDPR).
-          </li>
-
-          <li>
-            <strong>Gestione delle candidature a Piovene Rocks! 2027:</strong>
-            ricevere le candidature, verificare i requisiti di
-            partecipazione, esaminare le proposte musicali,
-            effettuare la selezione e contattare i candidati
-            selezionati. La base giuridica è il legittimo interesse
-            del titolare a organizzare e gestire la selezione,
-            ai sensi dell'art. 6, par. 1, lett. f) GDPR, previa
-            valutazione del necessario bilanciamento; per le attività
-            necessarie alla conferma e gestione della partecipazione,
-            la base giuridica è, ove applicabile, l'esecuzione di
-            misure precontrattuali o di accordi con l'interessato
-            (art. 6, par. 1, lett. b) GDPR).
-          </li>
-
-          <li>
-            <strong>Adempimenti normativi:</strong>
-            adempiere a obblighi previsti dalla legge.
-            La base giuridica è l'adempimento di un obbligo legale,
-            ai sensi dell'art. 6, par. 1, lett. c) GDPR.
-          </li>
-        </ul>
-
-        <h3>4. Modalità del trattamento e misure di sicurezza</h3>
-
-        <p>
-          Il trattamento avviene mediante strumenti informatici
-          e telematici, secondo principi di liceità, correttezza,
-          trasparenza, minimizzazione, limitazione delle finalità
-          e sicurezza.
-        </p>
-
-        <p>
-          Il titolare adotta misure tecniche e organizzative
-          adeguate alla natura dei dati e ai rischi del trattamento,
-          allo scopo di proteggerli da accessi non autorizzati,
-          perdita, divulgazione o utilizzo illecito.
-        </p>
-
-        <h3>5. Hosting e servizi di terze parti</h3>
-
-        <p>
-          Il sito è pubblicato tramite
-          <strong>GitHub Pages</strong>, servizio di hosting statico
-          fornito da GitHub.
-        </p>
-
-        <p>
-          Durante la visita del sito, il fornitore di hosting può
-          trattare dati tecnici di connessione, tra cui l'indirizzo
-          IP e informazioni relative alle richieste effettuate
-          dal browser, per finalità connesse alla fornitura,
-          alla manutenzione e alla sicurezza del servizio.
-        </p>
-
-        <p>
-          Per ulteriori informazioni sul trattamento effettuato
-          da GitHub è possibile consultare:
-          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-             target="_blank" rel="noopener noreferrer">
-            Informativa Privacy di GitHub
-          </a>.
-        </p>
-
-        <p>
-          Il sito utilizza inoltre alcuni servizi esterni per
-          rendere disponibili contenuti e funzionalità:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Google Sheets:</strong>
-            alcuni dati relativi agli eventi sono caricati
-            attraverso un documento pubblicato tramite Google
-            Sheets. Per rendere disponibile tale contenuto,
-            il browser dell'utente effettua richieste ai server
-            di Google. In occasione di tali richieste possono
-            essere trasmessi dati tecnici, come l'indirizzo IP
-            e le informazioni necessarie alla comunicazione.
-            Informazioni:
-            <a href="https://policies.google.com/privacy"
-               target="_blank" rel="noopener noreferrer">
-              Privacy Policy di Google
-            </a>.
-          </li>
-
-          <li>
-            <strong>jsDelivr:</strong>
-            il sito carica la libreria JavaScript PapaParse
-            attraverso il servizio CDN jsDelivr.
-            Il caricamento comporta una richiesta del browser
-            ai server del servizio, che possono ricevere
-            l'indirizzo IP e informazioni tecniche della
-            connessione.
-            Informazioni:
-            <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net"
-               target="_blank" rel="noopener noreferrer">
-              Informativa Privacy di jsDelivr
-            </a>.
-          </li>
-        </ul>
-
-        <p>
-          Questi servizi vengono contattati automaticamente
-          quando il browser richiede le relative risorse.
-          Il trattamento dei dati da parte dei rispettivi
-          fornitori avviene secondo le loro informative
-          e condizioni di servizio.
-        </p>
-
-        <p>
-          Per la gestione della corrispondenza email il titolare
-          utilizza il servizio Aruba Mail. Il fornitore può trattare
-          i dati tecnici e i contenuti delle email secondo i propri
-          ruoli e le condizioni del servizio. Per maggiori
-          informazioni si rinvia all’<a href="https://www.aruba.it/informativa_privacy.aspx"
-          target="_blank" rel="noopener noreferrer">informativa privacy di Aruba</a>.
-        </p>
-
-        <p>
-          I dati possono inoltre essere comunicati, nei limiti
-          delle rispettive competenze e quando necessario, a:
-        </p>
-
-        <ul>
-          <li>personale autorizzato dal titolare;</li>
-          <li>fornitori di servizi informatici e assistenza tecnica;</li>
-          <li>professionisti e consulenti;</li>
-          <li>autorità pubbliche, nei casi previsti dalla legge.</li>
-        </ul>
-
-        <p>
-          I soggetti esterni che trattano dati personali per conto
-          del titolare sono designati responsabili del trattamento
-          ai sensi dell'art. 28 GDPR quando ne ricorrono i presupposti.
-          Altri fornitori possono invece operare come autonomi
-          titolari del trattamento, secondo i rispettivi ruoli
-          e le condizioni dei servizi utilizzati.
-        </p>
-
-        <h3>6. Collegamenti a servizi e piattaforme esterne</h3>
-
-        <p>
-          Il sito contiene collegamenti a servizi e piattaforme
-          esterne, tra cui WhatsApp, Facebook, Instagram e
-          LiveTicket.
-        </p>
-
-        <p>
-          La semplice presenza di un collegamento non comporta,
-          di per sé, che il sito incorpori o carichi automaticamente
-          contenuti dalla piattaforma di destinazione.
-          Quando l'utente seleziona un collegamento, viene
-          indirizzato al relativo servizio esterno.
-        </p>
-
-        <p>
-          Da quel momento, il trattamento dei dati effettuato
-          dalla piattaforma di destinazione è disciplinato
-          dalle informative e dalle condizioni del relativo
-          fornitore.
-        </p>
-
-        <p>
-          In particolare, eventuali acquisti o prenotazioni
-          effettuati tramite LiveTicket sono gestiti attraverso
-          la piattaforma esterna, secondo le condizioni e
-          l'informativa applicabili a tale servizio.
-        </p>
-
-        <h3>7. WhatsApp: chat, gruppi e canali</h3>
-
-        <p>
-          Il sito contiene collegamenti che consentono all'utente
-          di contattare l'Auditorium tramite WhatsApp oppure
-          di accedere a gruppi o canali WhatsApp.
-        </p>
-
-        <p>
-          Se l'utente clicca su tali collegamenti, viene
-          indirizzato alla piattaforma WhatsApp, gestita
-          da Meta. L'utilizzo del servizio è soggetto alle
-          informative e alle condizioni stabilite da Meta
-          e WhatsApp.
-        </p>
-
-        <p>
-          Se l'utente avvia una conversazione con l'Auditorium,
-          il titolare può ricevere il numero di telefono,
-          il nome del profilo e il contenuto dei messaggi,
-          nella misura in cui tali informazioni siano rese
-          disponibili dal servizio. I dati sono utilizzati
-          per gestire e rispondere alla comunicazione.
-        </p>
-
-        <p>
-          <strong>Attenzione ai gruppi WhatsApp:</strong>
-          partecipando a un gruppo, il numero di telefono,
-          il nome del profilo e altre informazioni rese
-          visibili dalle impostazioni dell'account possono
-          essere visualizzati dagli altri partecipanti,
-          secondo le funzionalità e le impostazioni di WhatsApp.
-          L'utente è invitato a valutare attentamente queste
-          informazioni prima di aderire.
-        </p>
-
-        <p>Informative ufficiali:</p>
-
-        <ul>
-          <li>
-            <a href="https://www.whatsapp.com/legal/privacy-policy-eea"
-               target="_blank" rel="noopener noreferrer">
-              Privacy Policy WhatsApp – Spazio Economico Europeo
-            </a>
-          </li>
-          <li>
-            <a href="https://www.whatsapp.com/legal/channels-privacy-policy-eea"
-               target="_blank" rel="noopener noreferrer">
-              Privacy Policy dei canali WhatsApp – Spazio Economico Europeo
-            </a>
-          </li>
-        </ul>
-
-        <h3>8. Trasferimento dei dati fuori dallo Spazio Economico Europeo</h3>
-
-        <p>
-          Alcuni fornitori dei servizi sopra indicati possono
-          trattare dati personali anche in Paesi situati al di
-          fuori dello Spazio Economico Europeo.
-        </p>
-
-        <p>
-          Qualora si verifichino trasferimenti di dati personali
-          verso Paesi terzi, questi dovranno avvenire nel rispetto
-          delle condizioni previste dagli articoli 44 e seguenti
-          del GDPR, ad esempio sulla base di una decisione di
-          adeguatezza della Commissione europea o di altre
-          garanzie previste dalla normativa applicabile.
-        </p>
-
-        <p>
-          Per conoscere le modalità e le garanzie adottate dai
-          singoli fornitori è possibile consultare le rispettive
-          informative sulla privacy.
-        </p>
-
-        <h3>9. Periodo di conservazione dei dati</h3>
-
-        <p>
-          I dati personali sono conservati per un periodo
-          non superiore a quello necessario al conseguimento
-          delle finalità per cui sono raccolti, tenendo conto
-          degli obblighi normativi e delle esigenze di tutela
-          dei diritti del titolare.
-        </p>
-
-        <ul>
-          <li>
-            <strong>Dati tecnici di navigazione:</strong>
-            sono conservati secondo le politiche e i tempi
-            stabiliti dal fornitore di hosting e dagli eventuali
-            servizi tecnici coinvolti, per finalità di
-            funzionamento e sicurezza.
-          </li>
-
-          <li>
-            <strong>Comunicazioni email e WhatsApp:</strong>
-            sono conservate per il tempo necessario a gestire
-            la richiesta e gli eventuali adempimenti successivi,
-            salvo ulteriori obblighi di legge o esigenze di
-            tutela dei diritti del titolare.
-          </li>
-
-          <li>
-            <strong>Dati amministrativi, contabili o legali:</strong>
-            sono conservati per i termini previsti dalla
-            normativa applicabile. I dati relativi alle candidature
-            a Piovene Rocks! 2027 sono conservati fino al 28 agosto
-            2027 e successivamente cancellati, salvo che la
-            conservazione sia necessaria per obblighi di legge
-            o per la tutela dei diritti del titolare. Per i
-            partecipanti confermati, i documenti amministrativi
-            e contabili sono conservati per i termini di legge.
-          </li>
-        </ul>
-
-        <h3>10. Natura del conferimento dei dati</h3>
-
-        <p>
-          La navigazione del sito non richiede all'utente
-          l'inserimento di dati personali.
-        </p>
-
-        <p>
-          L'utente decide liberamente se contattare il titolare
-          tramite email, telefono o WhatsApp.
-          Il conferimento dei dati necessari a gestire la
-          comunicazione è facoltativo, ma il mancato invio
-          delle informazioni indispensabili può rendere
-          impossibile rispondere alla richiesta.
-        </p>
-
-        <h3>11. Cookie, memoria locale e strumenti di tracciamento</h3>
-
-        <p>
-          In base all'esame dei file del sito attualmente
-          disponibili, non risultano implementati strumenti
-          di profilazione pubblicitaria o di analisi statistica
-          del traffico quali Meta Pixel, Google Analytics
-          o Google Tag Manager.
-        </p>
-
-        <p>
-          Il titolare non utilizza intenzionalmente cookie
-          propri di profilazione o pubblicitari.
-          Nei file esaminati non risulta codice che imposti
-          direttamente cookie HTTP propri per finalità
-          di profilazione o tracciamento.
-        </p>
-
-        <p>
-          Il sito utilizza la memoria locale del browser
-          (<code>localStorage</code>) per ricordare la scelta
-          effettuata dall'utente nell'avviso relativo alla
-          privacy e ai cookie.
-        </p>
-
-        <p>
-          Tale informazione viene memorizzata nel browser
-          dell'utente e non costituisce, tecnicamente,
-          un cookie HTTP. Questa funzionalità viene utilizzata
-          per ricordare la scelta dell'utente e non per
-          finalità pubblicitarie o di profilazione.
-        </p>
-
-        <p>
-          Il caricamento di risorse esterne, come Google Sheets
-          e jsDelivr, comporta richieste ai rispettivi server
-          e può determinare il trattamento di dati tecnici
-          di connessione da parte dei fornitori.
-          L'eventuale utilizzo di cookie o di altre tecnologie
-          da parte di tali soggetti è disciplinato dalle
-          rispettive informative e configurazioni.
-        </p>
-
-        <p>
-          I collegamenti a WhatsApp, Facebook, Instagram
-          e LiveTicket sono collegamenti esterni: in assenza
-          di contenuti incorporati, la semplice visualizzazione
-          del collegamento non equivale all'accesso alla
-          piattaforma esterna.
-        </p>
-
-        <p>
-          Gli eventuali cookie e strumenti strettamente
-          necessari alla trasmissione della comunicazione
-          o all'erogazione di un servizio esplicitamente
-          richiesto dall'utente possono essere utilizzati
-          nei limiti previsti dalla normativa, senza
-          necessità di consenso preventivo, fermo restando
-          l'obbligo di fornire adeguata informativa.
-        </p>
-
-        <p>
-          Qualora vengano introdotti in futuro cookie o
-          altri strumenti di tracciamento non necessari,
-          il sito sarà aggiornato e verranno adottate le
-          misure informative e di acquisizione del consenso
-          eventualmente richieste dalla normativa vigente.
-        </p>
-
-        <h3>12. Diritti dell'interessato</h3>
-
-        <p>
-          Ai sensi degli articoli 15-22 del GDPR, l'interessato
-          può esercitare, nei limiti e alle condizioni previste
-          dalla normativa, i seguenti diritti:
-        </p>
-
-        <ul>
-          <li>diritto di accesso ai propri dati personali;</li>
-          <li>diritto di rettifica dei dati inesatti o incompleti;</li>
-          <li>diritto alla cancellazione dei dati, nei casi previsti;</li>
-          <li>diritto alla limitazione del trattamento;</li>
-          <li>diritto alla portabilità dei dati, ove applicabile;</li>
-          <li>diritto di opposizione al trattamento, nei casi previsti;</li>
-          <li>
-            diritto di non essere sottoposto a una decisione
-            basata unicamente su un trattamento automatizzato,
-            compresa la profilazione, nei casi previsti dall'art. 22 GDPR.
-          </li>
-        </ul>
-
-        <p>
-          Per esercitare i propri diritti è possibile contattare
-          il titolare del trattamento:
-        </p>
-
-        <p>
-          Email:
-          <a href="mailto:info@pioveneauditorium.it">
-            info@pioveneauditorium.it
-          </a><br>
-          PEC:
-          <a href="mailto:dedalofurioso@pec.confcooperative.it">
-            dedalofurioso@pec.confcooperative.it
-          </a>
-        </p>
-
-        <p>
-          L'interessato ha inoltre diritto di proporre reclamo
-          al Garante per la protezione dei dati personali,
-          qualora ritenga che il trattamento dei propri dati
-          violi la normativa applicabile.
-        </p>
-
-        <p>
-          Sito ufficiale:
-          <a href="https://www.garanteprivacy.it/"
-             target="_blank" rel="noopener noreferrer">
-            www.garanteprivacy.it
-          </a>.
-        </p>
-
-        <h3>13. Modifiche all'informativa</h3>
-
-        <p>
-          Il titolare si riserva di aggiornare la presente
-          informativa in caso di modifiche normative, tecniche
-          o organizzative che incidano sul trattamento dei
-          dati personali o sui servizi utilizzati dal sito.
-        </p>
-
-        <p>
-          La versione aggiornata sarà pubblicata su questa
-          pagina. Si invita pertanto l'utente a consultarla
-          periodicamente.
-        </p>
-
-        <p>
-          <strong>Ultimo aggiornamento:</strong> 1 dicembre 2026
-        </p>
-
-        <h3 id="piovene-rocks-privacy">14. Informativa specifica – Piovene Rocks! 2027</h3>
-
-        <h3>14.1 Candidature e dati trattati</h3>
-        <p>
-          Piovene Rocks! 2027 è la prima edizione di una selezione
-          musicale prevista nella primavera 2027 presso l’Auditorium
-          Comunale di Piovene Rocchette. Possono candidarsi le persone
-          che abbiano compiuto 18 anni. La candidatura è gratuita e
-          deve essere inviata a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>,
-          includendo una breve presentazione personale e del progetto
-          musicale e un link per ascoltare un brano.
-        </p>
-        <p>
-          Saranno selezionati 8 partecipanti. Soltanto i candidati
-          selezionati saranno contattati via email per confermare la
-          propria partecipazione. Il contributo di € 20 sarà richiesto
-          esclusivamente dopo la selezione e soltanto se il candidato
-          conferma di partecipare. L’evento si svolgerà solo se sarà
-          possibile individuare e ottenere la conferma di tutti gli
-          8 partecipanti.
-        </p>
-
-        <h3>14.2 Finalità e basi giuridiche</h3>
-        <p>
-          I dati sono trattati per ricevere e valutare le candidature,
-          verificare il requisito anagrafico, selezionare i progetti
-          musicali e contattare i candidati selezionati. La base
-          giuridica è il legittimo interesse del titolare a organizzare
-          la selezione (art. 6, par. 1, lett. f) GDPR), previa
-          valutazione del bilanciamento con i diritti e le libertà
-          degli interessati. Per le attività necessarie alla conferma
-          e gestione della partecipazione si applica, ove pertinente,
-          l’art. 6, par. 1, lett. b) GDPR. Gli eventuali adempimenti
-          amministrativi, fiscali e contabili sono svolti in presenza
-          di un obbligo di legge (art. 6, par. 1, lett. c) GDPR).
-        </p>
-
-        <h3>14.3 Link al brano musicale</h3>
-        <p>
-          Il candidato può fornire un link a un brano ospitato su una
-          piattaforma esterna. Il titolare utilizza il link per
-          ascoltare e valutare la proposta; la piattaforma esterna
-          può trattare dati personali secondo la propria informativa
-          e le proprie condizioni. Si invita a non inviare dati
-          personali non pertinenti o di terzi.
-        </p>
-
-        <h3>14.4 Conservazione</h3>
-        <p>
-          I dati delle candidature, sia selezionate sia non selezionate,
-          saranno conservati fino al 28 agosto 2027 e successivamente
-          cancellati, salvo obblighi di legge o necessità di accertare,
-          esercitare o difendere un diritto. Per i partecipanti che
-          confermano la partecipazione, i documenti amministrativi e
-          contabili saranno conservati per i termini previsti dalla
-          normativa applicabile.
-        </p>
-
-        <h3>14.5 Comunicazione dei dati e immagini/promozione</h3>
-        <p>
-          I dati sono accessibili al personale autorizzato e, quando
-          necessario, ai fornitori che supportano il titolare nella
-          gestione dei servizi informatici e della comunicazione,
-          nel rispetto dei rispettivi ruoli privacy. Il nome, le
-          immagini, i video, le registrazioni e i brani dei partecipanti
-          non saranno utilizzati per finalità promozionali sulla sola
-          base della candidatura: dopo la selezione e la conferma della
-          partecipazione, l’eventuale autorizzazione a tali utilizzi
-          sarà richiesta separatamente e in modo specifico.
-        </p>
-
-        <h3>14.6 Conferimento e diritti</h3>
-        <p>
-          La candidatura è libera e gratuita. Il mancato invio della
-          presentazione o del link al brano non consente di valutare
-          la proposta. L’interessato può esercitare i diritti descritti
-          nelle sezioni 1 e 12 della presente informativa, utilizzando
-          i recapiti del titolare.
-        </p>
-      </div>
-
-
-      <!-- ========================= -->
-      <!-- ENGLISH VERSION -->
-      <!-- ========================= -->
-
-      <div id="privacy-en" class="hidden">
-
-        <h2>Privacy Policy</h2>
-
-        <p>
-          This Privacy Policy explains how personal data are
-          processed when users visit
-          <a href="https://pioveneauditorium.it">pioveneauditorium.it</a>
-          and use the services and links available on the website.
-        </p>
-
-        <p>
-          This notice is provided pursuant to Articles 12, 13
-          and 14 of Regulation (EU) 2016/679 (General Data
-          Protection Regulation – GDPR) and applicable
-          Italian data protection legislation.
-        </p>
-
-        <h3>1. Data Controller</h3>
-
-        <p>
-          The Data Controller is:
-        </p>
-
-        <p>
-          <strong>Dedalofurioso Soc. Coop.</strong><br>
-          Via San Francesco 24<br>
-          36031 Dueville (VI), Italy<br>
-          VAT / Tax Code: 03072080249<br>
-          Email:
-          <a href="mailto:info@pioveneauditorium.it">
-            info@pioveneauditorium.it
-          </a><br>
-          PEC:
-          <a href="mailto:dedalofurioso@pec.confcooperative.it">
-            dedalofurioso@pec.confcooperative.it
-          </a>
-        </p>
-
-        <h3>2. Categories of Personal Data Processed</h3>
-
-        <p>
-          Depending on how users browse and use the website,
-          the following categories of personal data may be processed:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Technical browsing data:</strong>
-            IP address, browser and device information, date
-            and time of requests, requested resources, pages
-            visited and other technical data automatically
-            transmitted during communication between the
-            user's device and the servers providing website content.
-          </li>
-
-          <li>
-            <strong>Contact data:</strong>
-            name, email address, telephone number and other
-            information voluntarily provided through emails,
-            telephone calls or WhatsApp messages.
-          </li>
-
-          <li>
-            <strong>Communication and application content:</strong>
-            information, requests and content included in messages
-            sent to the Data Controller; for Piovene Rocks! 2027
-            applications, name, email address, a brief personal
-            and music-project presentation, and a link to one song.
-          </li>
-
-          <li>
-            <strong>Data relating to external services:</strong>
-            technical information that may be transmitted
-            to third-party providers when the browser loads
-            external resources used by the website or when
-            users select links to external platforms.
-          </li>
-        </ul>
-
-        <p>
-          The website does not provide its own online application
-          form. Applications for Piovene Rocks! 2027 must be sent
-          by email as described in the dedicated section of
-          this Privacy Policy.
-        </p>
-
-        <h3>3. Purposes and Legal Bases</h3>
-
-        <p>
-          Personal data are processed for the following purposes:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Website operation and security:</strong>
-            delivering pages and content, handling server
-            requests, ensuring service availability and
-            preventing unauthorized access or malicious activity.
-            Legal basis: the legitimate interests of the Data
-            Controller in operating and securing the website
-            (Article 6(1)(f) GDPR).
-          </li>
-
-          <li>
-            <strong>Loading and displaying content:</strong>
-            making event information available and providing
-            the technical resources required for website
-            functionality. Legal basis: the legitimate
-            interests of the Data Controller in providing
-            the content requested by users (Article 6(1)(f) GDPR).
-          </li>
-
-          <li>
-            <strong>Handling information requests:</strong>
-            responding to emails, telephone calls and
-            messages received from users. Legal basis:
-            pre-contractual measures requested by the data
-            subject, where applicable (Article 6(1)(b) GDPR),
-            or the legitimate interests of the Data Controller
-            in managing communications (Article 6(1)(f) GDPR).
-          </li>
-
-          <li>
-            <strong>Piovene Rocks! 2027 applications:</strong>
-            receiving applications, checking eligibility,
-            reviewing music proposals, selecting participants
-            and contacting selected candidates. The legal basis
-            is the Data Controller's legitimate interest in
-            organizing and managing the selection (Article 6(1)(f)
-            GDPR), subject to the required balancing assessment;
-            activities necessary to confirm and manage participation
-            are based, where applicable, on pre-contractual measures
-            or arrangements with the data subject (Article 6(1)(b)
-            GDPR).
-          </li>
-
-          <li>
-            <strong>Legal obligations:</strong>
-            compliance with legal requirements.
-            Legal basis: compliance with a legal obligation
-            (Article 6(1)(c) GDPR).
-          </li>
-        </ul>
-
-        <h3>4. Processing Methods and Security Measures</h3>
-
-        <p>
-          Personal data are processed using electronic and
-          IT systems in accordance with the principles of
-          lawfulness, fairness, transparency, data minimization,
-          purpose limitation and security.
-        </p>
-
-        <p>
-          The Data Controller adopts appropriate technical
-          and organizational measures, taking into account
-          the nature of the data and the risks involved,
-          to protect personal data against unauthorized
-          access, loss, disclosure or unlawful use.
-        </p>
-
-        <h3>5. Hosting and Third-Party Services</h3>
-
-        <p>
-          The website is published through
-          <strong>GitHub Pages</strong>, a static hosting
-          service provided by GitHub.
-        </p>
-
-        <p>
-          When users visit the website, the hosting provider
-          may process technical connection data, including
-          IP addresses and information relating to browser
-          requests, for purposes connected with the provision,
-          maintenance and security of the service.
-        </p>
-
-        <p>
-          Further information about GitHub's data processing
-          is available in its:
-          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-             target="_blank" rel="noopener noreferrer">
-            Privacy Statement
-          </a>.
-        </p>
-
-        <p>
-          The website also uses certain external services
-          to provide content and functionality:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Google Sheets:</strong>
-            some event information is loaded from a document
-            published through Google Sheets. To retrieve
-            this content, the user's browser sends requests
-            to Google's servers. Technical data, such as
-            the IP address and information required for
-            communication, may be transmitted.
-            Further information:
-            <a href="https://policies.google.com/privacy"
-               target="_blank" rel="noopener noreferrer">
-              Google Privacy Policy
-            </a>.
-          </li>
-
-          <li>
-            <strong>jsDelivr:</strong>
-            the website loads the PapaParse JavaScript
-            library through the jsDelivr CDN service.
-            This requires the browser to send a request
-            to the service's servers, which may receive
-            the IP address and technical connection data.
-            Further information:
-            <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net"
-               target="_blank" rel="noopener noreferrer">
-              jsDelivr Privacy Policy
-            </a>.
-          </li>
-        </ul>
-
-        <p>
-          These services are contacted automatically when
-          the browser requests the relevant resources.
-          The processing carried out by each provider is
-          governed by its own privacy policies and terms.
-        </p>
-
-        <p>
-          The Data Controller uses Aruba Mail to manage email
-          correspondence. The provider may process technical data
-          and email contents according to its role and the service
-          terms. Further information is available in
-          <a href="https://www.aruba.it/informativa_privacy.aspx"
-          target="_blank" rel="noopener noreferrer">Aruba's privacy notice</a>.
-        </p>
-
-        <p>
-          Where necessary and within their respective
-          responsibilities, personal data may also be
-          disclosed to:
-        </p>
-
-        <ul>
-          <li>personnel authorized by the Data Controller;</li>
-          <li>IT service and technical support providers;</li>
-          <li>professional advisers and consultants;</li>
-          <li>public authorities where required by law.</li>
-        </ul>
-
-        <p>
-          External entities processing personal data on
-          behalf of the Data Controller are appointed as
-          data processors under Article 28 GDPR where
-          applicable. Other providers may act as independent
-          data controllers, depending on their respective
-          roles and service terms.
-        </p>
-
-        <h3>6. Links to External Services and Platforms</h3>
-
-        <p>
-          The website contains links to external services
-          and platforms, including WhatsApp, Facebook,
-          Instagram and LiveTicket.
-        </p>
-
-        <p>
-          The mere presence of a link does not, by itself,
-          mean that the website embeds or automatically
-          loads content from the destination platform.
-          When users select an external link, they are
-          redirected to the relevant service.
-        </p>
-
-        <p>
-          From that point onwards, data processing carried
-          out by the destination platform is governed by
-          its own privacy policies and terms of service.
-        </p>
-
-        <p>
-          In particular, purchases or bookings made through
-          LiveTicket are handled through that external
-          platform, subject to its applicable terms and
-          privacy policy.
-        </p>
-
-        <h3>7. WhatsApp: Chats, Groups and Channels</h3>
-
-        <p>
-          The website contains links allowing users to
-          contact the Auditorium through WhatsApp or
-          access WhatsApp groups or channels.
-        </p>
-
-        <p>
-          By selecting these links, users are redirected
-          to WhatsApp, a platform operated by Meta.
-          Use of the service is subject to the privacy
-          policies and terms established by Meta and WhatsApp.
-        </p>
-
-        <p>
-          If a user starts a conversation with the Auditorium,
-          the Data Controller may receive the user's telephone
-          number, profile name and message content, to the
-          extent that such information is made available
-          by the service. This information is used to
-          manage and respond to the communication.
-        </p>
-
-        <p>
-          <strong>Important information about WhatsApp groups:</strong>
-          when joining a group, a user's telephone number,
-          profile name and other information made visible
-          through account settings may be visible to other
-          participants, depending on WhatsApp's features
-          and settings. Users are advised to consider this
-          information carefully before joining.
-        </p>
-
-        <p>Official privacy policies:</p>
-
-        <ul>
-          <li>
-            <a href="https://www.whatsapp.com/legal/privacy-policy-eea"
-               target="_blank" rel="noopener noreferrer">
-              WhatsApp Privacy Policy – European Economic Area
-            </a>
-          </li>
-          <li>
-            <a href="https://www.whatsapp.com/legal/channels-privacy-policy-eea"
-               target="_blank" rel="noopener noreferrer">
-              WhatsApp Channels Privacy Policy – European Economic Area
-            </a>
-          </li>
-        </ul>
-
-        <h3>8. Transfers Outside the European Economic Area</h3>
-
-        <p>
-          Some providers of the services mentioned above
-          may process personal data in countries outside
-          the European Economic Area.
-        </p>
-
-        <p>
-          Where personal data are transferred to third
-          countries, such transfers must comply with
-          Articles 44 et seq. of the GDPR, for example
-          on the basis of an adequacy decision by the
-          European Commission or other safeguards
-          provided for by applicable law.
-        </p>
-
-        <p>
-          Users may consult the relevant providers'
-          privacy policies for information about the
-          arrangements and safeguards they apply.
-        </p>
-
-        <h3>9. Data Retention Period</h3>
-
-        <p>
-          Personal data are retained for no longer than
-          necessary to fulfil the purposes for which
-          they were collected, taking into account
-          legal obligations and the Data Controller's
-          need to protect its rights.
-        </p>
-
-        <ul>
-          <li>
-            <strong>Technical browsing data:</strong>
-            retained according to the policies and
-            retention periods established by the hosting
-            provider and any relevant technical services,
-            for operational and security purposes.
-          </li>
-
-          <li>
-            <strong>Email and WhatsApp communications:</strong>
-            retained for the time necessary to handle
-            the request and any subsequent requirements,
-            subject to further legal obligations or the
-            need to protect the Data Controller's rights.
-          </li>
-
-          <li>
-            <strong>Administrative, accounting or legal data:</strong>
-            retained for the periods required by applicable law.
-            Application data relating to Piovene Rocks! 2027 are
-            retained until 28 August 2027 and then deleted, unless
-            longer retention is necessary to comply with legal
-            obligations or protect the Data Controller's rights.
-            Administrative and accounting documents relating to
-            confirmed participants are retained for the statutory
-            periods.
-          </li>
-        </ul>
-
-        <h3>10. Provision of Personal Data</h3>
-
-        <p>
-          Browsing the website does not require users
-          to enter personal data.
-        </p>
-
-        <p>
-          Users freely decide whether to contact the
-          Data Controller by email, telephone or WhatsApp.
-          Providing the information necessary to handle
-          a communication is voluntary, but failure to
-          provide essential information may make it
-          impossible to respond to the request.
-        </p>
-
-        <p>
-          Per candidarsi a Piovene Rocks! 2027, il conferimento
-          dei dati indicati nella sezione dedicata è volontario
-          e gratuito. La presentazione e il link a un brano sono
-          necessari per consentire la valutazione della candidatura.
-          Non è richiesto un consenso generico per l'esame e la
-          selezione della candidatura.
-        </p>
-
-        <p>
-          To apply for Piovene Rocks! 2027, providing the information
-          described in the dedicated section is voluntary and free
-          of charge. The presentation and song link are necessary
-          to assess the application. No general consent is required
-          for the review and selection of an application.
-        </p>
-
-        <h3>11. Cookies, Local Storage and Tracking Technologies</h3>
-
-        <p>
-          Based on the examination of the website files
-          currently available, no advertising profiling
-          or website traffic analytics tools such as
-          Meta Pixel, Google Analytics or Google Tag
-          Manager have been identified.
-        </p>
-
-        <p>
-          The Data Controller does not intentionally
-          use its own profiling or advertising cookies.
-          No code directly setting first-party HTTP
-          cookies for profiling or tracking purposes
-          has been identified in the files examined.
-        </p>
-
-        <p>
-          The website uses the browser's local storage
-          (<code>localStorage</code>) to remember the
-          user's choice relating to the privacy and
-          cookies notice.
-        </p>
-
-        <p>
-          This information is stored in the user's
-          browser and is technically different from
-          an HTTP cookie. This functionality is used
-          to remember the user's choice and is not
-          intended for advertising or profiling purposes.
-        </p>
-
-        <p>
-          Loading external resources, such as Google
-          Sheets and jsDelivr, involves requests to
-          the relevant servers and may result in the
-          processing of technical connection data
-          by those providers. Any use of cookies or
-          other technologies by those providers is
-          governed by their respective privacy policies
-          and configurations.
-        </p>
-
-        <p>
-          Links to WhatsApp, Facebook, Instagram and
-          LiveTicket are external links. Where no
-          embedded content is present, merely displaying
-          a link does not amount to accessing the
-          external platform.
-        </p>
-
-        <p>
-          Cookies and tools that are strictly necessary
-          for the transmission of a communication or
-          the provision of a service explicitly requested
-          by the user may be used within the limits
-          established by applicable law, without prior
-          consent, while still providing appropriate
-          information.
-        </p>
-
-        <p>
-          If non-essential cookies or other tracking
-          technologies are introduced in the future,
-          the website will be updated and the information
-          and consent measures required by applicable
-          law will be implemented.
-        </p>
-
-        <h3>12. Data Subject Rights</h3>
-
-        <p>
-          Under Articles 15-22 of the GDPR, data subjects
-          may exercise the following rights, subject
-          to the conditions and limitations established
-          by applicable law:
-        </p>
-
-        <ul>
-          <li>right of access to personal data;</li>
-          <li>right to rectification of inaccurate or incomplete data;</li>
-          <li>right to erasure, where applicable;</li>
-          <li>right to restriction of processing;</li>
-          <li>right to data portability, where applicable;</li>
-          <li>right to object to processing, where applicable;</li>
-          <li>
-            right not to be subject to a decision based
-            solely on automated processing, including
-            profiling, in the cases provided for by
-            Article 22 GDPR.
-          </li>
-        </ul>
-
-        <p>
-          To exercise these rights, users may contact
-          the Data Controller:
-        </p>
-
-        <p>
-          Email:
-          <a href="mailto:info@pioveneauditorium.it">
-            info@pioveneauditorium.it
-          </a><br>
-          PEC:
-          <a href="mailto:dedalofurioso@pec.confcooperative.it">
-            dedalofurioso@pec.confcooperative.it
-          </a>
-        </p>
-
-        <p>
-          Data subjects also have the right to lodge
-          a complaint with the Italian Data Protection
-          Authority if they believe that the processing
-          of their personal data infringes applicable law.
-        </p>
-
-        <p>
-          Official website:
-          <a href="https://www.garanteprivacy.it/"
-             target="_blank" rel="noopener noreferrer">
-            www.garanteprivacy.it
-          </a>.
-        </p>
-
-        <h3>13. Changes to This Privacy Policy</h3>
-
-        <p>
-          The Data Controller reserves the right to
-          update this Privacy Policy in the event of
-          legal, technical or organizational changes
-          affecting personal data processing or the
-          services used by the website.
-        </p>
-
-        <p>
-          The updated version will be published on
-          this page. Users are therefore invited to
-          consult it periodically.
-        </p>
-
-        <p>
-          <strong>Last updated:</strong> December 1, 2026
-        </p>
-
-        <h3>14. Specific Privacy Notice – Piovene Rocks! 2027</h3>
-
-        <h3>14.1 Applications and data processed</h3>
-        <p>
-          Piovene Rocks! 2027 is the first edition of a music
-          selection initiative planned for spring 2027 at the
-          Auditorium Comunale di Piovene Rocchette. Applicants must
-          be at least 18 years old. Applying is free of charge.
-          Applications must be sent to
-          <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>
-          and include a brief personal and music-project presentation
-          and a link to listen to one song.
-        </p>
-        <p>
-          Eight participants will be selected. Only selected
-          applicants will be contacted by email and asked to confirm
-          their participation. The €20 contribution will be requested
-          only after selection and only if the applicant confirms
-          participation. The event will take place only if all eight
-          participants can be found and confirm their participation.
-        </p>
-
-        <h3>14.2 Purposes and legal bases</h3>
-        <p>
-          Personal data are processed to receive and assess applications,
-          verify the age requirement, select music projects and contact
-          selected applicants. The legal basis is the Data Controller’s
-          legitimate interest in organizing the selection (Article
-          6(1)(f) GDPR), subject to a balancing assessment against the
-          rights and freedoms of data subjects. Activities necessary
-          to confirm and manage participation are based, where relevant,
-          on Article 6(1)(b) GDPR. Administrative, tax and accounting
-          obligations are fulfilled where required by law (Article
-          6(1)(c) GDPR).
-        </p>
-
-        <h3>14.3 Link to the song</h3>
-        <p>
-          Applicants may provide a link to a song hosted on an external
-          platform. The Data Controller uses the link to listen to and
-          assess the proposal. The external platform may process
-          personal data under its own privacy notice and terms. Please
-          do not submit irrelevant personal data or third-party data.
-        </p>
-
-        <h3>14.4 Retention</h3>
-        <p>
-          Application data, whether relating to selected or unsuccessful
-          applicants, will be retained until 28 August 2027 and then
-          deleted, unless retention is required by law or necessary to
-          establish, exercise or defend a legal claim. Administrative
-          and accounting documents relating to applicants who confirm
-          participation will be retained for the periods required by
-          applicable law.
-        </p>
-
-        <h3>14.5 Disclosure and promotional use of images/content</h3>
-        <p>
-          Data may be accessed by authorized personnel and, where
-          necessary, by service providers supporting the Data Controller
-          with IT and communication services, in accordance with their
-          respective privacy roles. Applicants’ names, images, videos,
-          recordings and songs will not be used for promotional purposes
-          merely because an application has been submitted. After
-          selection and confirmation of participation, any authorization
-          for such use will be requested separately and specifically.
-        </p>
-
-        <h3>14.6 Provision of data and rights</h3>
-        <p>
-          Applying is voluntary and free of charge. If the presentation
-          or song link is not provided, the proposal cannot be assessed.
-          Applicants may exercise the rights described in Sections 1
-          and 12 of this Privacy Policy by contacting the Data Controller.
-        </p>
-      </div>
-
+  <!-- Header caricato da header.html -->
+  <div id="header-container"></div>
+
+  <main class="legal">
+    <div class="legal-tools" role="group" aria-label="Lingua / Language">
+      <button type="button" id="btn-it" aria-pressed="true">Italiano</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+      <button type="button" id="btn-print">Stampa / PDF</button>
     </div>
-  </section>
-</main>
 
-<div id="footer-container"></div>
+    <div class="legal-doc" id="doc-it" lang="it">
+      <div class="legal-head">
+        <h1>Privacy e Cookie Policy</h1>
+        <p class="legal-lead">Informativa sul trattamento dei dati personali di chi visita il sito pioveneauditorium.it, resa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR) e secondo le Linee guida del Garante su cookie e altri strumenti di tracciamento.</p>
+        <p class="legal-meta">Ultimo aggiornamento: 9 dicembre 2026</p>
+      </div>
 
-<script src="script.js" defer></script>
+      <div class="legal-body">
+        <aside class="legal-summary" aria-labelledby="it-summary">
+          <h2 id="it-summary">In breve</h2>
+          <ul><li><strong>Niente tracciamento:</strong> nessun cookie di profilazione, nessuna pubblicità, nessuno strumento di analisi del traffico.</li><li><strong>Nessun modulo online:</strong> trattiamo solo i dati che ci invii tu, scrivendoci via email, telefono o WhatsApp.</li><li><strong>Tutto sul nostro sito:</strong> font, icone e programma degli eventi sono ospitati qui. Aprendo le pagine, il tuo browser non contatta altri servizi oltre al fornitore di hosting (GitHub), che registra l’indirizzo IP per motivi di sicurezza.</li><li><strong>I collegamenti sono una tua scelta:</strong> WhatsApp, Facebook, Instagram, Liveticket, YouTube e OpenStreetMap si aprono solo se fai clic, e da quel momento valgono le loro regole.</li><li><strong>I tuoi diritti:</strong> per qualsiasi richiesta scrivi a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>.</li></ul>
+        </aside>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
+        <div class="legal-toc" role="navigation" aria-labelledby="it-toc">
+          <h2 id="it-toc">Indice</h2>
+          <ol><li><a href="#it-s1">Titolare del trattamento</a></li><li><a href="#it-s2">Quali dati trattiamo e da dove arrivano</a></li><li><a href="#it-s3">Perché trattiamo i dati e per quanto tempo</a></li><li><a href="#it-s4">Hosting e dati di navigazione</a></li><li><a href="#it-s5">Cookie e memoria del browser</a></li><li><a href="#it-s6">Servizi e collegamenti di terzi</a></li><li><a href="#it-s7">Email, telefonate e WhatsApp</a></li><li><a href="#it-s8">Candidature a Piovene Rocks! 2027</a></li><li><a href="#it-s9">A chi comunichiamo i dati</a></li><li><a href="#it-s10">Trasferimenti fuori dallo Spazio Economico Europeo</a></li><li><a href="#it-s11">Sicurezza</a></li><li><a href="#it-s12">Minori</a></li><li><a href="#it-s13">I tuoi diritti</a></li><li><a href="#it-s14">Modifiche a questa informativa</a></li></ol>
+        </div>
+        <section class="legal-sec" id="it-s1"><h2><span class="n">1.</span><span>Titolare del trattamento</span></h2>
+<p>Il titolare del trattamento è <strong>Dedalofurioso Soc. Coop.</strong>, che gestisce il sito pioveneauditorium.it.</p>
+<dl class="legal-id"><div><dt>Sede</dt><dd>Via San Francesco 24, 36031 Dueville (VI), Italia</dd></div><div><dt>P. IVA / Codice fiscale</dt><dd>03072080249</dd></div><div><dt>Email</dt><dd><a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a></dd></div><div><dt>PEC</dt><dd><a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a></dd></div></dl>
+<p>Per qualsiasi domanda sul trattamento dei tuoi dati, o per esercitare i tuoi diritti, puoi scrivere a questi recapiti.</p>
+</section><section class="legal-sec" id="it-s2"><h2><span class="n">2.</span><span>Quali dati trattiamo e da dove arrivano</span></h2>
+<p>Navigare nel sito non richiede di inserire dati personali: il sito non ha moduli online. Trattiamo dati solo in queste situazioni.</p>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Categoria</th><th scope="col">Esempi</th><th scope="col">Come li riceviamo</th></tr></thead><tbody><tr><td data-label="Categoria">Dati di navigazione</td><td data-label="Esempi">Indirizzo IP, data e ora della richiesta, pagina richiesta, tipo di browser e di dispositivo.</td><td data-label="Come li riceviamo">In automatico, quando visiti il sito. Sono registrati dal fornitore di hosting (vedi sezione 4).</td></tr><tr><td data-label="Categoria">Dati di contatto e contenuto dei messaggi</td><td data-label="Esempi">Nome, indirizzo email, numero di telefono, nome del profilo WhatsApp, testo e allegati dei messaggi.</td><td data-label="Come li riceviamo">Li fornisci tu, quando ci scrivi, ci telefoni o apri una chat WhatsApp.</td></tr><tr><td data-label="Categoria">Dati delle candidature a Piovene Rocks! 2027</td><td data-label="Esempi">Nome, email, breve presentazione personale e del progetto musicale, link a un brano.</td><td data-label="Come li riceviamo">Li fornisci tu, inviando la candidatura via email (vedi sezione 8).</td></tr><tr><td data-label="Categoria">Scelta sull’avviso privacy</td><td data-label="Esempi">Solo l’informazione che hai chiuso l’avviso.</td><td data-label="Come li riceviamo">Resta nel tuo browser: non viene inviata a noi (vedi sezione 5).</td></tr></tbody></table></div>
+<p>Non ti chiediamo categorie particolari di dati (per esempio dati sulla salute). Se, per chiedere informazioni sull’accessibilità, scegli di comunicarci esigenze legate a una disabilità, li useremo soltanto per risponderti, sulla base del tuo consenso esplicito espresso inviando il messaggio (art. 9, par. 2, lett. a) GDPR). Ti invitiamo a scrivere solo ciò che serve.</p>
+</section><section class="legal-sec" id="it-s3"><h2><span class="n">3.</span><span>Perché trattiamo i dati e per quanto tempo</span></h2>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Finalità</th><th scope="col">Base giuridica</th><th scope="col">Per quanto tempo</th></tr></thead><tbody><tr><td data-label="Finalità">Far funzionare il sito e garantirne la sicurezza</td><td data-label="Base giuridica">Legittimo interesse del titolare a rendere il sito disponibile e sicuro (art. 6, par. 1, lett. f) GDPR).</td><td data-label="Per quanto tempo">Secondo i tempi stabiliti dal fornitore di hosting (vedi sezione 4).</td></tr><tr><td data-label="Finalità">Rispondere a email, telefonate e messaggi WhatsApp</td><td data-label="Base giuridica">Misure precontrattuali richieste da te (art. 6, par. 1, lett. b) GDPR) oppure legittimo interesse a gestire le comunicazioni ricevute (lett. f).</td><td data-label="Per quanto tempo"><!-- DA CONFERMARE dal titolare: durata proposta -->Fino a 12 mesi dopo l’ultimo scambio di messaggi, salvo che serva conservarli più a lungo per tutelare un diritto o per un obbligo di legge.</td></tr><tr><td data-label="Finalità">Gestire le candidature a Piovene Rocks! 2027</td><td data-label="Base giuridica">Legittimo interesse a organizzare la selezione (lett. f); per confermare e gestire la partecipazione, misure precontrattuali o accordo con l’interessato (lett. b).</td><td data-label="Per quanto tempo">Fino al 28 agosto 2027, poi cancellazione (vedi sezione 8).</td></tr><tr><td data-label="Finalità">Adempiere a obblighi di legge (per esempio fiscali e contabili)</td><td data-label="Base giuridica">Obbligo legale (art. 6, par. 1, lett. c) GDPR).</td><td data-label="Per quanto tempo">Per i termini previsti dalla normativa applicabile.</td></tr><tr><td data-label="Finalità">Accertare, esercitare o difendere un diritto</td><td data-label="Base giuridica">Legittimo interesse del titolare (art. 6, par. 1, lett. f) GDPR).</td><td data-label="Per quanto tempo">Per il tempo necessario, fino alla prescrizione dei diritti.</td></tr></tbody></table></div>
+<p><strong>Cosa non facciamo.</strong> Non profiliamo gli utenti, non prendiamo decisioni basate solo su trattamenti automatizzati, non usiamo i dati per pubblicità o marketing di terzi e non vendiamo né cediamo i dati a nessuno per questi scopi.</p>
+<p><strong>Conferimento dei dati.</strong> Contattarci è facoltativo. Se scegli di farlo, i dati che ci invii servono a risponderti: senza di essi non possiamo gestire la tua richiesta.</p>
+</section><section class="legal-sec" id="it-s4"><h2><span class="n">4.</span><span>Hosting e dati di navigazione</span></h2>
+<p>Il sito è pubblicato con <strong>GitHub Pages</strong>, un servizio di hosting fornito da GitHub (gruppo Microsoft, Stati Uniti). Secondo la documentazione di GitHub, quando si visita un sito pubblicato con GitHub Pages l’indirizzo IP del visitatore viene registrato e conservato per motivi di sicurezza, anche se il visitatore non ha un account GitHub.</p>
+<p>GitHub tratta questi dati secondo la propria informativa (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a>). Il titolare non usa i dati di navigazione per identificare i visitatori né per analizzare il traffico.</p>
+<p>Il sito non utilizza strumenti di analisi statistica (come Google Analytics, Matomo o simili) né strumenti di pubblicità o di tracciamento (come Meta Pixel).</p>
+</section><section class="legal-sec" id="it-s5"><h2><span class="n">5.</span><span>Cookie e memoria del browser</span></h2>
+<p>Il titolare <strong>non installa cookie di profilazione, pubblicitari o di terze parti</strong>, e il sito non imposta cookie HTTP propri. Usa soltanto la memoria locale del browser (<em>localStorage</em>) per ricordare che hai chiuso l’avviso sulla privacy.</p>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">A cosa serve</th><th scope="col">Durata e dove si trova</th></tr></thead><tbody><tr><td data-label="Nome">cookieConsent</td><td data-label="Tipo">Memoria locale del browser (localStorage). Tecnico, di prima parte.</td><td data-label="A cosa serve">Ricorda che hai chiuso l’avviso, così non te lo mostriamo a ogni visita.</td><td data-label="Durata e dove si trova">Resta finché non cancelli i dati del sito dal browser; non scade da solo. Rimane sul tuo dispositivo e non viene inviato ai nostri server.</td></tr></tbody></table></div>
+<p>Poiché si tratta di uno strumento tecnico, non è richiesto il tuo consenso (art. 122 del Codice in materia di protezione dei dati personali, D.Lgs. 196/2003, e Linee guida del Garante del 10 giugno 2021 su cookie e altri strumenti di tracciamento): l’avviso serve a informarti.</p>
+<p><strong>Come cancellarlo.</strong> Puoi eliminare i dati del sito dalle impostazioni del tuo browser (sezione privacy, “cookie e dati dei siti”). L’avviso comparirà di nuovo alla visita successiva.</p>
+<p><strong>Servizi di terzi.</strong> Se clicchi su un collegamento verso un’altra piattaforma (per esempio WhatsApp, Facebook, YouTube o Liveticket), quella piattaforma può usare propri cookie e strumenti, regolati dalle sue informative (vedi sezione 6).</p>
+<p>Se in futuro introdurremo strumenti diversi (per esempio di analisi statistica), aggiorneremo questa pagina e, quando richiesto dalla legge, chiederemo prima il tuo consenso.</p>
+</section><section class="legal-sec" id="it-s6"><h2><span class="n">6.</span><span>Servizi e collegamenti di terzi</span></h2>
+<p>Font, icone, librerie di programmazione e dati degli eventi (programma e calendario) sono file ospitati sullo stesso sito: quando apri una pagina, il tuo browser non contatta altri servizi oltre al fornitore di hosting descritto nella sezione 4.</p>
+<p>Il sito contiene però <strong>collegamenti</strong> verso altre piattaforme. Finché non fai clic, il tuo browser non le contatta e non trasmettiamo loro dati. Dopo il clic, esci dal nostro sito e valgono le regole del servizio di destinazione.</p>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Servizio</th><th scope="col">Cosa succede quando fai clic</th><th scope="col">Informativa</th></tr></thead><tbody><tr><td data-label="Servizio">WhatsApp (Meta Platforms Ireland Ltd)</td><td data-label="Cosa succede quando fai clic">Si apre WhatsApp per scrivere all’Auditorium o per seguire il canale WhatsApp.</td><td data-label="Informativa"><a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">Informativa WhatsApp (SEE)</a><br><a href="https://www.whatsapp.com/legal/channels-privacy-policy-eea" target="_blank" rel="noopener">Informativa canali WhatsApp (SEE)</a></td></tr><tr><td data-label="Servizio">Facebook e Instagram (Meta)</td><td data-label="Cosa succede quando fai clic">Si aprono le pagine dell’Auditorium su questi social.</td><td data-label="Informativa"><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Informativa Facebook</a><br><a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Informativa Instagram</a></td></tr><tr><td data-label="Servizio">Liveticket</td><td data-label="Cosa succede quando fai clic">Si apre il portale di vendita dei biglietti. L’acquisto avviene sulla piattaforma di Liveticket, che tratta i dati dell’acquisto con la propria informativa.</td><td data-label="Informativa">Informativa pubblicata sul sito di Liveticket (liveticket.it).</td></tr><tr><td data-label="Servizio">YouTube (Google)</td><td data-label="Cosa succede quando fai clic">I trailer dei film non sono incorporati nelle pagine: si apre YouTube soltanto se clicchi sul link “Guarda il trailer”.</td><td data-label="Informativa"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Informativa Google</a></td></tr><tr><td data-label="Servizio">OpenStreetMap</td><td data-label="Cosa succede quando fai clic">La mappa non è incorporata nella pagina Contatti: si apre OpenStreetMap soltanto se clicchi sul link.</td><td data-label="Informativa"><a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Informativa OpenStreetMap Foundation</a></td></tr></tbody></table></div>
+<p>Per gestire la posta elettronica il titolare si avvale di <strong>Aruba</strong> (Aruba S.p.A., Italia), che fornisce il servizio di email: tratta i messaggi come fornitore del titolare, secondo la propria informativa (<a href="https://www.aruba.it/informativa_privacy.aspx" target="_blank" rel="noopener">informativa Aruba</a>).</p>
+</section><section class="legal-sec" id="it-s7"><h2><span class="n">7.</span><span>Email, telefonate e WhatsApp</span></h2>
+<h3>Email e telefono</h3>
+<p>Se ci scrivi a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a> o ci telefoniamo, riceviamo i dati che ci comunichi (nome, indirizzo email o numero di telefono, contenuto del messaggio) e li usiamo per risponderti. Possono leggerli solo le persone autorizzate dal titolare.</p>
+<h3>Chat WhatsApp con l’Auditorium</h3>
+<p>Se apri una chat con il numero dell’Auditorium, riceviamo il tuo numero di telefono, il nome del tuo profilo WhatsApp e il contenuto dei messaggi, e li usiamo per rispondere alla tua richiesta. WhatsApp tratta a sua volta i dati dell’app come titolare autonomo, secondo la sua informativa. Il servizio di assistenza via WhatsApp è pensato per informazioni su programma, biglietti e accessibilità: non inviare dati che non servono (per esempio documenti o dati bancari).</p>
+<h3>Canale WhatsApp dell’Auditorium</h3>
+<p>Il canale è un servizio di trasmissione in una sola direzione: pubblichiamo gli aggiornamenti e tu li ricevi sul tuo telefono. Secondo quanto indicato da WhatsApp, seguire un canale non rivela il tuo numero di telefono agli altri follower; gli amministratori vedono il tuo numero solo se lo hanno salvato tra i loro contatti. Il titolare non raccoglie l’elenco dei follower. Puoi smettere di seguire il canale in qualsiasi momento dall’app.</p>
+</section><section class="legal-sec" id="it-s8"><h2><span class="n">8.</span><span>Candidature a Piovene Rocks! 2027</span></h2>
+<p>Piovene Rocks! 2027 è la prima edizione di una selezione musicale prevista nella primavera 2027 presso l’Auditorium Comunale di Piovene Rocchette. Il sito non ha moduli per candidarsi: le candidature si inviano via email.</p>
+<h3>Che cosa serve e che cosa succede</h3>
+<ul>
+  <li>Possono candidarsi le persone che abbiano compiuto 18 anni. La candidatura è gratuita e va inviata a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>, con una breve presentazione personale e del progetto musicale e un link per ascoltare un brano.</li>
+  <li>Saranno selezionati 8 partecipanti. Solo i candidati selezionati saranno contattati via email per confermare la partecipazione.</li>
+  <li>Il contributo di 20 € sarà richiesto soltanto dopo la selezione e solo se il candidato conferma di partecipare. L’evento si svolgerà solo se sarà possibile individuare e ottenere la conferma di tutti gli 8 partecipanti.</li>
+</ul>
+<h3>Finalità e basi giuridiche</h3>
+<p>Usiamo i dati per ricevere e valutare le candidature, verificare il requisito dell’età, selezionare i progetti musicali e contattare i candidati selezionati. La base giuridica è il legittimo interesse del titolare a organizzare la selezione (art. 6, par. 1, lett. f) GDPR), previa valutazione del bilanciamento con i diritti e le libertà degli interessati. Per confermare e gestire la partecipazione si applica, dove pertinente, l’art. 6, par. 1, lett. b) GDPR; per gli adempimenti amministrativi, fiscali e contabili, l’obbligo di legge (lett. c).</p>
+<h3>Link al brano</h3>
+<p>Il link al brano può rimandare a una piattaforma esterna, che tratta i dati secondo la propria informativa. Il titolare lo usa soltanto per ascoltare e valutare la proposta. Ti chiediamo di non inviare dati personali non pertinenti o di altre persone.</p>
+<h3>Conservazione</h3>
+<p>I dati delle candidature, sia selezionate sia non selezionate, sono conservati fino al <strong>28 agosto 2027</strong> e poi cancellati, salvo obblighi di legge o necessità di accertare, esercitare o difendere un diritto. Per chi conferma la partecipazione, i documenti amministrativi e contabili sono conservati per i termini di legge.</p>
+<h3>Immagini e promozione</h3>
+<p>Il nome, le immagini, i video, le registrazioni e i brani dei partecipanti non saranno usati a fini promozionali sulla sola base della candidatura: dopo la selezione e la conferma della partecipazione, l’eventuale autorizzazione sarà richiesta a parte e in modo specifico.</p>
+<h3>Conferimento dei dati</h3>
+<p>Candidarsi è libero e gratuito. Senza presentazione o link al brano non è possibile valutare la proposta. I diritti descritti nella sezione 13 valgono anche per le candidature.</p>
+</section><section class="legal-sec" id="it-s9"><h2><span class="n">9.</span><span>A chi comunichiamo i dati</span></h2>
+<p>I dati sono accessibili alle persone autorizzate dal titolare e, quando serve, ai fornitori che lo supportano nei servizi informatici e nella gestione della posta (in particolare GitHub per l’hosting e Aruba per le email), a professionisti e consulenti, e ad autorità pubbliche nei casi previsti dalla legge.</p>
+<p>Chi tratta dati per conto del titolare è designato responsabile del trattamento (art. 28 GDPR) quando ne ricorrono i presupposti. Altri soggetti, come le piattaforme verso cui puoi scegliere di andare con un clic, agiscono come titolari autonomi. I dati non sono diffusi.</p>
+</section><section class="legal-sec" id="it-s10"><h2><span class="n">10.</span><span>Trasferimenti fuori dallo Spazio Economico Europeo</span></h2>
+<p>Alcuni fornitori hanno sede o infrastrutture fuori dallo Spazio Economico Europeo: in particolare GitHub (Stati Uniti), che registra gli indirizzi IP dei visitatori, e, se scegli di usarli, WhatsApp e le altre piattaforme del gruppo Meta e Google.</p>
+<p>Questi trasferimenti avvengono sulla base degli strumenti previsti dagli artt. 44 e seguenti del GDPR, come la decisione di adeguatezza della Commissione europea (per esempio il Data Privacy Framework UE–USA per i fornitori certificati) o le clausole contrattuali standard. Le garanzie adottate da ciascun fornitore sono descritte nelle loro informative.</p>
+</section><section class="legal-sec" id="it-s11"><h2><span class="n">11.</span><span>Sicurezza</span></h2>
+<p>Il sito è servito tramite connessione cifrata (HTTPS) e non richiede account né password. I messaggi e le email sono trattati con misure tecniche e organizzative adeguate, per proteggerli da accessi non autorizzati, perdita o uso illecito. Le comunicazioni via email e via canali WhatsApp non sono, per loro natura, riservate quanto un colloquio di persona: evita di inviare informazioni molto sensibili.</p>
+</section><section class="legal-sec" id="it-s12"><h2><span class="n">12.</span><span>Minori</span></h2>
+<p>Il sito è pensato per chi vuole informarsi sugli spettacoli e non raccoglie dati dai minori in modo attivo. Se hai meno di 14 anni, chiedi a un genitore o a chi esercita la responsabilità genitoriale prima di scriverci. Per candidarsi a Piovene Rocks! 2027 occorre avere compiuto 18 anni.</p>
+</section><section class="legal-sec" id="it-s13"><h2><span class="n">13.</span><span>I tuoi diritti</span></h2>
+<p>Ai sensi degli artt. 15–22 del GDPR puoi chiederci, nei casi e nei limiti previsti dalla legge:</p>
+<ul>
+  <li>di accedere ai tuoi dati e di ottenerne una copia;</li>
+  <li>di correggere i dati inesatti o incompleti;</li>
+  <li>di cancellare i dati (“diritto all’oblio”);</li>
+  <li>di limitare il trattamento;</li>
+  <li>di ricevere i dati in un formato strutturato e di trasmetterli a un altro titolare (portabilità);</li>
+  <li>di opporti al trattamento basato sul legittimo interesse;</li>
+  <li>di revocare in qualsiasi momento il consenso, dove il trattamento si basa sul consenso, senza pregiudicare i trattamenti già effettuati.</li>
+</ul>
+<p>Per esercitare i diritti scrivi a <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a> oppure alla PEC <a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a>. Rispondiamo entro un mese dalla richiesta; il termine può essere prorogato di altri due mesi nei casi più complessi (art. 12 GDPR). Per tutelare la tua riservatezza potremmo chiederti di verificare la tua identità.</p>
+<p>Se ritieni che il trattamento violi la normativa, hai il diritto di proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">garanteprivacy.it</a>) o di rivolgerti all’autorità giudiziaria.</p>
+</section><section class="legal-sec" id="it-s14"><h2><span class="n">14.</span><span>Modifiche a questa informativa</span></h2>
+<p>Aggiorneremo questa pagina quando cambieranno la normativa, il sito o i servizi che usiamo. La data dell’ultimo aggiornamento è indicata in alto: ti invitiamo a consultarla ogni tanto. Se le modifiche saranno rilevanti, le segnaleremo in modo ben visibile sul sito.</p>
+</section>
+        <p class="legal-foot">Dedalofurioso Soc. Coop. · Via San Francesco 24, 36031 Dueville (VI), Italia · P. IVA 03072080249</p>
+      </div>
+    </div>
+    <div class="legal-doc" id="doc-en" lang="en" hidden>
+      <div class="legal-head">
+        <h1>Privacy and Cookie Policy</h1>
+        <p class="legal-lead">Notice on the processing of personal data of visitors to the website pioveneauditorium.it, provided under Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR) and in line with the Italian Data Protection Authority’s Guidelines on cookies and other tracking tools.</p>
+        <p class="legal-meta">Last updated: December 9, 2026</p>
+      </div>
 
-    const btnIt = document.getElementById('btn-it');
-    const btnEn = document.getElementById('btn-en');
+      <div class="legal-body">
+        <aside class="legal-summary" aria-labelledby="en-summary">
+          <h2 id="en-summary">In short</h2>
+          <ul><li><strong>No tracking:</strong> no profiling cookies, no advertising, no traffic analytics tools.</li><li><strong>No online forms:</strong> we process only the data you send us yourself, by writing by email, phone or WhatsApp.</li><li><strong>Everything on our own site:</strong> fonts, icons and the events programme are hosted here. When you open the pages, your browser does not contact any service other than the hosting provider (GitHub), which logs the IP address for security reasons.</li><li><strong>Links are your choice:</strong> WhatsApp, Facebook, Instagram, Liveticket, YouTube and OpenStreetMap open only if you click, and from then on their own rules apply.</li><li><strong>Your rights:</strong> for any request write to <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>.</li></ul>
+        </aside>
 
-    const privacyIt = document.getElementById('privacy-it');
-    const privacyEn = document.getElementById('privacy-en');
+        <div class="legal-toc" role="navigation" aria-labelledby="en-toc">
+          <h2 id="en-toc">Contents</h2>
+          <ol><li><a href="#en-s1">Data controller</a></li><li><a href="#en-s2">What data we process and where it comes from</a></li><li><a href="#en-s3">Why we process data and for how long</a></li><li><a href="#en-s4">Hosting and browsing data</a></li><li><a href="#en-s5">Cookies and browser storage</a></li><li><a href="#en-s6">Third-party services and links</a></li><li><a href="#en-s7">Email, phone calls and WhatsApp</a></li><li><a href="#en-s8">Piovene Rocks! 2027 applications</a></li><li><a href="#en-s9">Who we share data with</a></li><li><a href="#en-s10">Transfers outside the European Economic Area</a></li><li><a href="#en-s11">Security</a></li><li><a href="#en-s12">Minors</a></li><li><a href="#en-s13">Your rights</a></li><li><a href="#en-s14">Changes to this notice</a></li></ol>
+        </div>
+        <section class="legal-sec" id="en-s1"><h2><span class="n">1.</span><span>Data controller</span></h2>
+<p>The data controller is <strong>Dedalofurioso Soc. Coop.</strong>, which manages the website pioveneauditorium.it.</p>
+<dl class="legal-id"><div><dt>Address</dt><dd>Via San Francesco 24, 36031 Dueville (VI), Italia</dd></div><div><dt>VAT no. / Tax code</dt><dd>03072080249</dd></div><div><dt>Email</dt><dd><a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a></dd></div><div><dt>Certified email (PEC)</dt><dd><a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a></dd></div></dl>
+<p>For any question about how your data is processed, or to exercise your rights, you can write to the contacts above.</p>
+</section><section class="legal-sec" id="en-s2"><h2><span class="n">2.</span><span>What data we process and where it comes from</span></h2>
+<p>Browsing the website does not require you to enter personal data: the site has no online forms. We process data only in the following situations.</p>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Category</th><th scope="col">Examples</th><th scope="col">How we receive it</th></tr></thead><tbody><tr><td data-label="Category">Browsing data</td><td data-label="Examples">IP address, date and time of the request, requested page, browser and device type.</td><td data-label="How we receive it">Automatically, when you visit the site. It is logged by the hosting provider (see section 4).</td></tr><tr><td data-label="Category">Contact data and message content</td><td data-label="Examples">Name, email address, phone number, WhatsApp profile name, text and attachments of messages.</td><td data-label="How we receive it">You provide it when you write to us, call us or open a WhatsApp chat.</td></tr><tr><td data-label="Category">Piovene Rocks! 2027 applications</td><td data-label="Examples">Name, email, a short personal and music-project presentation, a link to a song.</td><td data-label="How we receive it">You provide it by sending your application by email (see section 8).</td></tr><tr><td data-label="Category">Choice on the privacy notice</td><td data-label="Examples">Only the fact that you closed the notice.</td><td data-label="How we receive it">It stays in your browser: it is not sent to us (see section 5).</td></tr></tbody></table></div>
+<p>We do not ask you for special categories of data (for example health data). If, to ask about accessibility, you choose to tell us about needs related to a disability, we will use that information only to answer you, based on your explicit consent given by sending the message (Article 9(2)(a) GDPR). Please write only what is necessary.</p>
+</section><section class="legal-sec" id="en-s3"><h2><span class="n">3.</span><span>Why we process data and for how long</span></h2>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Purpose</th><th scope="col">Legal basis</th><th scope="col">Retention</th></tr></thead><tbody><tr><td data-label="Purpose">Operating the website and keeping it secure</td><td data-label="Legal basis">The controller’s legitimate interest in keeping the site available and secure (Article 6(1)(f) GDPR).</td><td data-label="Retention">According to the hosting provider’s retention periods (see section 4).</td></tr><tr><td data-label="Purpose">Answering emails, calls and WhatsApp messages</td><td data-label="Legal basis">Pre-contractual measures at your request (Article 6(1)(b) GDPR) or legitimate interest in handling the communications received (point (f)).</td><td data-label="Retention">Up to 12 months after the last exchange of messages, unless longer retention is needed to protect a right or to comply with a legal obligation.</td></tr><tr><td data-label="Purpose">Managing Piovene Rocks! 2027 applications</td><td data-label="Legal basis">Legitimate interest in organising the selection (point (f)); to confirm and manage participation, pre-contractual measures or an agreement with the data subject (point (b)).</td><td data-label="Retention">Until 28 August 2027, then deleted (see section 8).</td></tr><tr><td data-label="Purpose">Complying with legal obligations (for example tax and accounting)</td><td data-label="Legal basis">Legal obligation (Article 6(1)(c) GDPR).</td><td data-label="Retention">For the periods required by applicable law.</td></tr><tr><td data-label="Purpose">Establishing, exercising or defending a legal claim</td><td data-label="Legal basis">The controller’s legitimate interest (Article 6(1)(f) GDPR).</td><td data-label="Retention">For as long as necessary, until the relevant limitation periods expire.</td></tr></tbody></table></div>
+<p><strong>What we do not do.</strong> We do not profile users, we do not take decisions based solely on automated processing, we do not use data for advertising or third-party marketing, and we do not sell or give data to anyone for those purposes.</p>
+<p><strong>Providing data.</strong> Contacting us is optional. If you choose to do so, the data you send is needed to answer you: without it we cannot handle your request.</p>
+</section><section class="legal-sec" id="en-s4"><h2><span class="n">4.</span><span>Hosting and browsing data</span></h2>
+<p>The website is published with <strong>GitHub Pages</strong>, a hosting service provided by GitHub (Microsoft group, United States). According to GitHub’s documentation, when a site published with GitHub Pages is visited, the visitor’s IP address is logged and stored for security purposes, even if the visitor does not have a GitHub account.</p>
+<p>GitHub processes this data under its own privacy statement (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a>). The controller does not use browsing data to identify visitors or to analyse traffic.</p>
+<p>The website does not use statistical analytics tools (such as Google Analytics, Matomo or similar) or advertising or tracking tools (such as the Meta Pixel).</p>
+</section><section class="legal-sec" id="en-s5"><h2><span class="n">5.</span><span>Cookies and browser storage</span></h2>
+<p>The controller <strong>does not install profiling, advertising or third-party cookies</strong>, and the site does not set its own HTTP cookies. It only uses the browser’s local storage (<em>localStorage</em>) to remember that you closed the privacy notice.</p>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Purpose</th><th scope="col">Duration and location</th></tr></thead><tbody><tr><td data-label="Name">cookieConsent</td><td data-label="Type">Browser local storage (localStorage). Technical, first-party.</td><td data-label="Purpose">Remembers that you closed the notice, so we do not show it on every visit.</td><td data-label="Duration and location">It stays until you clear the site’s data from your browser; it does not expire on its own. It remains on your device and is not sent to our servers.</td></tr></tbody></table></div>
+<p>Because this is a technical tool, your consent is not required (Article 122 of the Italian Personal Data Protection Code, Legislative Decree 196/2003, and the Italian Data Protection Authority’s Guidelines of 10 June 2021 on cookies and other tracking tools): the notice is there to inform you.</p>
+<p><strong>How to delete it.</strong> You can remove the site’s data from your browser settings (privacy section, “cookies and site data”). The notice will appear again on your next visit.</p>
+<p><strong>Third-party services.</strong> If you click a link to another platform (for example WhatsApp, Facebook, YouTube or Liveticket), that platform may use its own cookies and tools, governed by its own policies (see section 6).</p>
+<p>If we introduce different tools in the future (for example statistical analytics), we will update this page and, where the law requires, ask for your consent first.</p>
+</section><section class="legal-sec" id="en-s6"><h2><span class="n">6.</span><span>Third-party services and links</span></h2>
+<p>Fonts, icons, programming libraries and event data (programme and calendar) are files hosted on this same site: when you open a page, your browser does not contact any service other than the hosting provider described in section 4.</p>
+<p>The website does, however, contain <strong>links</strong> to other platforms. Until you click, your browser does not contact them and we do not send them any data. After you click, you leave our site and the destination service’s rules apply.</p>
+<div class="legal-table-wrap"><table class="legal-table"><thead><tr><th scope="col">Service</th><th scope="col">What happens when you click</th><th scope="col">Privacy notice</th></tr></thead><tbody><tr><td data-label="Service">WhatsApp (Meta Platforms Ireland Ltd)</td><td data-label="What happens when you click">WhatsApp opens so you can message the Auditorium or follow the WhatsApp channel.</td><td data-label="Privacy notice"><a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">WhatsApp privacy policy (EEA)</a><br><a href="https://www.whatsapp.com/legal/channels-privacy-policy-eea" target="_blank" rel="noopener">WhatsApp Channels privacy policy (EEA)</a></td></tr><tr><td data-label="Service">Facebook and Instagram (Meta)</td><td data-label="What happens when you click">The Auditorium’s pages on these social networks open.</td><td data-label="Privacy notice"><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Facebook privacy policy</a><br><a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram privacy policy</a></td></tr><tr><td data-label="Service">Liveticket</td><td data-label="What happens when you click">The ticket sales portal opens. Purchases are made on Liveticket’s platform, which processes purchase data under its own privacy notice.</td><td data-label="Privacy notice">Privacy notice published on Liveticket’s website (liveticket.it).</td></tr><tr><td data-label="Service">YouTube (Google)</td><td data-label="What happens when you click">Film trailers are not embedded in the pages: YouTube opens only if you click the “Watch the trailer” link.</td><td data-label="Privacy notice"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a></td></tr><tr><td data-label="Service">OpenStreetMap</td><td data-label="What happens when you click">The map is not embedded in the Contacts page: OpenStreetMap opens only if you click the link.</td><td data-label="Privacy notice"><a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap Foundation privacy policy</a></td></tr></tbody></table></div>
+<p>To manage email, the controller uses <strong>Aruba</strong> (Aruba S.p.A., Italy), which provides the email service: it processes messages as the controller’s provider, under its own privacy notice (<a href="https://www.aruba.it/informativa_privacy.aspx" target="_blank" rel="noopener">Aruba privacy notice</a>).</p>
+</section><section class="legal-sec" id="en-s7"><h2><span class="n">7.</span><span>Email, phone calls and WhatsApp</span></h2>
+<h3>Email and phone</h3>
+<p>If you write to <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a> or we speak by phone, we receive the data you give us (name, email address or phone number, content of the message) and use it to answer you. Only people authorised by the controller can read it.</p>
+<h3>WhatsApp chat with the Auditorium</h3>
+<p>If you open a chat with the Auditorium’s number, we receive your phone number, your WhatsApp profile name and the content of the messages, and use them to answer your request. WhatsApp in turn processes app data as an independent controller, under its own privacy policy. The WhatsApp support service is meant for information about the programme, tickets and accessibility: please do not send data that is not needed (for example documents or banking details).</p>
+<h3>The Auditorium’s WhatsApp channel</h3>
+<p>The channel is a one-way broadcast service: we publish updates and you receive them on your phone. According to WhatsApp, following a channel does not reveal your phone number to other followers; admins see your number only if they have saved it in their contacts. The controller does not collect the list of followers. You can stop following the channel at any time from the app.</p>
+</section><section class="legal-sec" id="en-s8"><h2><span class="n">8.</span><span>Piovene Rocks! 2027 applications</span></h2>
+<p>Piovene Rocks! 2027 is the first edition of a music selection planned for spring 2027 at the Auditorium Comunale di Piovene Rocchette. The website has no application form: applications are sent by email.</p>
+<h3>What is required and what happens</h3>
+<ul>
+  <li>Applicants must be at least 18 years old. Applying is free of charge and must be sent to <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a>, with a short personal and music-project presentation and a link to listen to one song.</li>
+  <li>Eight participants will be selected. Only selected applicants will be contacted by email and asked to confirm their participation.</li>
+  <li>The €20 contribution will be requested only after selection and only if the applicant confirms participation. The event will take place only if all eight participants can be found and confirm their participation.</li>
+</ul>
+<h3>Purposes and legal bases</h3>
+<p>We use the data to receive and assess applications, verify the age requirement, select music projects and contact selected applicants. The legal basis is the controller’s legitimate interest in organising the selection (Article 6(1)(f) GDPR), subject to a balancing assessment against the rights and freedoms of data subjects. To confirm and manage participation, Article 6(1)(b) GDPR applies where relevant; for administrative, tax and accounting obligations, the legal obligation (point (c)).</p>
+<h3>Link to the song</h3>
+<p>The song link may point to an external platform, which processes data under its own privacy notice. The controller uses it only to listen to and assess the proposal. Please do not send irrelevant personal data or data about other people.</p>
+<h3>Retention</h3>
+<p>Application data, whether relating to selected or unsuccessful applicants, is retained until <strong>28 August 2027</strong> and then deleted, unless retention is required by law or necessary to establish, exercise or defend a legal claim. For applicants who confirm participation, administrative and accounting documents are retained for the periods required by law.</p>
+<h3>Images and promotion</h3>
+<p>Participants’ names, images, videos, recordings and songs will not be used for promotional purposes merely because an application has been submitted: after selection and confirmation of participation, any authorisation will be requested separately and specifically.</p>
+<h3>Providing data</h3>
+<p>Applying is voluntary and free of charge. Without the presentation or the song link, the proposal cannot be assessed. The rights described in section 13 also apply to applications.</p>
+</section><section class="legal-sec" id="en-s9"><h2><span class="n">9.</span><span>Who we share data with</span></h2>
+<p>Data is accessible to people authorised by the controller and, when needed, to providers that support it with IT services and email management (in particular GitHub for hosting and Aruba for email), to professionals and consultants, and to public authorities where the law requires.</p>
+<p>Anyone processing data on the controller’s behalf is appointed as data processor (Article 28 GDPR) where the conditions apply. Other parties, such as the platforms you may choose to visit with a click, act as independent controllers. Data is not disseminated.</p>
+</section><section class="legal-sec" id="en-s10"><h2><span class="n">10.</span><span>Transfers outside the European Economic Area</span></h2>
+<p>Some providers are based or have infrastructure outside the European Economic Area: in particular GitHub (United States), which logs visitors’ IP addresses, and, if you choose to use them, WhatsApp and the other Meta and Google platforms.</p>
+<p>These transfers take place on the basis of the tools provided by Articles 44 et seq. GDPR, such as the European Commission’s adequacy decision (for example the EU–US Data Privacy Framework for certified providers) or standard contractual clauses. The safeguards adopted by each provider are described in their own privacy notices.</p>
+</section><section class="legal-sec" id="en-s11"><h2><span class="n">11.</span><span>Security</span></h2>
+<p>The website is served over an encrypted connection (HTTPS) and does not require accounts or passwords. Messages and emails are handled with appropriate technical and organisational measures to protect them from unauthorised access, loss or misuse. Email and WhatsApp communications are, by nature, not as private as an in-person conversation: please avoid sending highly sensitive information.</p>
+</section><section class="legal-sec" id="en-s12"><h2><span class="n">12.</span><span>Minors</span></h2>
+<p>The website is meant for people who want information about shows and does not actively collect data from minors. If you are under 14, please ask a parent or legal guardian before writing to us. Applicants to Piovene Rocks! 2027 must be at least 18.</p>
+</section><section class="legal-sec" id="en-s13"><h2><span class="n">13.</span><span>Your rights</span></h2>
+<p>Under Articles 15–22 GDPR you may ask us, in the cases and within the limits provided by law:</p>
+<ul>
+  <li>to access your data and obtain a copy;</li>
+  <li>to correct inaccurate or incomplete data;</li>
+  <li>to erase data (“right to be forgotten”);</li>
+  <li>to restrict processing;</li>
+  <li>to receive your data in a structured format and transmit it to another controller (portability);</li>
+  <li>to object to processing based on legitimate interest;</li>
+  <li>to withdraw consent at any time, where processing is based on consent, without affecting processing already carried out.</li>
+</ul>
+<p>To exercise your rights, write to <a href="mailto:info@pioveneauditorium.it">info@pioveneauditorium.it</a> or to the certified email <a href="mailto:dedalofurioso@pec.confcooperative.it">dedalofurioso@pec.confcooperative.it</a>. We reply within one month of the request; the period may be extended by two further months in complex cases (Article 12 GDPR). To protect your privacy we may ask you to verify your identity.</p>
+<p>If you believe the processing breaches the law, you have the right to lodge a complaint with the <strong>Italian Data Protection Authority (Garante per la protezione dei dati personali)</strong> (<a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">garanteprivacy.it</a>) or to go to court.</p>
+</section><section class="legal-sec" id="en-s14"><h2><span class="n">14.</span><span>Changes to this notice</span></h2>
+<p>We will update this page when the law, the website or the services we use change. The date of the last update is shown at the top: please check it from time to time. If changes are significant, we will highlight them clearly on the site.</p>
+</section>
+        <p class="legal-foot">Dedalofurioso Soc. Coop. · Via San Francesco 24, 36031 Dueville (VI), Italia · VAT 03072080249</p>
+      </div>
+    </div>
+  </main>
 
-    function showIt() {
-      privacyIt.classList.remove('hidden');
-      privacyEn.classList.add('hidden');
+  <!-- Footer caricato da footer.html -->
+  <div id="footer-container"></div>
 
-      btnIt.classList.add('active');
-      btnEn.classList.remove('active');
+  <!-- Avviso cookie / privacy -->
+  <div id="cookie-banner" class="cookie-banner">
+    <p>
+      Questo sito utilizza solo strumenti tecnici essenziali per il corretto funzionamento.
+      <a href="privacy.html">Maggiori informazioni</a>.
+    </p>
+    <button id="accept-cookies">Chiudi</button>
+  </div>
 
-      btnIt.setAttribute('aria-pressed', 'true');
-      btnEn.setAttribute('aria-pressed', 'false');
+  <script src="script.js" defer></script>
+  <script>
+    // Cambio lingua IT / EN (la lingua inglese si apre anche con l'indirizzo ...#en)
+    (function () {
+      var it = document.getElementById('doc-it');
+      var en = document.getElementById('doc-en');
+      var bIt = document.getElementById('btn-it');
+      var bEn = document.getElementById('btn-en');
 
-      document.documentElement.lang = 'it';
-    }
+      function show(lang) {
+        var isEn = lang === 'en';
+        it.hidden = isEn;
+        en.hidden = !isEn;
+        bIt.setAttribute('aria-pressed', String(!isEn));
+        bEn.setAttribute('aria-pressed', String(isEn));
+      }
 
-    function showEn() {
-      privacyIt.classList.add('hidden');
-      privacyEn.classList.remove('hidden');
+      bIt.addEventListener('click', function () { show('it'); });
+      bEn.addEventListener('click', function () { show('en'); });
+      document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
 
-      btnEn.classList.add('active');
-      btnIt.classList.remove('active');
-
-      btnEn.setAttribute('aria-pressed', 'true');
-      btnIt.setAttribute('aria-pressed', 'false');
-
-      document.documentElement.lang = 'en';
-    }
-
-    btnIt.addEventListener('click', showIt);
-    btnEn.addEventListener('click', showEn);
-
-    showIt();
-  });
-</script>
-
+      show(location.hash.indexOf('#en') === 0 ? 'en' : 'it');
+    })();
+  </script>
 </body>
 </html>

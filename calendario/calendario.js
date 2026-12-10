@@ -9,10 +9,10 @@ let maxYear = minYear;
 let maxMonth = minMonth;
 
 // Fetch CSV
-fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRSqROrdJEDeejhnLMrFq9tTIvX4XUTRz8719e9xflNmyNAYaQB3h_JfM8E9Mes5AVKgaXGKMIDo-pN/pub?output=csv')
+fetch('calendario/eventi.csv')
   .then(response => response.text())
   .then(csvText => {
-    Papa.parse(csvText, {
+    leggiCSV(csvText, {
       header: true,
       skipEmptyLines: true,
       complete: function(results) {
@@ -162,24 +162,16 @@ function showEvent(date) {
     html += `
       <div class="event-main">
         <div class="event-left">
-          ${ev.image ? `<img src="${ev.image}">` : ''}
+          ${ev.image && safeUrl(ev.image) ? `<img src="${esc(safeUrl(ev.image))}" alt="${esc(ev.title)}">` : ''}
         </div>
         <div class="event-right">
-          <h3>${ev.title}</h3>
-          <p><strong>${date}</strong> • ${ev.time}</p>
-<p>${(ev.description||'').replace(/\n/g,'<br>')}</p>
+          <h3>${esc(ev.title)}</h3>
+          <p><strong>${esc(date)}</strong> • ${esc(ev.time)}</p>
+<p>${esc(ev.description||'').replace(/\n/g,'<br>')}</p>
 
-${ev.trailer ? `
-  <iframe
-    width="100%"
-    height="315"
-    src="${ev.trailer.replace('watch?v=', 'embed/')}"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
-` : ''}
+${ev.trailer && safeUrl(ev.trailer) ? `<p><a href="${esc(safeUrl(ev.trailer))}" target="_blank" rel="noopener" class="cta-button">▶ Guarda il trailer su YouTube</a></p>` : ''}
 
-${ev.linkBiglietti ? `<a href="${ev.linkBiglietti}" target="_blank" class="cta-button">Prenota</a>` : ''}
+${ev.linkBiglietti && safeUrl(ev.linkBiglietti) ? `<a href="${esc(safeUrl(ev.linkBiglietti))}" target="_blank" rel="noopener" class="cta-button">Prenota</a>` : ''}
         </div>
       </div>
     `;

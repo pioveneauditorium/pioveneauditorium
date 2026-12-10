@@ -1,0 +1,411 @@
+/* =========================================
+   PAGINE LEGALI (Privacy e Cookie Policy, Termini e Condizioni)
+   Usa i colori e i font del sito: nero, oro, avorio.
+========================================= */
+main.legal {
+  width: 100%;
+  max-width: 980px;
+  padding: 36px 16px 72px;
+}
+
+.legal-doc {
+  width: 100%;
+}
+
+/* Selettore lingua e pulsante di stampa */
+.legal-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.legal-tools button {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(8, 8, 8, 0.72);
+  color: #f7efd9;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.legal-tools button:hover {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.legal-tools button[aria-pressed="true"] {
+  background: #fdd835;
+  border-color: #fdd835;
+  color: #111;
+}
+
+.legal-tools button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Intestazione del documento */
+.legal-head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.legal-lead {
+  max-width: 740px;
+  margin: 0 auto 12px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.legal-meta {
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e6bd55;
+}
+
+/* Contenitore del testo */
+.legal-body {
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(8, 8, 8, 0.9);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.legal-body p,
+.legal-body li,
+.legal-body dd {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.legal-body p + p,
+.legal-body p + ul,
+.legal-body ul + p,
+.legal-body p + .legal-table-wrap,
+.legal-body .legal-table-wrap + p {
+  margin-top: 14px;
+}
+
+.legal-body ul,
+.legal-body ol.plain {
+  padding-left: 1.2em;
+}
+
+.legal-body li + li {
+  margin-top: 6px;
+}
+
+.legal-body strong {
+  color: #fff;
+}
+
+.legal-body a {
+  color: #e6bd55;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.legal-body a:hover {
+  color: #ffe49a;
+}
+
+.legal-body a:focus-visible {
+  outline: 2px solid #fdd835;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* "In breve" */
+.legal-summary {
+  margin-bottom: 28px;
+  padding: 20px 22px;
+  border-left: 3px solid #fdd835;
+  border-radius: 0 14px 14px 0;
+  background: rgba(253, 216, 53, 0.07);
+}
+
+.legal-summary h2 {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f7efd9;
+}
+
+/* Indice */
+.legal-toc {
+  margin-bottom: 8px;
+  padding: 18px 22px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.legal-toc h2 {
+  margin: 0 0 8px;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e6bd55;
+}
+
+.legal-toc ol {
+  columns: 2 280px;
+  column-gap: 32px;
+  padding-left: 1.5em;
+}
+
+.legal-toc li {
+  break-inside: avoid;
+  line-height: 1.5;
+}
+
+.legal-toc a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.legal-toc a:hover {
+  text-decoration: underline;
+}
+
+/* Sezioni */
+.legal-sec {
+  margin-top: 38px;
+  scroll-margin-top: 92px;
+}
+
+.legal-sec h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  font-family: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f7efd9;
+}
+
+.legal-sec h2 .n {
+  flex: 0 0 auto;
+  min-width: 1.6em;
+  color: #fdd835;
+}
+
+.legal-sec h3 {
+  margin: 22px 0 8px;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f7efd9;
+}
+
+/* Dati del titolare */
+.legal-id {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.legal-id > div {
+  padding: 12px 14px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.legal-id dt {
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #e6bd55;
+}
+
+.legal-id dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tabelle */
+.legal-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 12px;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.legal-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #e6bd55;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.legal-table td {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.legal-table td:first-child {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Su schermi stretti ogni riga diventa una scheda */
+@media (max-width: 680px) {
+  .legal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .legal-table,
+  .legal-table tbody,
+  .legal-table tr,
+  .legal-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .legal-table tr + tr {
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+  }
+
+  .legal-table td {
+    border-top: 0;
+    padding: 8px 14px;
+  }
+
+  .legal-table td:first-child {
+    padding-top: 14px;
+  }
+
+  .legal-table td:last-child {
+    padding-bottom: 14px;
+  }
+
+  .legal-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #e6bd55;
+  }
+
+  .legal-table td:first-child::before {
+    display: none;
+  }
+}
+
+/* Nota in piccolo */
+.legal-body .legal-note {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Chiusura */
+.legal-foot {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  text-align: center;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Stampa / salvataggio in PDF: sfondo bianco, testo nero */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+
+  #header-container,
+  #footer-container,
+  .cookie-banner,
+  .legal-tools,
+  .legal-toc {
+    display: none !important;
+  }
+
+  main.legal {
+    max-width: none;
+    padding: 0;
+  }
+
+  .legal-body {
+    border: 0;
+    box-shadow: none;
+    background: #fff;
+    color: #000;
+    padding: 0;
+  }
+
+  .legal-body p,
+  .legal-body li,
+  .legal-body dd,
+  .legal-body strong,
+  .legal-lead,
+  .legal-sec h2,
+  .legal-sec h3,
+  .legal-summary h2,
+  h1 {
+    color: #000 !important;
+    text-shadow: none;
+  }
+
+  .legal-body a {
+    color: #000;
+  }
+
+  .legal-sec h2 .n,
+  .legal-meta,
+  .legal-id dt,
+  .legal-table th {
+    color: #444 !important;
+  }
+
+  .legal-table th,
+  .legal-table td {
+    border: 1px solid #bbb;
+  }
+
+  .legal-sec {
+    break-inside: avoid-page;
+  }
+}

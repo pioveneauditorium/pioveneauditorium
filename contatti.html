@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
 
 <!-- JSON-LD LocalBusiness aggiornato per pagina contatti -->
 <script type="application/ld+json">
@@ -117,19 +117,16 @@
 
 <h2>Dove siamo</h2>
 
-<!-- Mappa responsive OpenStreetMap -->
-<div style="position:relative; width:100%; padding-bottom:56.25%;">
-  <iframe 
-    src="https://www.openstreetmap.org/export/embed.html?bbox=11.432472%2C45.761965%2C11.433472%2C45.762965&layer=mapnik&marker=45.762265%2C11.432972" 
-    style="position:absolute; top:0; left:0; width:100%; height:100%; border:0; border-radius:8px;" 
-    allowfullscreen 
-    loading="lazy">
-  </iframe>
-</div>
-
-<p style="margin-top:0.5rem;">
-  <a href="https://www.openstreetmap.org/?mlat=45.762265&mlon=11.432972&zoom=19" target="_blank" style="color:#00bbff;" rel="noopener noreferrer">Apri in OpenStreetMap</a>
-</p>
+<!-- Mappa: nessun contenuto incorporato. OpenStreetMap si apre solo se si fa clic. -->
+<a class="map-card" href="https://www.openstreetmap.org/?mlat=45.762265&amp;mlon=11.432972&amp;zoom=19" target="_blank" rel="noopener noreferrer">
+  <span class="map-card-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+  <span class="map-card-text">
+    <strong>Auditorium Comunale di Piovene Rocchette</strong>
+    <span>P.za degli Alpini, 1 – 36013 Piovene Rocchette (VI)</span>
+  </span>
+  <span class="map-card-btn">Apri la mappa</span>
+</a>
+<p class="map-note">La mappa si apre su OpenStreetMap, in una nuova scheda.</p>
 
   </section>
 </main>
@@ -140,6 +137,48 @@
   <script src="script.js" defer></script>
 
   <style>
+    /* Scheda mappa (al posto della mappa incorporata) */
+    .map-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 14px;
+      background: rgba(10, 10, 10, 0.8);
+      color: #fff;
+      text-decoration: none;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .map-card:hover { border-color: #d4af37; transform: translateY(-2px); }
+    .map-card:focus-visible { outline: 2px solid #fdd835; outline-offset: 3px; }
+    .map-card-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fdd835;
+      color: #111;
+      font-size: 1.3rem;
+    }
+    .map-card-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; line-height: 1.4; }
+    .map-card-btn {
+      flex: 0 0 auto;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #fdd835;
+      color: #111;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .map-note { margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.75; }
+    @media (max-width: 560px) {
+      .map-card { flex-direction: column; text-align: center; }
+      .map-card-btn { width: 100%; }
+    }
+
     .contact-info ul {
       list-style: none;
       padding: 0;
