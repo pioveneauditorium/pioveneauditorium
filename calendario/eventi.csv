@@ -1,18 +1,4 @@
 Data,Orario,Titolo,Descrizione,Immagine,linkBiglietti,Tipo,Trailer
-2026-11-29,17:30,The Super Mario galaxy movie,"🍄🚀 Mario va… nello spazio!
-
-Preparatevi a un’avventura **fuori dal mondo**!
-
-Mario torna sul grande schermo per un viaggio cosmico tra **pianeti fantastici, gravità impazzite e mondi tutti da esplorare**, in una missione ancora una volta decisiva: salvare la Principessa Peach e l’intero universo dalle grinfie di Bowser.
-
-Al suo fianco, un nuovo e scintillante compagno: **lo Sfavillotto**, pronto a guidarlo in questa incredibile avventura.
-
-Realizzato da **Illumination Entertainment e Nintendo**, *The Super Mario Galaxy Movie* porta al cinema uno dei capitoli più amati dell’universo di Super Mario.
-
-🌟 **Una nuova galassia di avventure sta per aprirsi. Siete pronti a partire?**
-
-🎬 **Regia:** Aaron Horvath, Michael Jelenic
-",https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlp7UNmyEvIl5-3JZ4fNDIUO63_VlH-bYrnojOXtYSXvwMuOMLZNFRi8A&s=10,https://liveticket.it/pioveneauditorium,JUNIOR,https://www.youtube.com/watch?v=MbCiKLTkQPU
 2026-12-11,20:45,Un anno di scuola,"🎒 Una ragazza. Una classe di ragazzi. Un anno per cambiare tutto.
 
 Trieste, 2007. Fred ha diciotto anni ed è appena arrivata dalla Svezia. In una classe di soli ragazzi, in un istituto tecnico, la sua presenza rompe gli equilibri di un gruppo di amici che si conosce da sempre.
@@ -25,7 +11,7 @@ Liberamente tratto dal racconto del 1929 di **Giani Stuparich**, il film di Laur
 
 🇮🇹 Italia
 **Regia:** Laura Samani
-",https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1zS_fIxEAk2MDim54H32-xMBu0l_qWYY2Cu12GsoLf4KN5TMDpkuG8raS&s=10,https://liveticket.it/pioveneauditorium,CINEMA,https://www.youtube.com/watch?v=9DVb0yOvbAk
+",foto-calendario/11dicembre.jpg,https://liveticket.it/pioveneauditorium,CINEMA,https://www.youtube.com/watch?v=9DVb0yOvbAk
 2026-12-13,17:30,Minions & Monsters,"💛🎬 Minions al cinema… prima ancora del cinema!
 
 Hollywood, 1927. Il cinema sta passando dal muto al sonoro e, nel bel mezzo di questa rivoluzione, arrivano loro: **i Minions!**
@@ -37,7 +23,7 @@ Un nuovo, scatenato prequel della saga di *Cattivissimo Me*, ambientato nella Ho
 🎥 **Vecchia Hollywood, mostri e una valanga di caos giallo.**
 
 🎬 **Regia:** Pierre Coffin
-",https://images.justwatch.com/poster/330362612/s718/minions-e-monsters.jpg,https://liveticket.it/pioveneauditorium,JUNIOR,https://www.youtube.com/watch?v=NtJc1OyjCHA
+",foto-calendario/13dicembre.jpg,https://liveticket.it/pioveneauditorium,JUNIOR,https://www.youtube.com/watch?v=NtJc1OyjCHA
 2026-12-30,17:30,Oceania,"🌊✨ Oltre l’orizzonte, una nuova avventura!
 
 L’oceano torna a chiamare **Vaiana**, questa volta in carne e ossa!
@@ -49,7 +35,7 @@ Il grande classico Disney *Oceania* prende vita in un **live-action spettacolare
 🐚 **Una storia che conosciamo. Un viaggio tutto nuovo da vivere sul grande schermo.**
 
 🎬 **Regia:** Thomas Kail
-",https://image.tmdb.org/t/p/original/qGBsnlY3I4oCralPHjWfiZXXvWX.jpg,https://liveticket.it/pioveneauditorium,JUNIOR,https://www.youtube.com/watch?v=eJ7K9ZwR7Qg
+",foto-calendario/oceania.jpg,https://liveticket.it/pioveneauditorium,JUNIOR,https://www.youtube.com/watch?v=eJ7K9ZwR7Qg
 2026-12-30,20:45,Odissea,"⚔️ L’epica di Omero. La visione di Nolan.
 
 Un viaggio che conosciamo da millenni torna sul grande schermo in una versione **monumentale e spettacolare**.
@@ -64,8 +50,8 @@ Girato con tecnologie **IMAX di ultima generazione**, è il grande kolossal che 
 
 🇺🇸 Stati Uniti / 🇬🇧 Regno Unito
 **Regia:** Christopher Nolan
-",https://www.circuitocinema.com/media/w=2200&fit=fill&f=center___cdn.18tickets.net_ccroma_uploads_film_playbill_61535_738bee40-d058-413a-814d-dcf2104f3172.jpg,https://liveticket.it/pioveneauditorium,CINEMA,https://www.youtube.com/watch?v=6SbP6gvsrlk
-2027-01-01,17:30,CONCERTO DI CAPODANNO - INGRESSO GRATUITO,DA VIA VENETO A BROADWAY - CAM ORCHESTRA - GASTONE BORTOLOSO DIRETTORE ,https://res.cloudinary.com/dwrglcxgh/image/upload/v1793696748/capodanno_tazarz.png,,MUSICA,
+",foto-calendario/odissea.jpg,https://liveticket.it/pioveneauditorium,CINEMA,https://www.youtube.com/watch?v=6SbP6gvsrlk
+2027-01-01,17:30,CONCERTO DI CAPODANNO - INGRESSO GRATUITO,DA VIA VENETO A BROADWAY - CAM ORCHESTRA - GASTONE BORTOLOSO DIRETTORE ,foto-calendario/capodanno.jpg,,MUSICA,
 2027-01-05,17:30,Oceania,"🌊✨ Oltre l’orizzonte, una nuova avventura!
 
 L’oceano torna a chiamare **Vaiana**, questa volta in carne e ossa!
@@ -77,7 +63,7 @@ Il grande classico Disney *Oceania* prende vita in un **live-action spettacolare
 🐚 **Una storia che conosciamo. Un viaggio tutto nuovo da vivere sul grande schermo.**
 
 🎬 **Regia:** Thomas Kail
-",https://image.tmdb.org/t/p/original/qGBsnlY3I4oCralPHjWfiZXXvWX.jpg,https://liveticket.it/pioveneauditorium,JUNIOR,https://www.youtube.com/watch?v=eJ7K9ZwR7Qg
+",foto-calendario/oceania.jpg,https://liveticket.it/pioveneauditorium,JUNIOR,https://www.youtube.com/watch?v=eJ7K9ZwR7Qg
 2027-01-05,20:45,Odissea,"⚔️ L’epica di Omero. La visione di Nolan.
 
 Un viaggio che conosciamo da millenni torna sul grande schermo in una versione **monumentale e spettacolare**.
@@ -92,10 +78,10 @@ Girato con tecnologie **IMAX di ultima generazione**, è il grande kolossal che 
 
 🇺🇸 Stati Uniti / 🇬🇧 Regno Unito
 **Regia:** Christopher Nolan
-",https://www.circuitocinema.com/media/w=2200&fit=fill&f=center___cdn.18tickets.net_ccroma_uploads_film_playbill_61535_738bee40-d058-413a-814d-dcf2104f3172.jpg,https://liveticket.it/pioveneauditorium,CINEMA,https://www.youtube.com/watch?v=6SbP6gvsrlk
-2027-01-09,20:45,Rassegna Mascherone - Quela maledeta banca,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! La Compagnia dei Giovani APS presenta... QUELA MALEDETA BANCA Quando il lavoro non c’è, bisogna inventarselo. È questa l’illuminazione che coglie il nostro protagonista mentre, disoccupato e consolato, non sa cosa fare della propria vita. Decide quindi di coinvolgere un suo amico d’infanzia, dipendente di una Banca prestigiosa, in un gioco che in breve tempo si trasformerà in qualcosa di più grande di lui, in un’escalation che si concluderà solo con il colpo di scena finale… o no? La dignità del lavoro, l’assurdità delle catene gerarchiche e di chi si occupa di “fuffa” sono alcuni dei temi trattati in questa ultima commedia della Compagnia dei Giovani che vi porterà in… quela maledeta banca! Compagnia dei Giovani Aps – Fita in una commedia brillante in dialetto triestino di Agostino Tommasi, regia di Roberto Eramo.",https://liveticket.it/dati_flexa/Productions/00312085.jpg,,TEATRO,
-2027-01-16,20:45,Rassegna Mascherone - Di male in meglio,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Trentamicidellarte APS presenta... DI MALE IN MEGLIO Divertente dramma domestico, spassoso vivace coinvolgente. Il pubblico è portato a seguire con simpatia ed apprensione l’amore contrastato tra la giovane Giorgia, figlia dei benestanti Flavio e Lucrezia e Luca, figlio dei loro fattori. Una lunga serie di equivoci si accavallerà complicando le relazioni tra gli stralunati e sventurati protagonisti, fino a festeggiare l’immancabile lieto fine.",https://liveticket.it/dati_flexa/Productions/00312087.jpg,,TEATRO,
-2027-01-23,20:45,Rassegna Mascherone - Chi se loda se sbroda,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Le Tradizioni APS presenta... CHI SE LODA SE SBRODA Una famiglia altolocata, determinata a ogni costo a intrecciare politica, gossip, un fidanzato poco gradito che non dona lustro alla famiglia, una figlia che si rifiuta categoricamente di lasciarlo, e un gruppo di amici che... finiscono per perdersi. Il risultato? “Pì se va alt, pì se mostra el cul”: un detto irriverente della gente semplice, che invita a riflettere su come la vita “perfetta” di chi si crede superiore sia spesso solo apparenza. In fondo, chi si considera migliore degli altri, molto spesso finisce solo per “mostrare il culo scoperto”, di certo non la migliore immagine di sé.",https://liveticket.it/dati_flexa/Productions/00312088.jpg,,TEATRO,
-2027-01-30,20:45,Rassegna Mascherone - Smemorate ma non sceme,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Magia dei Colori APS presenta...SMEMORATE MA NON SCEME, una commedia in dialetto veneto liberamente ispirata dalle Sorelle Alzheimer di Camillo Vittici Tre sorelle smemorate, un prete, uno spasimante … gli ingredienti per una spassosa serata",https://liveticket.it/dati_flexa/Productions/00312089.jpg,,TEATRO,
-2027-02-06,20:45,Rassegna Mascherone - Xe tutta colpa de Donnafugata,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Asolo Teatro APS presenta... XE TUTTO COLPA DE DONNAFUGATA Nel maggio del 1974, la serenità della famiglia Conti viene scossa dai sospetti di tradimento che Almerina nutre verso il marito Oreste, proprio mentre la legge sul divorzio irrompe nella vita del paese. Per difendersi, Oreste inventa un’amante “Donnafugata”, scatenando pettegolezzi e tensioni inattese tra amici e parenti. Durante una cena di beneficenza, la comparsa improvvisa e avvolta nel mistero di una donna che si presenta come Donnafugata getta tutti nello scompiglio. Nessuno sembra conoscere la sua vera identità e i dubbi crescono, tra gelosie, segreti e desideri mai confessati. Solo alla fine, tra silenzi e sguardi sospetti!",https://liveticket.it/dati_flexa/Productions/00312090.jpg,,TEATRO,
-2027-02-13,20:45,Rassegna Mascherone - Ridi e lassa rider,Serata finale de Il Mascherone con uno spettacolo brillante di e con Loredana Cont! Premiazione della Compagnia Teatrale vincitrice dell'edizione 2027 de Il Mascherone,https://liveticket.it/dati_flexa/Productions/00312091.jpg,,TEATRO,
+",foto-calendario/odissea.jpg,https://liveticket.it/pioveneauditorium,CINEMA,https://www.youtube.com/watch?v=6SbP6gvsrlk
+2027-01-09,20:45,Rassegna Mascherone - Quela maledeta banca,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! La Compagnia dei Giovani APS presenta... QUELA MALEDETA BANCA Quando il lavoro non c’è, bisogna inventarselo. È questa l’illuminazione che coglie il nostro protagonista mentre, disoccupato e consolato, non sa cosa fare della propria vita. Decide quindi di coinvolgere un suo amico d’infanzia, dipendente di una Banca prestigiosa, in un gioco che in breve tempo si trasformerà in qualcosa di più grande di lui, in un’escalation che si concluderà solo con il colpo di scena finale… o no? La dignità del lavoro, l’assurdità delle catene gerarchiche e di chi si occupa di “fuffa” sono alcuni dei temi trattati in questa ultima commedia della Compagnia dei Giovani che vi porterà in… quela maledeta banca! Compagnia dei Giovani Aps – Fita in una commedia brillante in dialetto triestino di Agostino Tommasi, regia di Roberto Eramo.",foto-calendario/9gennaio.jpg,,TEATRO,
+2027-01-16,20:45,Rassegna Mascherone - Di male in meglio,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Trentamicidellarte APS presenta... DI MALE IN MEGLIO Divertente dramma domestico, spassoso vivace coinvolgente. Il pubblico è portato a seguire con simpatia ed apprensione l’amore contrastato tra la giovane Giorgia, figlia dei benestanti Flavio e Lucrezia e Luca, figlio dei loro fattori. Una lunga serie di equivoci si accavallerà complicando le relazioni tra gli stralunati e sventurati protagonisti, fino a festeggiare l’immancabile lieto fine.",foto-calendario/16gennaio.jpg,,TEATRO,
+2027-01-23,20:45,Rassegna Mascherone - Chi se loda se sbroda,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Le Tradizioni APS presenta... CHI SE LODA SE SBRODA Una famiglia altolocata, determinata a ogni costo a intrecciare politica, gossip, un fidanzato poco gradito che non dona lustro alla famiglia, una figlia che si rifiuta categoricamente di lasciarlo, e un gruppo di amici che... finiscono per perdersi. Il risultato? “Pì se va alt, pì se mostra el cul”: un detto irriverente della gente semplice, che invita a riflettere su come la vita “perfetta” di chi si crede superiore sia spesso solo apparenza. In fondo, chi si considera migliore degli altri, molto spesso finisce solo per “mostrare il culo scoperto”, di certo non la migliore immagine di sé.",foto-calendario/23gennaio.jpg,,TEATRO,
+2027-01-30,20:45,Rassegna Mascherone - Smemorate ma non sceme,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Magia dei Colori APS presenta...SMEMORATE MA NON SCEME, una commedia in dialetto veneto liberamente ispirata dalle Sorelle Alzheimer di Camillo Vittici Tre sorelle smemorate, un prete, uno spasimante … gli ingredienti per una spassosa serata",foto-calendario/30gennaio.jpg,,TEATRO,
+2027-02-06,20:45,Rassegna Mascherone - Xe tutta colpa de Donnafugata,"SI RICORDA CHE GLI ABBONATI ALLA RASSEGNA ""IL MASCHERONE"" HANNO DIRITTO A VOTARE LA COMPAGNIA PREFERITA, DECRETANDO IL VINCITORE DELL'EDIZIONE! Asolo Teatro APS presenta... XE TUTTO COLPA DE DONNAFUGATA Nel maggio del 1974, la serenità della famiglia Conti viene scossa dai sospetti di tradimento che Almerina nutre verso il marito Oreste, proprio mentre la legge sul divorzio irrompe nella vita del paese. Per difendersi, Oreste inventa un’amante “Donnafugata”, scatenando pettegolezzi e tensioni inattese tra amici e parenti. Durante una cena di beneficenza, la comparsa improvvisa e avvolta nel mistero di una donna che si presenta come Donnafugata getta tutti nello scompiglio. Nessuno sembra conoscere la sua vera identità e i dubbi crescono, tra gelosie, segreti e desideri mai confessati. Solo alla fine, tra silenzi e sguardi sospetti!",foto-calendario/6febbraio.jpg,,TEATRO,
+2027-02-13,20:45,Rassegna Mascherone - Ridi e lassa rider,Serata finale de Il Mascherone con uno spettacolo brillante di e con Loredana Cont! Premiazione della Compagnia Teatrale vincitrice dell'edizione 2027 de Il Mascherone,foto-calendario/13febbraio.jpg,,TEATRO,
