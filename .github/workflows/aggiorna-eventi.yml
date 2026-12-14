@@ -1,10 +1,10 @@
 # Aggiorna calendario/eventi.csv copiando il foglio Google (lo scarica GitHub, non i visitatori).
-# Funziona ogni ora e anche a mano: scheda "Actions" > "Aggiorna eventi dal foglio" > "Run workflow".
+# Funziona ogni mezz'ora (GitHub a volte salta dei giri) e anche a mano: scheda "Actions" > "Aggiorna eventi dal foglio" > "Run workflow".
 name: Aggiorna eventi dal foglio
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
