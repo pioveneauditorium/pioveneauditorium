@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.eventiJuniorJSONLD = [];
 
-  fetch('calendario/eventi.csv')
+  fetch('calendario/eventi.json')
     .then(res => res.text())
     .then(csvText => {
       leggiCSV(csvText, {

@@ -160,7 +160,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-fetch('calendario/eventi.csv') // percorso corretto del tuo CSV
+fetch('calendario/eventi.json')
   .then(response => response.text())
   .then(csv => {
     const data = parseCSV(csv);
@@ -172,7 +172,7 @@ fetch('calendario/eventi.csv') // percorso corretto del tuo CSV
           "@type": "Event",
           "name": e.Titolo,
           "description": e.Descrizione || undefined,
-          "image": e.Immagine || undefined,
+          "image": e.Immagine ? new URL(e.Immagine, window.location.href).href : undefined,
           "startDate": e.Data + (e.Orario ? 'T' + e.Orario : ''), // ISO 8601
           "eventStatus": "https://schema.org/EventScheduled",
           "location": {

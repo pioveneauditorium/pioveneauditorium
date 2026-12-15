@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
   modal.addEventListener("click", e => { if(e.target === modal) closeEventModal(); });
 
   // Carica CSV
-  fetch('calendario/eventi.csv')
+  fetch('calendario/eventi.json')
     .then(res => res.text())
     .then(csvText => {
       leggiCSV(csvText, {

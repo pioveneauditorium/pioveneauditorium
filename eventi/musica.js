@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.eventiMusicaJSONLD = [];
 
   // Carica CSV
-  fetch('calendario/eventi.csv')
+  fetch('calendario/eventi.json')
     .then(res => res.text())
     .then(csvText => {
       leggiCSV(csvText, {

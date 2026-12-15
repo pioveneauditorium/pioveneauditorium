@@ -9,7 +9,7 @@ let maxYear = minYear;
 let maxMonth = minMonth;
 
 // Fetch CSV
-fetch('calendario/eventi.csv')
+fetch('calendario/eventi.json')
   .then(response => response.text())
   .then(csvText => {
     leggiCSV(csvText, {

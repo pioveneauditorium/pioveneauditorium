@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.eventiCinemaJSONLD = [];
 
   // --- Carica CSV con PapaParse ---
-  fetch('calendario/eventi.csv')
+  fetch('calendario/eventi.json')
     .then(res => res.text())
     .then(csvText => {
       leggiCSV(csvText, {

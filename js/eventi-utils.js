@@ -1,12 +1,23 @@
 /* =========================================================
    Funzioni condivise per le pagine con gli eventi.
    Sostituisce la libreria PapaParse (che veniva caricata da un CDN esterno).
-   I dati degli eventi stanno nel file calendario/eventi.csv, ospitato sul sito.
+   I dati degli eventi stanno nel file calendario/eventi.json (modificabile con Pages CMS), ospitato sul sito.
+   Il lettore accetta anche il vecchio formato CSV.
 ========================================================= */
 
 // Legge un testo CSV (con virgolette, virgole e a capo dentro i campi) e
 // restituisce un elenco di oggetti, uno per riga, con le colonne dell'intestazione.
 function parseCSV(text) {
+  // Se il file è in formato JSON (calendario/eventi.json, gestito con Pages CMS) lo legge direttamente.
+  if (/^\s*[\[{]/.test(String(text).replace(/^\uFEFF/, ''))) {
+    let dati = JSON.parse(String(text).replace(/^\uFEFF/, ''));
+    if (!Array.isArray(dati)) dati = Array.isArray(dati && dati.eventi) ? dati.eventi : [];
+    return dati.filter(function (r) { return r && typeof r === 'object'; }).map(function (r) {
+      const o = {};
+      Object.keys(r).forEach(function (k) { o[k] = r[k] === null || r[k] === undefined ? '' : String(r[k]); });
+      return o;
+    });
+  }
   const rows = [];
   let row = [];
   let field = '';
