@@ -1,0 +1,63 @@
+media:
+  - name: foto-calendario
+    label: Foto del calendario
+    input: foto-calendario
+    output: foto-calendario
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: carosello
+    label: Foto del carosello (home)
+    input: carosello
+    output: carosello
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: eventi
+    label: Calendario eventi
+    type: file
+    path: calendario/eventi.json
+    format: json
+    list: true
+    fields:
+      - name: Data
+        label: Data
+        type: date
+        required: true
+        options:
+          format: "yyyy-MM-dd"
+      - name: Orario
+        label: Orario (esempio 20:45)
+        type: string
+      - name: Titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: Descrizione
+        label: Descrizione
+        type: text
+        description: "Per il grassetto scrivi **così**. Per andare a capo lascia una riga vuota."
+      - name: Immagine
+        label: Foto (locandina)
+        type: image
+        options:
+          media: foto-calendario
+          maxsize: 500KB
+      - name: linkBiglietti
+        label: Link per i biglietti
+        type: string
+        description: "Lascia vuoto se non ci sono biglietti (per esempio ingresso gratuito)."
+      - name: Tipo
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - { value: CINEMA, label: Cinema }
+            - { value: JUNIOR, label: Cinema ragazzi }
+            - { value: MUSICA, label: Musica }
+            - { value: TEATRO, label: Teatro }
+      - name: Trailer
+        label: Link al trailer (YouTube)
+        type: string
+        description: "Facoltativo. Si apre solo con un clic."
