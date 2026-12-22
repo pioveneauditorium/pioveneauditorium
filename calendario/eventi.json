@@ -120,5 +120,45 @@
     "Immagine": "foto-calendario/13febbraio.jpg",
     "linkBiglietti": "https://liveticket.it/evento.aspx?Id=709395&InstantBuy=1&CallingPageUrl=http%3a%2f%2fwww.liveticket.it%2fpioveneauditorium",
     "Tipo": "TEATRO"
+  },
+  {
+    "Data": "2027-01-08",
+    "Orario": "20:45",
+    "Titolo": "NAZA",
+    "Descrizione": "Regia di Yuval Abraham, Rachel Szor. Genere Documentario, Gran Bretagna, 2026,\ndurata 80 minuti. Breve Introduzione: Il nuovo film di Yuval Abraham e Rachel Szor,\ndue dei quattro registi coautori del documentario No Other Land vincitore dell'Oscar\n2025. Il film è stato premiato a Venezia, ha ottenuto 3 candidature agli European\nFilm Awards. Di notte, sui tetti di Tel Aviv, vanno in scena le registrazioni di\ntestimonianze anonime da parte di operatori dell'intelligence e membri dell'esercito\nisraeliano, che dal 2023 hanno preso parte ai sistematici spionaggio, sorveglianza e\nuccisione di civili palestinesi a Gaza\n",
+    "Immagine": "foto-calendario/naza.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "CINEMA",
+    "Trailer": "https://www.youtube.com/watch?v=PWNvM1_kdlw"
+  },
+  {
+    "Data": "2027-01-22",
+    "Orario": "20:45",
+    "Titolo": "Santiago - Un cammino per ricominciare",
+    "Descrizione": "Regia di Yann Samuell. Un film con Alexandra Lamy, Julien Le Berre, Maëlle Vidou, Eric Métayer, Malik Amraoui. Titolo originale: Compostelle. Genere Drammatico,\nCommedia, Francia, 2026, durata 102 minuti. Breve Introduzione: asato sul romanzo\n\"Marche et invente ta vie\" di Bernard Ollivier, ispirato a molte storie vere. Fred è\nun'insegnante sospesa dal lavoro per aver dato uno schiaffo a una studentessa. Il\nmarito medico le ha chiesto il divorzio e sua figlia Nina è sempre più distante. Grazie\na un'amica scopre l'esistenza di un'associazione che si occupa di ragazze e ragazzi\ncon problemi, organizzando anche cammini definiti marce di rottura. Nonostante\nqualche timore da parte di un dirigente dell'associazione, Fred ottiene\nl'autorizzazione ad accompagnare il pluridenunciato Adam in un viaggio di tre mesi\nsul cammino per Santiago scelto dal ragazzo in alternativa alla detenzione. Il\nrapporto tra i due non si presenta come facile e non lo sarà.\n",
+    "Immagine": "foto-calendario/santiago.webp",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "CINEMA",
+    "Trailer": "https://www.youtube.com/watch?v=DYteV8r5qL8"
+  },
+  {
+    "Data": "2027-01-24",
+    "Orario": "17:30",
+    "Titolo": "CARS - Motori ruggenti",
+    "Descrizione": "Cars - Motori Ruggenti (2006–2026): Vent'anni di un'icona Pixar. Celebrazione del 20°\nanniversario dell'uscita cinematografica originale. Riedizione nelle sale: 4 settembre\n2026 (Stati Uniti) / 17 settembre 2026 (Italia).Regia: John Lasseter, con la co-regia di\nJoe Ranft (scomparso durante la produzione nel 2005, a cui il film è dedicato).\nSoggetto e Sceneggiatura: John Lasseter, Joe Ranft, Jorgen Klubien, Dan Fogelman,\nKiel Murray e Phil Lorin. Produzione: Darla K. Anderson per Pixar Animation Studios.\nDistribuzione: Walt Disney Studios Motion Pictures (Buena Vista Pictures nel 2006;\nThe Walt Disney Company Italia per il 2026). Colonna Sonora: Randy Newman.\nDurata: 116 minuti. Visione Registica e Innovazione Tecnica. Poetica narrativa: Il progetto nasce da un viaggio di ricerca della troupe lungo la storica Route 66,\ncontrapponendo la frenesia del mondo agonistico moderno (NASCAR/Piston Cup)\nalla valorizzazione della comunità e della lentezza. Primo lungometraggio Pixar a\nutilizzare massicciamente il ray tracing per calcolare riflessi realistici e ambientali\nsulle superfici metalliche delle carrozzerie, definendo nuovi standard\nnell'animazione 3D.\n",
+    "Immagine": "foto-calendario/cars.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "JUNIOR",
+    "Trailer": "https://www.youtube.com/watch?v=nkK9BtGgogU"
+  },
+  {
+    "Data": "2027-02-05",
+    "Orario": "20:45",
+    "Titolo": "The Invite - Il piacere è tutto nostro",
+    "Descrizione": "Regia di Olivia Wilde. Un film con Seth Rogen, Olivia Wilde, Penélope Cruz, Edward\nNorton, Skip Howland. Titolo originale: The Invite. Genere Commedia, Drammatico, -\nUSA, 2026, durata 107 minuti. Breve Introduzione: Una graffiante commedia sexy,\ntra Perfetti sconosciuti e Woody Allen, diretta e interpretata dalla pluripremiata Olivia Wilde. Joe e Angela sono stati molto innamorati, uniti insieme dalla musica: Joe\nera un pianista di talento, e Angela amava il suo modo di suonare. Ma dopo molti\nanni di matrimonio il loro rapporto si è logorato, vittima delle frustrazioni artistiche e\nprofessionali di lui e della solitudine domestica di lei: al momento più che parlarsi\nbattibeccano, rinfacciandosi le reciproche delusioni.\n",
+    "Immagine": "foto-calendario/invite.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "CINEMA",
+    "Trailer": "https://www.youtube.com/watch?v=xVn866BbWAU"
   }
 ]
