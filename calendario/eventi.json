@@ -160,5 +160,65 @@
     "linkBiglietti": "https://liveticket.it/pioveneauditorium",
     "Tipo": "CINEMA",
     "Trailer": "https://www.youtube.com/watch?v=xVn866BbWAU"
+  },
+  {
+    "Data": "2027-02-14",
+    "Orario": "17:30",
+    "Titolo": "Il gatto col cappello",
+    "Descrizione": "Regia di Alessandro Carloni, Erica Rivinoja. Un film Da vedere 2026 con Stefano Fresi,\nLuigi Luciano, Bill Hader, Matt Berry, Quinta Brunson. Titolo originale: The cat in the\nhat. Genere Animazione, USA, 2026, durata 107 minuti. Dal meraviglioso e\nstravagante mondo di Dr. Seuss, Il Gatto col Cappello arriva per la prima volta sul\ngrande schermo da protagonista di un film d'animazione. Un gatto col cappello a\ncilindro a righe bianche e rosse si diverte un mondo ad intrattenere bambini annoiati\ne fa di tutto per renderli follemente felici, ma al prezzo di scatenare un caos\ninarginabile che alza ai massimi livelli il disastrometro inventato dal suo capo. Prima\ndi licenziarlo, su suggerimento della responsabile delle risorse umane che cerca di\nsalvare il posto al suo amico col cappello, il capo concede al gatto un ultimo\ntentativo: un pacchetto di due giornate piovose in cui intrattenere due ragazzini\nusando come unico oggetto di divertimento...una patata con la corda, senza fare\ndisastri. I due ragazzini sono Gabby e Sebastian, sorella e fratello che si sono appena\ntrasferiti in una casa nuova al seguito della madre impegnata in un nuovo lavoro.\n",
+    "Immagine": "foto-calendario/gatto.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "JUNIOR",
+    "Trailer": "https://www.youtube.com/watch?v=1aMZlTtP-MM"
+  },
+  {
+    "Data": "2027-02-19",
+    "Orario": "20:45",
+    "Titolo": "Dov'è la fiesta?",
+    "Descrizione": "Regia di Niccolò Gentili. Un film con Linda Caridi, Francesco Carril, Giorgio Tirabassi,\nLorenzo Balducci, Cristiano Caccamo. Genere Commedia, Italia, 2026, durata 102\nminuti. Breve Introduzione: Una commedia romantica in stile italiano che prende in\ngiro le convenzioni del genere. Roma, oggi. Da tre mesi e mezzo Leo e Irene sono\nuna coppia di mediotrentenni che non hanno idea in quale direzione stia andando la\nloro relazione. Tra dieci giorni è Capodanno e non sanno se lo trascorreranno\ninsieme, dando al loro rapporto una veste di ufficialità e \"capitolando ai loro\nsentimenti\". Leo è un aspirante attore di Fucecchio che per sopravvivere nella\nCapitale fa il cameriere, il rider, l'accompagnatore di anziani e il figurante durante il\nGiubileo, insieme all'amico spiantato Pasquale; Irene è sceneggiatrice e insegnante\ndi sceneggiatura, parla un po' da sola e con l'amica Maura che cerca di convincerla a\nmollare l'indeciso Leo.\n",
+    "Immagine": "foto-calendario/fiesta.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "CINEMA",
+    "Trailer": "https://www.youtube.com/watch?v=Su-LYJvxGMA"
+  },
+  {
+    "Data": "2027-03-05",
+    "Orario": "20:45",
+    "Titolo": "L'essere amato",
+    "Descrizione": "Regia di Rodrigo Sorogoyen. Un film con Javier Bardem, Vicky Luengo, Melina\nMatthews, Marina Foïs, Malena Villa. Titolo originale: El Ser Querido. Genere\nDrammatico, Spagna, 2026, durata 135 minuti. Breve Introduzione: Sorogoyen dirige\nil suo personale Effetto notte, affrontando una relazione padre-figlia molto tesa e dai\nproblemi passati irrisolti. Esteban Martinez è un regista spagnolo 56enne premio\nOscar, da tempo trasferitosi negli Stati Uniti dove vive con la seconda moglie e due\nfigli piccoli. Dopo molti anni di assenza Esteban torna in patria per girare il suo\nnuovo film, ambientato nel Sahara del 1932 quando era una colonia spagnola, e\naffida alla figlia di primo letto, la trentenne Emilia, un ruolo centrale, ignorando le\naccuse di nepotismo da parte dei media.\n",
+    "Immagine": "foto-calendario/amato.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "CINEMA",
+    "Trailer": "https://www.youtube.com/watch?v=WzXOP2Ta848"
+  },
+  {
+    "Data": "2027-03-14",
+    "Orario": "17:30",
+    "Titolo": "Shaun: vita da pecora. Operazione Z.U.C.C.A.",
+    "Descrizione": "Regia di Matthew Walker (IV), Steve Cox. Un film con Kate Harbour, Justin Fletcher,\nJohn Sparkes. Genere Animazione, Regno Unito, Francia, USA, 2026, durata 91\nminuti. Una storia che mescola umorismo, suspense e spirito d'avventura in pieno\nstile Halloween, confermando l'inconfondibile stile della celebre casa di produzione\nbritannica. Halloween è alle porte, Shaun e tutti gli animali della fattoria si preparano\nper festeggiarlo al meglio coltivando un magnifico campo di zucche. Ma quando\ntutto sembrava ormai pronto, il contadino misteriosamente scompare e arriva dal\nbosco uno spaventoso mostro. Sarà compito di Shaun e i suoi amici salvare la\nfattoria dalla pelosa creatura e ritrovare l'amato contadino in tempo per la grande\nfesta. Tra esperimenti impazziti e colpi di scena inaspettati, sarà un'avventura a tutta\npecora per tutta la famiglia. Lo studio di animazione britannico Aardman compie 50\nanni e ci regala uno dei suoi film in stop motion, adatto per tutta la famiglia, più\ndivertente e spensierato.\n",
+    "Immagine": "foto-calendario/shaun.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "JUNIOR",
+    "Trailer": "https://www.youtube.com/watch?v=coBQwR5_rLU"
+  },
+  {
+    "Data": "2027-03-19",
+    "Orario": "20:45",
+    "Titolo": "Se domani non torno",
+    "Descrizione": "Regia di Paola Randi. Un film con Tommaso Allione, Tecla Bossi, Sabrina Martina,\nFilippo Timi. Genere Drammatico, Italia, 2026, durata 107 minuti. Breve Introduzione:\nPaola Randi affronta uno dei casi di femminicidio più strazianti del recente passato\nattraverso lo sguardo e il travaglio di Gino Cecchettin, un padre che trasforma il\ndolore in presa di coscienza. Gino Cecchettin è un padre vedovo con tre figli che\naccudisce con amore, in sostituzione della moglie: Elena, Giulia e Davide. La prima\nvive già fuori casa, la seconda sta per laurearsi in ingegneria biomedica, il terzo è\nancora minorenne. La notte in cui Giulia non torna a casa senza avvisare, cosa non\nda lei, Gino comincia a preoccuparsi, soprattutto dopo che scopre che lei era in\ncompagnia del ragazzo che aveva da poco lasciato. Tutto il paese veneto di Vigonovo,\ne poi anche la televisione nazionale, si mobilitano alla ricerca di Giulia, e in Gino e nei\nsuoi familiari cresce l'ansia per le sorti di quella ragazza di 22 anni solare e positiva,\nscomparsa alla vigilia di una laurea tanto attesa. Anche perché l'ex fidanzato era\ngeloso, controllante, vittimista e ricattatorio, mentre Giulia, come dirà la sorella ai\nmedia, era una persona buona su cui i sensi di colpa facevano facile leva.\n",
+    "Immagine": "foto-calendario/domani.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "CINEMA",
+    "Trailer": "https://www.youtube.com/watch?v=9Xrchly8uTY"
+  },
+  {
+    "Data": "2027-04-02",
+    "Orario": "20:45",
+    "Titolo": "Primetime",
+    "Descrizione": "Regia di Lance Oppenheim. Un film con Robert Pattinson, Merritt Wever, Skyler\nGisondo, Matthew Maher, Phoebe Bridgers. Genere Drammatico, USA, 2026, durata\n110 minuti. Breve Introduzione: Nel 2004, il programma giornalistico Dateline sulla\nNBC lancia un nuovo format investigativo sotto la guida di Chris Hansen. I produttori\nusano degli attori \"esca\" che si fingono minorenni per attirare predatori sessuali e\nsmascherarli a favore di telecamera prima che la polizia li arresti. La serie, intitolata\n\"To catch a predator\", diviene in breve tempo un successo enorme e nel 2006 a\nHansen viene proposto lo spostamento in prima serata. Per il giornalista, che lavora\ncon la fidata produttrice Andie e con Dan, giovane esca che sogna soltanto di\ndiventare attore professionista, ciò si traduce nell'obbligo di trovare predatori sempre più di alto profilo per vincere la guerra degli ascolti televisivi.\n",
+    "Immagine": "foto-calendario/primetime.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "CINEMA",
+    "Trailer": "https://www.youtube.com/watch?v=5fHXyqQOKL8"
   }
 ]
