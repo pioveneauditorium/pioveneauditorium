@@ -220,5 +220,14 @@
     "linkBiglietti": "https://liveticket.it/pioveneauditorium",
     "Tipo": "CINEMA",
     "Trailer": "https://www.youtube.com/watch?v=5fHXyqQOKL8"
+  },
+  {
+    "Data": "2027-04-11",
+    "Orario": "17:30",
+    "Titolo": "TENDONE CERCASI - Teatro per bambini e ragazzi",
+    "Descrizione": "Teatro delle Bestie · Compagnia Barbamoccolo\n\nFranko, il clown Augusto, e Filò, il clown bianco, portano in scena la magia del grande circo: giocolerie, musica dal vivo, scherzi, dispetti e tremende vendette.\nRomantico e divertentissimo, dai 2 ai 99 anni!\n\nScopri di più:\nhttps://www.barbamoccolo.it/2026/10/07/tendone-cercasi/",
+    "Immagine": "foto-calendario/bbm.png",
+    "Tipo": "JUNIOR",
+    "Trailer": "https://www.youtube.com/watch?v=zQWlXlvNTb4"
   }
 ]
