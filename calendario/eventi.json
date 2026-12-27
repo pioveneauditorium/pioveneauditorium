@@ -237,5 +237,14 @@
     "Descrizione": "Terza edizione · direzione artistica Alberto Parisotto\nSei artisti, quattro brani ciascuno, una serata di\nmusica dal vivo, energia e creatività. Le migliori\nperformance vincono una targa speciale. Foto,\nautografi e musica pura: il Summano Festival ti\naspetta! Info: 348 901 4993",
     "Immagine": "foto-calendario/sf.jpg",
     "Tipo": "MUSICA"
+  },
+  {
+    "Data": "2027-02-27",
+    "Orario": "20:45",
+    "Titolo": "TRIBUTO A MARILLION - Misplaced Marbles",
+    "Descrizione": "Misplaced Marbles · tribute band\n\nUna serata di grande rock con la band veneta che\nrende omaggio ai Marillion, pionieri del\nneo-progressive: dai successi dell’era Fish, come\nKayleigh, alle atmosfere dell’era Steve Hogarth.\nEmozioni dal vivo per chi ama la grande musica.",
+    "Immagine": "foto-calendario/mp.jpg",
+    "linkBiglietti": "https://liveticket.it/pioveneauditorium",
+    "Tipo": "MUSICA"
   }
 ]
