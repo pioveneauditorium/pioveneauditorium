@@ -117,7 +117,7 @@ if (dataEvento) {
             div.appendChild(p1);
 
             const p2 = document.createElement("p");
-            p2.innerHTML = `${esc(truncateText(descrizione))} <span class="more-text">Scopri di più</span>`;
+            p2.innerHTML = `${esc(truncateText(descrizione))} <button type="button" class="more-text" aria-label="Scopri di più su ${esc(titolo)}">Scopri di più</button>`;
             div.appendChild(p2);
 
             const moreText = p2.querySelector(".more-text");
@@ -152,8 +152,6 @@ if (dataEvento) {
               "offers": linkBiglietti ? {
                 "@type": "Offer",
                 "url": linkBiglietti,
-                "price": "0",
-                "priceCurrency": "EUR",
                 "availability": "https://schema.org/InStock"
               } : undefined,
               "performer": {

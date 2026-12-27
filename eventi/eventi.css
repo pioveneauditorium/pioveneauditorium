@@ -190,3 +190,42 @@
 .whatsapp-share:hover {
   background-color: #20ba5a;
 }
+
+/* ---------------------------
+   Pulsante "Scopri di più" (schede evento)
+--------------------------- */
+.event-item .more-text {
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  margin: 16px auto 0;
+  padding: 12px 24px;
+  border: 1px solid #fdd835;
+  border-radius: 999px;
+  background: #fdd835;
+  color: #111;
+  font-family: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.event-item .more-text:hover {
+  background: #ffeb3b;
+  border-color: #ffeb3b;
+  transform: translateY(-1px);
+}
+
+.event-item .more-text:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------------------------
+   Margini interni del popup (il testo non tocca i bordi)
+--------------------------- */
+#event-modal-body {
+  padding: 24px;
+}
